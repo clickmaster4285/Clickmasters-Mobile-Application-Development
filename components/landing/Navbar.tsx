@@ -34,12 +34,9 @@ export function Navbar() {
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-      className="fixed top-4 inset-x-0 z-50 flex justify-center px-4"
-    >
+    // CSS entrance (app/styles.css) so the header is visible from first
+    // paint rather than staying at opacity 0 until hydration.
+    <header className="animate-nav-drop fixed top-4 inset-x-0 z-50 flex justify-center px-4">
       <nav
         className={`flex items-center gap-2 md:gap-6 rounded-full border transition-all duration-500 md:min-w-[85vw] ${
           scrolled
@@ -48,7 +45,13 @@ export function Navbar() {
         } px-3 py-2 md:pl-6 md:pr-3 md:py-3`}
       >
         <Link href="/" className="flex items-center pl-1 pr-2 md:pr-4">
-          <img src={logo} alt="ClickMasters" className="h-4 md:h-5 w-auto" />
+          <img
+            src={logo}
+            alt="ClickMasters"
+            width={2048}
+            height={250}
+            className="h-4 md:h-5 w-auto"
+          />
         </Link>
 
         <ul className="hidden md:flex items-center justify-center flex-1 gap-5 text-sm font-medium text-cream/80">
@@ -223,6 +226,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

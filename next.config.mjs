@@ -13,7 +13,10 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      // googletagmanager.com: GA4 gtag.js (loaded only when
+      // NEXT_PUBLIC_GA_MEASUREMENT_ID is set). Beacons go to
+      // *.google-analytics.com, already covered by connect-src https:.
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",

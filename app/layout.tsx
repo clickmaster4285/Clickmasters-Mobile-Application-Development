@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./styles.css";
 import { Providers } from "./providers";
-import { Geist } from "next/font/google";
+import { Caveat, Geist, Inter, Montserrat } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
 import { CmsNavProvider } from "@/components/cms/CmsNavContext";
@@ -17,6 +18,37 @@ import { site } from "@/lib/site";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
+// Self-hosted brand fonts (previously a render-blocking Google Fonts <link>
+// with display=swap). next/font preloads them and generates size-adjusted
+// fallbacks, so the hero text does not reflow when the web fonts arrive.
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
+// GA4 is loaded only when a real Measurement ID is configured (see README /
+// deployment env): NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+const gaEnabled = !!gaMeasurementId && /^G-[A-Z0-9]+$/i.test(gaMeasurementId);
+
+const defaultOgImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "ClickMasters, mobile app development company for iOS, Android, Flutter and React Native apps",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -29,11 +61,14 @@ export const metadata: Metadata = {
     description: site.description,
     type: "website",
     url: site.url,
+    siteName: site.name,
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "ClickMasters | iOS and Android App Development",
     description: site.description,
+    images: [defaultOgImage.url],
   },
   verification: {
     google: "8Q2IR2BEPc-qizdU0b-FRF6r3OLYynSSTTK-4h-HZIU",
@@ -76,7 +111,13 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={cn("font-sans", geist.variable)}
+      className={cn(
+        "font-sans",
+        geist.variable,
+        montserrat.variable,
+        inter.variable,
+        caveat.variable,
+      )}
       style={erpThemeVars}
       // The anti-flicker <head> script may set data-erp-pending before hydration.
       suppressHydrationWarning
@@ -92,16 +133,6 @@ export default async function RootLayout({
             />
           </>
         )}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap"
-        />
       </head>
       <body>
         {/* Must stay before {children}: see ErpPageEdits for why. Renders no DOM. */}
@@ -111,6 +142,7 @@ export default async function RootLayout({
           <Providers>{children}</Providers>
         </CmsNavProvider>
       </body>
+      {gaEnabled && <GoogleAnalytics gaId={gaMeasurementId!} />}
     </html>
   );
 }

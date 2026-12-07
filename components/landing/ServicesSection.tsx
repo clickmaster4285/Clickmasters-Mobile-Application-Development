@@ -20,11 +20,11 @@ export function ServicesSection() {
             what we build
           </p>
           <RevealText className="mt-3 font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight">
-            Services that drive digital growth
+            Mobile app development services that drive growth
           </RevealText>
           <p className="mt-5 text-ink/65 leading-relaxed">
-            End-to-end mobile development expertise — from concept to launch and
-            beyond.
+            Custom mobile app development for iOS, Android, and cross-platform
+            products, from concept to launch and beyond.
           </p>
         </div>
 

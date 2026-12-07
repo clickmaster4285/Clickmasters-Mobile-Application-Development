@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode, RefObject } from "react";
@@ -30,9 +30,13 @@ function MagneticLink({
 }
 
 function PhoneMockup() {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      animate={{ y: [0, -10, 0], rotate: [-6, -4, -6] }}
+      initial={{ y: 0, rotate: -6 }}
+      animate={
+        reduceMotion ? undefined : { y: [0, -10, 0], rotate: [-6, -4, -6] }
+      }
       transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       className="absolute inset-0"
     >
@@ -53,11 +57,12 @@ function PhoneMockup() {
               </p>
               <p className="font-display font-extrabold text-3xl">Draft</p>
               <div className="mt-2 h-1.5 rounded-full bg-white/20 overflow-hidden">
+                {/* scaleX instead of width: composited, no layout work */}
                 <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: "82%" }}
-                  transition={{ delay: 1, duration: 1.4 }}
-                  className="h-full bg-white"
+                  initial={{ scaleX: reduceMotion ? 1 : 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ delay: 0.4, duration: 1 }}
+                  className="h-full w-[82%] origin-left bg-white"
                 />
               </div>
             </div>
@@ -87,9 +92,11 @@ function PhoneMockup() {
 }
 
 function PhoneMockupBack() {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      animate={{ y: [0, 8, 0], rotate: [6, 8, 6] }}
+      initial={{ y: 0, rotate: 6 }}
+      animate={reduceMotion ? undefined : { y: [0, 8, 0], rotate: [6, 8, 6] }}
       transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       className="absolute inset-0"
     >
@@ -130,6 +137,7 @@ function PhoneMockupBack() {
 }
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       id="top"
@@ -137,85 +145,67 @@ export function Hero() {
     >
       <div className="max-w-[85vw] mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center relative">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-ink/65 backdrop-blur-sm"
-          >
-            <span className="h-2 w-2 rounded-full bg-hot-pink" /> Mobile
-            products that move markets
-          </motion.p>
+          {/* Entrance animations are CSS (see app/styles.css): they run from
+              the first paint, use only transform/opacity, and are disabled
+              for prefers-reduced-motion. */}
+          <p className="animate-hero-rise inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-ink/65 backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-hot-pink" /> iOS · Android
+            · Flutter · React Native
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mt-6 font-display font-extrabold text-ink text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance"
-          >
-            powerful{" "}
-            <span className="font-script text-hot-pink italic font-normal text-6xl md:text-7xl lg:text-8xl align-baseline">
+          <h1 className="animate-hero-settle mt-6 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">
+            Your{" "}
+            <span className="font-script text-hot-pink italic font-normal text-5xl sm:text-6xl md:text-7xl lg:text-8xl align-baseline">
               friendly
-            </span>
+            </span>{" "}
             <br />
-            tech products
+            mobile app{" "}
             <br />
-            start-to-end
-          </motion.h1>
+            development company
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-8 text-lg text-ink/70 max-w-xl leading-relaxed"
-          >
-            We engineer high-performance iOS and Android apps with a more
-            cinematic, strategic, and conversion-focused product journey from
-            idea to launch.
-          </motion.p>
+          <p className="animate-hero-rise [animation-delay:100ms] mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
+            We design and build custom iOS and Android apps, native with Swift
+            and Kotlin or cross-platform with Flutter and React Native, and take
+            them from strategy and UX through to App Store and Google Play
+            launch, with support after release.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.6 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
+          <div className="animate-hero-rise [animation-delay:180ms] mt-10 flex flex-wrap items-center gap-4">
             <MagneticLink
               href="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-hot-pink text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
             >
-              Get in Touch
+              Discuss your app project
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
             </MagneticLink>
             <MagneticLink
               href="/services"
               className="rounded-full border-2 border-ink text-ink px-7 py-4 font-semibold bg-white/70 backdrop-blur-sm transition-colors hover:bg-ink hover:text-cream"
             >
-              Read the guides
+              Explore our services
             </MagneticLink>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="relative aspect-[4/5] max-w-lg mx-auto w-full"
-        >
+        {/* aspect-[4/5] reserves the visual's box before the image loads */}
+        <div className="animate-hero-slide-in [animation-delay:120ms] relative aspect-[4/5] max-w-lg mx-auto w-full">
           <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-electric/20 via-hot-pink/15 to-sun/30 blur-2xl" />
 
           {/* Digital city visualization */}
           <motion.div
-            animate={{ y: [0, -8, 0] }}
+            initial={{ y: 0 }}
+            animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             className="absolute top-2 left-0 right-0 mx-auto w-[92%] aspect-[16/10] rounded-3xl overflow-hidden border-2 border-ink/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)] rotate-[-3deg]"
           >
             <Image
               src={digitalCity}
               alt="Abstract city skyline used as a visual for connected mobile products"
-              width={1400}
-              height={875}
+              width={1376}
+              height={768}
               priority
+              sizes="(min-width: 1024px) 470px, 85vw"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
@@ -232,7 +222,7 @@ export function Hero() {
           <div className="absolute bottom-0 right-0 w-[58%] aspect-[3/5]">
             <PhoneMockup />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

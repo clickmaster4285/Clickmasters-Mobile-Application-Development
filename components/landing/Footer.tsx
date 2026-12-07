@@ -13,7 +13,14 @@ export function Footer() {
       <div className="max-w-[85vw] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10">
           <div>
-            <img src={logo} alt="ClickMasters" className="h-8 w-auto mb-5" />
+            <img
+              src={logo}
+              alt="ClickMasters"
+              width={2048}
+              height={250}
+              loading="lazy"
+              className="h-8 w-auto mb-5"
+            />
             <p className="text-sm text-cream/60 max-w-xs leading-relaxed">
               ClickMasters builds iOS, Android, Flutter, and React Native apps.
               The guides on this site explain the work. They are not client
