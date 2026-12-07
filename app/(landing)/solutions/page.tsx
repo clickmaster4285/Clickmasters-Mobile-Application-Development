@@ -111,7 +111,7 @@ export default function SolutionsPage() {
         <section className="relative px-6 lg:px-10 pt-40 pb-16 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-electric/5 via-cream to-hot-pink/5" />
           <div className="max-w-5xl mx-auto text-center relative">
-            <p className="font-script text-3xl text-hot-pink -rotate-2">
+            <p className="font-script text-3xl text-pink-strong -rotate-2">
               tailored
             </p>
             <h1 className="mt-2 font-display font-extrabold text-5xl md:text-7xl text-ink leading-[0.95]">
@@ -234,7 +234,7 @@ export default function SolutionsPage() {
             </p>
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-hot-pink text-white px-8 py-4 font-semibold"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-pink-strong text-white px-8 py-4 font-semibold"
             >
               Start a conversation
               <ArrowRight className="size-4" />

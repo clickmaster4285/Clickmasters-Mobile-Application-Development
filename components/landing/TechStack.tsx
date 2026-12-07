@@ -29,7 +29,7 @@ export function TechStack() {
     <section className="px-6 lg:px-10 py-24 border-t border-border">
       <div className="max-w-[85vw] mx-auto grid lg:grid-cols-2 gap-16">
         <div data-reveal="left">
-          <p className="font-script text-3xl text-hot-pink">our</p>
+          <p className="font-script text-3xl text-pink-strong">our</p>
           <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
             studio path
           </h2>

@@ -135,7 +135,7 @@ export function Hero() {
           <div className="mt-6 md:mt-10 flex flex-wrap items-center gap-4">
             <MagneticLink
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-hot-pink text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
+              className="group inline-flex items-center gap-2 rounded-full bg-pink-strong text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
             >
               Discuss your app project
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />

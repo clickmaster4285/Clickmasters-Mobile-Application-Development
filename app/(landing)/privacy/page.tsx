@@ -43,13 +43,13 @@ export default function PrivacyPolicyPage() {
       <Navbar />
       <main className="px-6 lg:px-10 pt-36 pb-20">
         <article className="mx-auto max-w-3xl">
-          <p className="font-script text-4xl text-hot-pink">legal</p>
+          <p className="font-script text-4xl text-pink-strong">legal</p>
           <h1 className="mt-2 font-display font-extrabold text-5xl md:text-6xl leading-[0.95]">
             Privacy policy
           </h1>
           <p className="mt-4 text-sm text-ink/60">Last updated {updated}</p>
 
-          <div className="mt-10 space-y-8 text-base leading-8 text-ink/80 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-ink [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2">
+          <div className="mt-10 space-y-8 break-words text-base leading-8 text-ink/80 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-ink [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2">
             <section>
               <p>
                 This policy explains what information ClickMasters receives

@@ -153,7 +153,7 @@ export function NavbarClient({ hubs }: { hubs: NavHub[] }) {
 
         <Link
           href="/contact"
-          className="hidden md:inline-flex rounded-full bg-hot-pink px-5 py-2 text-sm font-semibold text-white"
+          className="hidden md:inline-flex rounded-full bg-pink-strong px-5 py-2 text-sm font-semibold text-white"
         >
           Get in touch
         </Link>

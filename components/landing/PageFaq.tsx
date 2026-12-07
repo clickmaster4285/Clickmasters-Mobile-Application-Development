@@ -32,7 +32,7 @@ export function PageFaq({
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-left font-display font-bold text-lg text-ink [&::-webkit-details-marker]:hidden">
               {item.q}
-              <Plus className="size-5 shrink-0 text-hot-pink transition-transform duration-300 group-open:rotate-45" />
+              <Plus className="size-5 shrink-0 text-pink-strong transition-transform duration-300 group-open:rotate-45" />
             </summary>
             <p className="px-5 pb-5 leading-relaxed text-ink/70">{item.a}</p>
           </details>

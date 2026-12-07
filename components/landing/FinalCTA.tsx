@@ -124,12 +124,10 @@ export function FinalCTA() {
         <div className="mt-16 grid sm:grid-cols-3 gap-5 max-w-3xl mx-auto">
           <MagneticCard
             href={`mailto:${site.email}`}
-            className="bg-hot-pink text-cream shadow-[0_20px_50px_-20px_rgba(255,71,127,0.7)]"
+            className="bg-pink-strong text-cream shadow-[0_20px_50px_-20px_rgba(255,71,127,0.7)]"
           >
             <Mail className="size-6 mb-3 mx-auto transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]" />
-            <p className="text-xs uppercase tracking-[0.3em] opacity-80">
-              Email
-            </p>
+            <p className="text-xs uppercase tracking-[0.3em]">Email</p>
             <p className="mt-1 font-semibold text-sm break-all">
               sales@clickmasters…
             </p>
@@ -148,12 +146,10 @@ export function FinalCTA() {
           <MagneticCard
             href={site.whatsapp}
             rel={site.whatsappRel}
-            className="bg-whatsapp text-white shadow-[0_20px_50px_-20px_rgba(37,211,102,0.7)]"
+            className="bg-whatsapp text-ink shadow-[0_20px_50px_-20px_rgba(37,211,102,0.7)]"
           >
             <MessageCircle className="size-6 mb-3 mx-auto transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]" />
-            <p className="text-xs uppercase tracking-[0.3em] opacity-80">
-              WhatsApp
-            </p>
+            <p className="text-xs uppercase tracking-[0.3em]">WhatsApp</p>
             <p className="mt-1 font-semibold">+1 325 202 4074</p>
           </MagneticCard>
         </div>

@@ -61,6 +61,7 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-hot-pink: var(--hot-pink);
+  --color-pink-strong: var(--pink-strong);
   --color-sun: var(--sun);
   --color-electric: var(--electric);
   --color-whatsapp: var(--whatsapp);
@@ -112,6 +113,10 @@
   --ink: oklch(0.12 0 0);
   --cream: oklch(0.973 0.008 95);
   --hot-pink: oklch(0.72 0.19 345);
+  /* Darker brand pink for text on light backgrounds and for buttons with
+     white text: 4.8:1 on cream, 5.2:1 behind white (WCAG AA). Keep
+     --hot-pink for decoration and on dark backgrounds. */
+  --pink-strong: oklch(0.56 0.2 350);
   --sun: oklch(0.88 0.19 95);
   --electric: oklch(0.55 0.27 265);
   --whatsapp: oklch(0.7 0.18 145);

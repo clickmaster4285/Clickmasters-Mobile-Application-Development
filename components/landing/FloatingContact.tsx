@@ -9,7 +9,7 @@ export function FloatingContact() {
       target="_blank"
       rel={site.whatsappRel}
       aria-label="Chat on WhatsApp"
-      className="group fixed bottom-6 right-6 z-50 flex items-center rounded-full bg-whatsapp text-white pl-4 pr-4 py-3 shadow-[0_18px_40px_-12px_rgba(37,211,102,0.6)] hover:scale-105 transition-transform"
+      className="group fixed bottom-6 right-6 z-50 flex items-center rounded-full bg-whatsapp text-ink pl-4 pr-4 py-3 shadow-[0_18px_40px_-12px_rgba(37,211,102,0.6)] hover:scale-105 transition-transform"
     >
       <MessageCircle className="size-5" />
       <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-[8rem] group-hover:opacity-100">

@@ -63,7 +63,9 @@ export function Process() {
     >
       <div className="max-w-[85vw] mx-auto relative">
         <div className="mb-16 max-w-2xl">
-          <p className="font-script text-3xl text-hot-pink">our studio path</p>
+          <p className="font-script text-3xl text-pink-strong">
+            our studio path
+          </p>
           <RevealText
             as="h2"
             className="tracking-normal font-display font-extrabold text-5xl md:text-7xl text-ink leading-none mt-2"

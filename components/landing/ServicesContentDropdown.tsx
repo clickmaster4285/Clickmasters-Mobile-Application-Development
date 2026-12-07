@@ -136,7 +136,7 @@ export function ServicesContentDropdown() {
                         </p>
                       ) : null}
                     </div>
-                    <span className="text-hot-pink font-semibold text-sm">
+                    <span className="text-pink-strong font-semibold text-sm">
                       View
                     </span>
                   </div>

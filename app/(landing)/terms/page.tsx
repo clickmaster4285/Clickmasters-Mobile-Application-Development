@@ -29,13 +29,13 @@ export default function TermsPage() {
       <Navbar />
       <main className="px-6 lg:px-10 pt-36 pb-20">
         <article className="mx-auto max-w-3xl">
-          <p className="font-script text-4xl text-hot-pink">legal</p>
+          <p className="font-script text-4xl text-pink-strong">legal</p>
           <h1 className="mt-2 font-display font-extrabold text-5xl md:text-6xl leading-[0.95]">
             Terms of use
           </h1>
           <p className="mt-4 text-sm text-ink/60">Last updated {updated}</p>
 
-          <div className="mt-10 space-y-8 text-base leading-8 text-ink/80 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-ink [&_h2]:mb-3">
+          <div className="mt-10 space-y-8 break-words text-base leading-8 text-ink/80 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:text-ink [&_h2]:mb-3">
             <section>
               <p>
                 These terms apply to your use of this website. By using the site

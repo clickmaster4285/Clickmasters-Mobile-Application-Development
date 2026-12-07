@@ -32,7 +32,7 @@ export default function ServicesIndexPage() {
       <Navbar />
       <main className="px-6 lg:px-10 pt-36 pb-20">
         <div className="mx-auto max-w-5xl">
-          <p className="font-script text-4xl text-hot-pink">services</p>
+          <p className="font-script text-4xl text-pink-strong">services</p>
           <h1 className="mt-2 font-display font-extrabold text-5xl md:text-6xl leading-[0.95]">
             Mobile app development services
           </h1>
@@ -84,7 +84,7 @@ export default function ServicesIndexPage() {
                     <li key={article.path}>
                       <Link
                         href={article.path}
-                        className="font-semibold text-hot-pink"
+                        className="font-semibold text-pink-strong"
                       >
                         {article.h1}
                       </Link>
@@ -108,7 +108,7 @@ export default function ServicesIndexPage() {
                   <li key={article.path}>
                     <Link
                       href={article.path}
-                      className="font-semibold text-hot-pink"
+                      className="font-semibold text-pink-strong"
                     >
                       {article.h1}
                     </Link>

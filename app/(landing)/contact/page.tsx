@@ -100,7 +100,7 @@ export default function ContactPage() {
           <div className="max-w-6xl mx-auto relative grid lg:grid-cols-2 gap-12">
             {/* Left */}
             <div>
-              <p className="font-script text-3xl text-hot-pink">say hello</p>
+              <p className="font-script text-3xl text-pink-strong">say hello</p>
               <h1 className="mt-2 font-display font-extrabold text-5xl md:text-6xl text-ink leading-[0.95] tracking-tight">
                 Let&apos;s build something great.
               </h1>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                         <c.icon className="size-5" />
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-[0.2em] text-ink/45">
+                        <p className="text-xs uppercase tracking-[0.2em] text-ink/60">
                           {c.label}
                         </p>
                         <p className="font-semibold text-ink break-all">
@@ -155,7 +155,7 @@ export default function ContactPage() {
               {status === "success" ? (
                 <div className="h-full grid place-items-center text-center py-16">
                   <div>
-                    <div className="mx-auto size-14 rounded-full bg-hot-pink text-white grid place-items-center">
+                    <div className="mx-auto size-14 rounded-full bg-pink-strong text-white grid place-items-center">
                       <Send className="size-6" />
                     </div>
                     <h2 className="mt-4 font-display font-extrabold text-2xl text-ink">
@@ -227,7 +227,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-hot-pink text-white px-6 py-4 font-semibold shadow-[0_18px_50px_-18px_rgba(255,71,127,0.7)] disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-pink-strong text-white px-6 py-4 font-semibold shadow-[0_18px_50px_-18px_rgba(255,71,127,0.7)] disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {status === "submitting" ? (
                       <>
@@ -287,15 +287,18 @@ export default function ContactPage() {
             </p>
             <p>
               If you are still choosing a topic, start with the{" "}
-              <a href="/services" className="font-semibold text-hot-pink">
+              <a href="/services" className="font-semibold text-pink-strong">
                 services index
               </a>
               , the{" "}
-              <a href="/cost-pricing" className="font-semibold text-hot-pink">
+              <a
+                href="/cost-pricing"
+                className="font-semibold text-pink-strong"
+              >
                 cost guide
               </a>
               , or{" "}
-              <a href="/solutions" className="font-semibold text-hot-pink">
+              <a href="/solutions" className="font-semibold text-pink-strong">
                 solutions
               </a>
               . Those pages are the ones this site still publishes. Removed

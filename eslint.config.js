@@ -32,10 +32,10 @@ export default tseslint.config(
           ],
         },
       ],
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      // Vite-only HMR rule (left from the TanStack/Vite setup). Next.js App
+      // Router files must export `metadata`, `generateMetadata` etc. next to
+      // the component, so it only produced false warnings here.
+      "react-refresh/only-export-components": "off",
       "@typescript-eslint/no-unused-vars": "off",
     },
   },

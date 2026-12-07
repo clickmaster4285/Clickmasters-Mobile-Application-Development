@@ -35,7 +35,7 @@ export function CmsFaq({
                 {f.question}
               </span>
               <Plus
-                className={`size-5 shrink-0 text-hot-pink transition-transform duration-300 ${
+                className={`size-5 shrink-0 text-pink-strong transition-transform duration-300 ${
                   isOpen ? "rotate-45" : ""
                 }`}
               />
