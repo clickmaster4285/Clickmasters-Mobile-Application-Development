@@ -15,7 +15,7 @@ const CODE_PAGE_SLUGS = new Set([
   "contact",
   "services",
   "solutions",
-  "privacy-policy",
+  "privacy",
   "terms",
 ]);
 

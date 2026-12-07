@@ -102,23 +102,28 @@ export function Hero() {
     >
       <div className="max-w-[85vw] mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center relative">
         <div>
-          {/* Entrance animations are CSS (see app/styles.css): they run from
-              the first paint, use only transform/opacity, and are disabled
-              for prefers-reduced-motion. */}
-          <p className="animate-hero-rise inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-ink/65 backdrop-blur-sm">
+          {/* Header, H1, copy and CTAs are plain server HTML at full
+              opacity with no entrance animation (audit CMD-02); only the
+              decorative visual on the right animates. */}
+          <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-ink/65 backdrop-blur-sm">
             <span className="h-2 w-2 rounded-full bg-hot-pink" /> iOS · Android
             · Flutter · React Native
           </p>
 
-          {/* Brand voice line; the H1 carries the primary keyword. */}
-          <p className="animate-hero-settle mt-6 font-script text-hot-pink text-3xl sm:text-4xl md:text-5xl leading-none">
-            your friendly tech partner
-          </p>
-          <h1 className="animate-hero-settle mt-3 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
+          <h1 className="mt-6 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
             Mobile app development company for iOS and Android products
           </h1>
+          {/* Brand line (the original hero headline), kept as the sub-line.
+              Solid ink for contrast; "friendly" keeps the script accent. */}
+          <p className="mt-3 md:mt-4 font-display font-bold text-ink text-xl sm:text-2xl md:text-3xl leading-tight">
+            powerful{" "}
+            <span className="font-script font-normal text-[1.3em] leading-none pr-1">
+              friendly
+            </span>{" "}
+            tech products start-to-end
+          </p>
 
-          <p className="animate-hero-rise [animation-delay:100ms] mt-6 md:mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
+          <p className="mt-5 md:mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
             ClickMasters is a remote-first mobile app development company
             working with startups and businesses across the United States and
             worldwide. We design and build custom iOS and Android apps, native
@@ -127,7 +132,7 @@ export function Hero() {
             launch, with support after release.
           </p>
 
-          <div className="animate-hero-rise [animation-delay:180ms] mt-8 md:mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-6 md:mt-10 flex flex-wrap items-center gap-4">
             <MagneticLink
               href="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-hot-pink text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
@@ -156,6 +161,8 @@ export function Hero() {
               width={960}
               height={536}
               sizes="(min-width: 1024px) 470px, 85vw"
+              loading="eager"
+              fetchPriority="high"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />

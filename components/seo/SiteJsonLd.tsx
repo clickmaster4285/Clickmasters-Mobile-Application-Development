@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { company, site } from "@/lib/site";
 
 export function SiteJsonLd() {
   const data = {
@@ -22,8 +22,24 @@ export function SiteJsonLd() {
           telephone: site.phoneSchema,
           availableLanguage: "English",
         },
-        // sameAs (official social/directory profiles) and address are
-        // intentionally omitted until real, owned URLs/address are provided.
+        // founder, foundingDate, address and sameAs are emitted only once
+        // they are filled in `company` (lib/site.ts) with verified facts.
+        ...(company.founder
+          ? {
+              founder: {
+                "@type": "Person",
+                name: company.founder.name,
+                ...(company.founder.url ? { url: company.founder.url } : {}),
+              },
+            }
+          : {}),
+        ...(company.foundingYear
+          ? { foundingDate: String(company.foundingYear) }
+          : {}),
+        ...(company.office
+          ? { address: { "@type": "PostalAddress", ...company.office } }
+          : {}),
+        ...(company.sameAs.length ? { sameAs: company.sameAs } : {}),
       },
       {
         "@type": "WebSite",

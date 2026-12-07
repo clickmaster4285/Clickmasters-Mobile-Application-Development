@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
-import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { RouteBreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { site } from "@/lib/site";
 
@@ -41,6 +41,30 @@ export default function TermsPage() {
                 These terms apply to your use of this website. By using the site
                 you agree to them. They do not cover app development work; any
                 project we take on is governed by a separate written agreement.
+              </p>
+            </section>
+
+            <section>
+              <h2>Using the site</h2>
+              <p>
+                You may read, share, and link to the pages on this site. Please
+                do not try to break or overload the site, get around its
+                security, scrape it in a way that slows it down for other
+                people, or use it to send spam or harmful code. We may block
+                traffic that does these things.
+              </p>
+            </section>
+
+            <section>
+              <h2>Contacting us and estimates</h2>
+              <p>
+                Sending us a message through the contact form, email, phone, or
+                WhatsApp does not create a contract or an obligation for either
+                side. The contact form opens your own email app; nothing reaches
+                us until you send that email. Any estimate we reply with is
+                based on what you have told us so far and may change once the
+                scope is clearer. Work starts only after we both agree to it in
+                writing.
               </p>
             </section>
 
@@ -88,13 +112,20 @@ export default function TermsPage() {
             </section>
 
             <section>
+              <h2>Availability</h2>
+              <p>
+                We may change, move, or remove pages at any time, and the site
+                may be unavailable during maintenance. Old guide addresses may
+                redirect to newer pages or return a removed status.
+              </p>
+            </section>
+
+            <section>
               <h2>Privacy</h2>
               <p>
-                How we handle information you send us is described in our{" "}
-                <Link
-                  href="/privacy-policy"
-                  className="text-hot-pink underline"
-                >
+                How we handle information you send us, and the analytics the
+                site can use, is described in our{" "}
+                <Link href="/privacy" className="text-ink underline">
                   privacy policy
                 </Link>
                 .
@@ -106,10 +137,7 @@ export default function TermsPage() {
               <p>
                 We may update these terms and will change the date at the top
                 when we do. Questions:{" "}
-                <a
-                  href={`mailto:${site.email}`}
-                  className="text-hot-pink underline"
-                >
+                <a href={`mailto:${site.email}`} className="text-ink underline">
                   {site.email}
                 </a>
                 .
@@ -118,7 +146,7 @@ export default function TermsPage() {
           </div>
         </article>
       </main>
-      <BreadcrumbJsonLd trail={[{ name: "Terms of use", path: "/terms" }]} />
+      <RouteBreadcrumbJsonLd path="/terms" />
       <Footer />
     </div>
   );

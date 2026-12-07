@@ -36,9 +36,9 @@ export function NavbarClient({ hubs }: { hubs: NavHub[] }) {
   }, []);
 
   return (
-    // CSS entrance (app/styles.css) so the header is visible from first
-    // paint rather than staying at opacity 0 until hydration.
-    <header className="animate-nav-drop fixed top-4 inset-x-0 z-50 flex justify-center px-4">
+    // No entrance animation: the header is in the server HTML at full
+    // opacity from first paint (audit CMD-02).
+    <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4">
       <nav
         className={`flex items-center gap-2 md:gap-6 rounded-full border transition-all duration-500 md:min-w-[85vw] ${
           scrolled

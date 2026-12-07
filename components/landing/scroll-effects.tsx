@@ -6,7 +6,12 @@ import type { ReactNode } from "react";
  * ship no JavaScript; browsers without support show the finished state.
  */
 
-/** Heading whose gradient fills in as it scrolls through the viewport. */
+/**
+ * Section heading. It used to fill a gradient in as it scrolled (starting
+ * at 25% opacity), which left headings faded grey and pink/blue on cream
+ * (audit CMD-02, WCAG contrast). It now renders solid ink text; only
+ * decorations animate.
+ */
 export function RevealText({
   children,
   className = "",
@@ -17,7 +22,7 @@ export function RevealText({
   as?: "div" | "h2";
 }) {
   const Tag = as;
-  return <Tag className={`reveal-text ${className}`}>{children}</Tag>;
+  return <Tag className={`text-ink ${className}`}>{children}</Tag>;
 }
 
 /** Block that drifts 20px against the scroll direction. */

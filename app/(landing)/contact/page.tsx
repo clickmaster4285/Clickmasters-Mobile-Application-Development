@@ -15,8 +15,9 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
 import { site } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 import { PageFaq } from "@/components/landing/PageFaq";
-import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { RouteBreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { contactFaqs } from "@/content/guides/faqs";
 
 const channels = [
@@ -83,6 +84,8 @@ export default function ContactPage() {
       "",
       payload.message,
     ].join("\n");
+    // Only the form id and method: no name, email or message text.
+    trackEvent("generate_lead", { form_id: "contact", method: "email_app" });
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("App project")}&body=${encodeURIComponent(body)}`;
     form.reset();
     setStatus("success");
@@ -316,7 +319,7 @@ export default function ContactPage() {
           />
         </div>
       </main>
-      <BreadcrumbJsonLd trail={[{ name: "Contact", path: "/contact" }]} />
+      <RouteBreadcrumbJsonLd path="/contact" />
       <Footer />
     </div>
   );

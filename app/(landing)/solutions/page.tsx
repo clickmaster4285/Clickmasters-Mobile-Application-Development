@@ -16,7 +16,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
 import { PageFaq } from "@/components/landing/PageFaq";
-import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { RouteBreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { solutionsFaqs } from "@/content/guides/faqs";
 
 type Solution = {
@@ -222,7 +222,7 @@ export default function SolutionsPage() {
           </div>
         </section>
       </main>
-      <BreadcrumbJsonLd trail={[{ name: "Solutions", path: "/solutions" }]} />
+      <RouteBreadcrumbJsonLd path="/solutions" />
       <Footer />
     </div>
   );

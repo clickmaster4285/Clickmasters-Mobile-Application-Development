@@ -19,7 +19,7 @@ const cols: {
 }[] = [
   {
     name: "Understand",
-    color: "text-hot-pink",
+    color: "bg-hot-pink",
     items: [
       { label: "UX Research & Strategy", icon: Search },
       { label: "Product Architecture", icon: Layers },
@@ -28,7 +28,7 @@ const cols: {
   },
   {
     name: "Analyze",
-    color: "text-electric",
+    color: "bg-electric",
     items: [
       { label: "Market & competitive research", icon: Search },
       { label: "Data architecture", icon: Layers },
@@ -37,7 +37,7 @@ const cols: {
   },
   {
     name: "Build",
-    color: "text-ink",
+    color: "bg-ink",
     items: [
       { label: "Native iOS & Android", icon: Smartphone },
       { label: "Cross-Platform Development", icon: Globe },
@@ -46,7 +46,7 @@ const cols: {
   },
   {
     name: "Ship",
-    color: "text-whatsapp",
+    color: "bg-whatsapp",
     items: [
       { label: "QA & Automated Testing", icon: ShieldCheck },
       { label: "Release management", icon: GitBranch },
@@ -99,13 +99,17 @@ export function Process() {
               style={revealDelay(i * 100)}
               className={`relative lg:px-8 ${i < cols.length - 1 ? "lg:border-r lg:border-dashed lg:border-ink/15" : ""}`}
             >
+              {/* Step names are ink for contrast (pink/green on cream fail
+                  WCAG); the brand colour is a decorative dot. */}
               <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className={`size-2.5 shrink-0 self-center rounded-full ${c.color}`}
+                />
                 <span className="font-script text-xl text-ink/30">
                   0{i + 1}
                 </span>
-                <h3
-                  className={`font-display font-extrabold text-3xl md:text-4xl ${c.color}`}
-                >
+                <h3 className="font-display font-extrabold text-3xl md:text-4xl text-ink">
                   {c.name}
                 </h3>
               </div>

@@ -1,10 +1,22 @@
 import Link from "next/link";
 import { Footer } from "@/components/landing/Footer";
 import { Navbar } from "@/components/landing/Navbar";
-import { getChildren, getGuide, guides, type Guide } from "@/content/guides";
+import {
+  getChildren,
+  getGuide,
+  guides,
+  guideWordCount,
+  type Guide,
+} from "@/content/guides";
+import { formatGuideDate, guideDates } from "@/content/guides/dates";
 import { site } from "@/lib/site";
 import { PageFaq } from "@/components/landing/PageFaq";
-import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import {
+  BreadcrumbJsonLd,
+  RouteBreadcrumbJsonLd,
+  trailFromPath,
+  type Crumb,
+} from "@/components/seo/StructuredData";
 
 function relatedGuides(guide: Guide) {
   const siblings = getChildren(guide.hubPath).filter(
@@ -23,6 +35,13 @@ function relatedGuides(guide: Guide) {
 export function GuideArticle({ guide }: { guide: Guide }) {
   const parent = guide.kind === "article" ? getGuide(guide.hubPath) : undefined;
   const related = relatedGuides(guide);
+  // Hub crumb: the parent guide, or for industry guides (whose hub is the
+  // /solutions page, not a guide) the hub page itself.
+  const hub: Crumb | undefined = parent
+    ? { name: parent.h1, path: parent.path }
+    : guide.kind === "article"
+      ? trailFromPath(guide.hubPath).at(-1)
+      : undefined;
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -32,6 +51,34 @@ export function GuideArticle({ guide }: { guide: Guide }) {
     url: `${site.url}${guide.path}`,
     provider: { "@id": `${site.url}/#organization` },
     areaServed: "Worldwide",
+  };
+  const { published, updated } = guideDates(guide.path);
+  const url = `${site.url}${guide.path}`;
+  // Article schema for the guide itself; the author is the organization
+  // because the repo names no individual writer.
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: guide.h1,
+    name: guide.title,
+    description: guide.description,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    datePublished: published,
+    dateModified: updated,
+    author: {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+    },
+    publisher: { "@id": `${site.url}/#organization` },
+    image: `${site.url}/og-image.png`,
+    inLanguage: "en",
+    wordCount: guideWordCount(guide),
+    ...(parent ? { articleSection: parent.h1 } : {}),
+    isPartOf: { "@id": `${site.url}/#website` },
   };
 
   return (
@@ -43,11 +90,11 @@ export function GuideArticle({ guide }: { guide: Guide }) {
             <Link href="/" className="hover:text-hot-pink">
               Home
             </Link>
-            {parent ? (
+            {hub ? (
               <>
                 <span className="px-2">/</span>
-                <Link href={parent.path} className="hover:text-hot-pink">
-                  {parent.h1}
+                <Link href={hub.path} className="hover:text-hot-pink">
+                  {hub.name}
                 </Link>
               </>
             ) : null}
@@ -58,6 +105,20 @@ export function GuideArticle({ guide }: { guide: Guide }) {
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-ink/70">
             {guide.description}
+          </p>
+          <p className="mt-4 text-sm text-ink/70">
+            By{" "}
+            <Link href="/about" className="font-semibold text-ink underline">
+              {site.name}
+            </Link>
+            {" · "}Published{" "}
+            <time dateTime={published}>{formatGuideDate(published)}</time>
+            {updated !== published ? (
+              <>
+                {" · "}Updated{" "}
+                <time dateTime={updated}>{formatGuideDate(updated)}</time>
+              </>
+            ) : null}
           </p>
           <div className="mt-10 space-y-5 text-base leading-8 text-ink/80">
             {guide.body.map((paragraph) => (
@@ -112,13 +173,26 @@ export function GuideArticle({ guide }: { guide: Guide }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      {/* Mirrors the visible breadcrumb above (Home / hub / page). */}
-      <BreadcrumbJsonLd
-        trail={[
-          ...(parent ? [{ name: parent.h1, path: parent.path }] : []),
-          { name: guide.h1, path: guide.path },
-        ]}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(article).replace(/</g, "\\u003c"),
+        }}
       />
+      {hub && !guide.path.startsWith(`${hub.path}/`) ? (
+        // Industry guides (/industry-*/...) sit under /solutions, but their
+        // first URL segment is not a page (410): use the visible trail.
+        <BreadcrumbJsonLd trail={[hub, { name: guide.h1, path: guide.path }]} />
+      ) : (
+        // Built from the URL segments; labels match the visible breadcrumb.
+        <RouteBreadcrumbJsonLd
+          path={guide.path}
+          names={{
+            ...(hub ? { [hub.path]: hub.name } : {}),
+            [guide.path]: guide.h1,
+          }}
+        />
+      )}
     </div>
   );
 }

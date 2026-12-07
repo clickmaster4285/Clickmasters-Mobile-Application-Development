@@ -3,6 +3,7 @@ import { canonicalUrl } from "./config";
 import { getPageEdits } from "./client";
 import { safeImageUrl, safeUrl } from "./sanitize";
 import { slugToPath } from "./slug";
+import { defaultOgImage, site } from "@/lib/site";
 import type { CmsPage, CmsSeo } from "./types";
 
 function nonEmpty(value: unknown): string | undefined {
@@ -108,19 +109,86 @@ export function createdPageMetadata(page: CmsPage, slug: string): Metadata {
   return mergeSeo(base, page.seo, { noindex: page.noindex === true });
 }
 
+function plainTitle(title: Metadata["title"]): string | undefined {
+  if (typeof title === "string") return nonEmpty(title);
+  if (title && typeof title === "object" && "absolute" in title) {
+    return nonEmpty(title.absolute);
+  }
+  return undefined;
+}
+
+/**
+ * Fill the share tags every page needs from the page's own metadata.
+ *
+ * Next.js replaces (does not deep-merge) `openGraph` / `twitter` between the
+ * root layout and a page, so pages either inherited the homepage's og:url,
+ * og:title and twitter:title/description, or lost og:url and og:image when
+ * they set their own `openGraph`. Every route's metadata passes through
+ * withEditedSeo, so completing it here fixes all pages at once. Values a
+ * page or the CMS sets explicitly are kept.
+ */
+export function completeSocialMetadata(
+  path: string,
+  metadata: Metadata,
+): Metadata {
+  const canonical = metadata.alternates?.canonical ?? path;
+  const canonicalHref =
+    typeof canonical === "string"
+      ? canonical
+      : canonical instanceof URL
+        ? canonical.href
+        : canonical.url.toString();
+  const url = /^https?:\/\//i.test(canonicalHref)
+    ? canonicalHref
+    : `${site.url}${canonicalHref === "/" ? "" : canonicalHref}`;
+
+  const og = metadata.openGraph ?? {};
+  const title = plainTitle(og.title) ?? plainTitle(metadata.title);
+  const description = og.description ?? metadata.description ?? undefined;
+  const images = og.images ?? [defaultOgImage];
+
+  const tw = metadata.twitter ?? {};
+  return {
+    ...metadata,
+    alternates: { ...(metadata.alternates ?? {}), canonical },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      locale: "en_US",
+      ...og,
+      url: og.url ?? url,
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      ...tw,
+      ...((plainTitle(tw.title) ?? title)
+        ? { title: plainTitle(tw.title) ?? title }
+        : {}),
+      ...((tw.description ?? description)
+        ? { description: tw.description ?? description }
+        : {}),
+      images: tw.images ?? images,
+    } as Metadata["twitter"],
+  };
+}
+
 /**
  * B4 — apply edited-page SEO on the server for any route (code-owned or created).
- * Resolves to `base` unchanged when the path has no edits or the ERP is down.
+ * Without edits (or with the ERP down) only the share tags are completed.
  */
 export async function withEditedSeo(
   path: string,
   base: Metadata,
 ): Promise<Metadata> {
+  let merged = base;
   try {
     const edits = await getPageEdits(path);
-    if (!edits) return base;
-    return mergeSeo(base, edits.seo);
+    if (edits) merged = mergeSeo(base, edits.seo);
   } catch {
-    return base;
+    // ERP unreachable: keep the page's own metadata.
   }
+  return completeSocialMetadata(path, merged);
 }

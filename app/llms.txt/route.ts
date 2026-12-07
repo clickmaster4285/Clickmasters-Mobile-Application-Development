@@ -44,7 +44,7 @@ export function GET() {
     "",
     "## Optional",
     "",
-    link("Privacy policy", "/privacy-policy"),
+    link("Privacy policy", "/privacy"),
     link("Terms of use", "/terms"),
     "",
   ].join("\n");

@@ -13,10 +13,12 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // googletagmanager.com: GA4 gtag.js (loaded only when
-      // NEXT_PUBLIC_GA_MEASUREMENT_ID is set). Beacons go to
-      // *.google-analytics.com, already covered by connect-src https:.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
+      // googletagmanager.com: GA4 gtag.js / GTM; clarity.ms: Microsoft
+      // Clarity. Each loads only when its NEXT_PUBLIC_* ID is set. Beacons
+      // go to *.google-analytics.com / *.clarity.ms (connect-src https:).
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms",
+      // GTM <noscript> fallback iframe.
+      "frame-src 'self' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
@@ -38,6 +40,16 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      // The privacy page moved to /privacy (audit CMD-05).
+      {
+        source: "/privacy-policy",
+        destination: "/privacy",
+        permanent: true,
       },
     ];
   },

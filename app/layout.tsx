@@ -14,7 +14,10 @@ import {
   erpAntiFlickerScript,
 } from "@/lib/cms/anti-flicker";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
-import { site } from "@/lib/site";
+import { defaultOgImage, site } from "@/lib/site";
+import { analyticsEnabled, analyticsIds } from "@/lib/analytics";
+import { TagScripts } from "@/components/analytics/TagScripts";
+import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
 
 // Self-hosted brand fonts (previously a render-blocking Google Fonts <link>
 // with display=swap). next/font preloads them and generates size-adjusted
@@ -40,17 +43,9 @@ const caveat = Caveat({
   display: "swap",
 });
 
-// GA4 is loaded only when a real Measurement ID is configured (see README /
-// deployment env): NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-const gaEnabled = !!gaMeasurementId && /^G-[A-Z0-9]+$/i.test(gaMeasurementId);
-
-const defaultOgImage = {
-  url: "/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: "ClickMasters, mobile app development company for iOS, Android, Flutter and React Native apps",
-};
+// GA4, GTM and Clarity load only when a valid ID is configured (README.md,
+// lib/analytics.ts). None are set in the repo.
+const gaMeasurementId = analyticsIds.ga;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -59,18 +54,16 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: site.description,
+  // Site-wide share defaults only. No url/title/description here: pages
+  // inherited the homepage's values from these (see completeSocialMetadata
+  // in lib/cms/metadata.ts, which fills them per page).
   openGraph: {
-    title: "ClickMasters | iOS and Android App Development",
-    description: site.description,
     type: "website",
-    url: site.url,
     siteName: site.name,
     images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClickMasters | iOS and Android App Development",
-    description: site.description,
     images: [defaultOgImage.url],
   },
   verification: {
@@ -140,11 +133,13 @@ export default async function RootLayout({
         {/* Must stay before {children}: see ErpPageEdits for why. Renders no DOM. */}
         <ErpPageEdits editedSlugs={editedSlugs} antiFlicker={antiFlicker} />
         <SiteJsonLd />
+        <TagScripts />
+        {analyticsEnabled && <AnalyticsEvents />}
         <CmsNavProvider header={cmsHeaderNav} footer={cmsFooterColumns}>
           <Providers>{children}</Providers>
         </CmsNavProvider>
       </body>
-      {gaEnabled && <GoogleAnalytics gaId={gaMeasurementId!} />}
+      {gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}
     </html>
   );
 }
