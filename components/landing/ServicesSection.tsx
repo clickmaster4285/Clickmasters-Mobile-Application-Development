@@ -41,12 +41,22 @@ export function ServicesSection() {
           </p>
           <RevealText
             as="h2"
-            className="mt-3 tracking-normal font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight">
+            className="mt-3 tracking-normal font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight"
+          >
             Mobile app development services that drive growth
           </RevealText>
           <p className="mt-5 text-ink/65 leading-relaxed">
-            Custom mobile app development for iOS, Android, and cross-platform
-            products, from concept to launch and beyond.
+            Custom mobile app development services for iOS, Android, and
+            cross-platform products, from concept to launch and beyond. Our{" "}
+            <Link
+              href="/ios-development/swift-app-development"
+              className="text-ink underline decoration-hot-pink/60 underline-offset-4 hover:text-hot-pink"
+            >
+              iOS app development services
+            </Link>{" "}
+            cover native Swift builds, and we also provide web app development
+            services for the dashboards, admin panels, and APIs your app relies
+            on.
           </p>
         </div>
 

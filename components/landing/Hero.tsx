@@ -165,11 +165,11 @@ export function Hero() {
 
           <p className="animate-hero-rise [animation-delay:100ms] mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
             ClickMasters is a remote-first mobile app development company
-            working with startups and businesses worldwide. We design and build
-            custom iOS and Android apps, native with Swift and Kotlin or
-            cross-platform with Flutter and React Native, from strategy and UX
-            through App Store and Google Play launch, with support after
-            release.
+            working with startups and businesses across the United States and
+            worldwide. We design and build custom iOS and Android apps, native
+            with Swift and Kotlin or cross-platform with Flutter and React
+            Native, from strategy and UX through App Store and Google Play
+            launch, with support after release.
           </p>
 
           <div className="animate-hero-rise [animation-delay:180ms] mt-10 flex flex-wrap items-center gap-4">

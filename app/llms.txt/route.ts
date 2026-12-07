@@ -21,7 +21,7 @@ export function GET() {
   const body = [
     `# ${site.name}`,
     "",
-    "> ClickMasters is a remote-first mobile app development company. It designs and builds custom iOS and Android apps, native with Swift and Kotlin or cross-platform with Flutter and React Native, from strategy and UX through App Store and Google Play launch. The guides below are planning information, not quotes or case studies.",
+    "> ClickMasters is a remote-first mobile app development company serving clients in the United States and worldwide. It designs and builds custom iOS and Android apps, native with Swift and Kotlin or cross-platform with Flutter and React Native, from strategy and UX through App Store and Google Play launch. The guides below are planning information, not quotes or case studies.",
     "",
     `Contact: ${site.email} · ${site.phoneDisplay}`,
     "",

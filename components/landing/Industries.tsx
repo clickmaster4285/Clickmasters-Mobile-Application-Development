@@ -60,8 +60,9 @@ export function Industries() {
             we serve
           </h2>
           <p className="mt-4 text-ink/70">
-            These links go to mobile-app guides. They describe the product
-            decisions for that industry. They are not case studies.
+            Looking for a healthcare, banking, or e-commerce mobile app
+            development company? These guides describe the product decisions for
+            each industry. They are not case studies.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

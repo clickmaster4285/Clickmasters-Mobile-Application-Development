@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 const title = "Mobile App Development Company: iOS & Android | ClickMasters";
 const description =
-  "ClickMasters is a mobile app development company building custom iOS, Android, Flutter and React Native apps from strategy to launch. Discuss your project.";
+  "ClickMasters is a mobile app development company serving the US and worldwide, building iOS, Android, Flutter and React Native apps from idea to launch.";
 const ogImage = {
   url: "/og-image.png",
   width: 1200,

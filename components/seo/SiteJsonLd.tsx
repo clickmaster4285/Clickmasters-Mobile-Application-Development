@@ -13,8 +13,8 @@ export function SiteJsonLd() {
         telephone: site.phoneSchema,
         logo: `${site.url}/assets/logo_white.webp`,
         description:
-          "Remote-first mobile app development company building custom iOS, Android, Flutter and React Native apps.",
-        areaServed: "Worldwide",
+          "Remote-first mobile app development company serving clients in the United States and worldwide, building custom iOS, Android, Flutter and React Native apps.",
+        areaServed: ["United States", "Worldwide"],
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",

@@ -23,9 +23,12 @@ export function Footer() {
               className="h-8 w-auto mb-5"
             />
             <p className="text-sm text-cream/60 max-w-xs leading-relaxed">
-              ClickMasters builds iOS, Android, Flutter, and React Native apps.
-              The guides on this site explain the work. They are not client
-              scorecards.
+              ClickMasters is a{" "}
+              <Link href="/" className="text-cream/80 hover:text-hot-pink">
+                mobile app development company
+              </Link>{" "}
+              building iOS, Android, Flutter, and React Native apps. The guides
+              on this site explain the work. They are not client scorecards.
             </p>
           </div>
           <div>
@@ -69,12 +72,18 @@ export function Footer() {
             <h3 className="font-display font-bold text-cream mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-cream/60">
               <li>
-                <a href={`mailto:${site.email}`} className="hover:text-hot-pink break-all">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="hover:text-hot-pink break-all"
+                >
                   {site.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${site.phoneTel}`} className="hover:text-hot-pink">
+                <a
+                  href={`tel:${site.phoneTel}`}
+                  className="hover:text-hot-pink"
+                >
                   {site.phoneDisplay}
                 </a>
               </li>
