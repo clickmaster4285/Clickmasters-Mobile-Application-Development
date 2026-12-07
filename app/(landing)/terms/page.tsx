@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { site } from "@/lib/site";
 
-const title = "Terms of Use | ClickMasters";
+const title = "Terms of Use | ClickMasters Mobile App Development";
 const description =
   "The terms for using the ClickMasters website, including how to read our guides, cost ranges, and links to other sites.";
 

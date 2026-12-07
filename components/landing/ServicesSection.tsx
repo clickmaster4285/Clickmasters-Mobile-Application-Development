@@ -39,7 +39,9 @@ export function ServicesSection() {
           <p className="font-script text-3xl text-hot-pink -rotate-2">
             what we build
           </p>
-          <RevealText className="mt-3 font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight">
+          <RevealText
+            as="h2"
+            className="mt-3 tracking-normal font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight">
             Mobile app development services that drive growth
           </RevealText>
           <p className="mt-5 text-ink/65 leading-relaxed">

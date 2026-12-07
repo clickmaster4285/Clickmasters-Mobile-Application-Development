@@ -56,8 +56,21 @@ function refresh(): Promise<void> {
   return inflight;
 }
 
-/** True when the ERP/CRM has a created page at `path`. */
-export async function hasCmsPage(path: string): Promise<boolean> {
+/**
+ * True when the ERP/CRM has a created page at `path`.
+ *
+ * `backgroundOnMiss`: for URLs the site's own code already serves, answer a
+ * miss from the cached list and refresh it in the background instead of
+ * blocking the request on an ERP round trip. Blocking on every miss put a
+ * CMS fetch (up to REQUEST_TIMEOUT_MS) in front of every normal page view
+ * once the list was 3s old — measured ~0.65s median added per request.
+ * Trade-off: a CRM page created to override an existing code URL takes over
+ * on the next request after the background refresh, not the very first.
+ */
+export async function hasCmsPage(
+  path: string,
+  { backgroundOnMiss = false }: { backgroundOnMiss?: boolean } = {},
+): Promise<boolean> {
   const slug = normalizeSlug(path);
   if (!cached) await refresh();
 
@@ -68,6 +81,10 @@ export async function hasCmsPage(path: string): Promise<boolean> {
     return true;
   }
   // Not in the list: it may have just been created — check fresh.
+  if (age >= MISS_RECHECK_MS && backgroundOnMiss) {
+    void refresh();
+    return false;
+  }
   if (age >= MISS_RECHECK_MS) {
     await refresh();
     return cached!.slugs.has(slug);

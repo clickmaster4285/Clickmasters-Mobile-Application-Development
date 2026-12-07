@@ -8,6 +8,17 @@ import { normalizeSlug } from "@/lib/cms/slug";
 // app/cms-page/[[...slug]]/page.tsx). Only reachable through the rewrite below.
 const CMS_RENDER_PREFIX = "/cms-page";
 
+// Static routes implemented in app/ (guide routes are known via decidePath).
+const CODE_PAGE_SLUGS = new Set([
+  "/",
+  "about",
+  "contact",
+  "services",
+  "solutions",
+  "privacy-policy",
+  "terms",
+]);
+
 // Never CRM pages: API routes and file-like requests (anything with an extension).
 function isPageRequest(pathname: string): boolean {
   if (pathname === "/api" || pathname.startsWith("/api/")) return false;
@@ -27,9 +38,12 @@ export async function proxy(request: NextRequest) {
   // A page created in the CRM wins over everything else at its URL — code
   // pages, guides, retired (410) paths and legacy redirects — so the CRM
   // user decides what lives at any URL (/blog, /about, /, ...).
+  const decision = decidePath(pathname);
   if (isPageRequest(pathname)) {
     const slug = normalizeSlug(pathname);
-    if (await hasCmsPage(slug)) {
+    // Code-owned URLs don't wait on the ERP for a cache miss (see hasCmsPage).
+    const codeOwned = CODE_PAGE_SLUGS.has(slug) || decision.type === "guide";
+    if (await hasCmsPage(slug, { backgroundOnMiss: codeOwned })) {
       const url = request.nextUrl.clone();
       url.pathname =
         slug === "/" ? CMS_RENDER_PREFIX : `${CMS_RENDER_PREFIX}/${slug}`;
@@ -37,7 +51,6 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  const decision = decidePath(pathname);
   if (decision.type === "gone") {
     return new NextResponse("This page has been removed.\n", {
       status: 410,

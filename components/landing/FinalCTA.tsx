@@ -95,7 +95,9 @@ export function FinalCTA() {
           />
         </motion.div>
 
-        <RevealText className="mt-6 font-display font-extrabold text-5xl md:text-8xl tracking-tight leading-[0.95]">
+        <RevealText
+          as="h2"
+          className="mt-6 font-display font-extrabold text-5xl md:text-8xl tracking-tight leading-[0.95]">
           LET'S WORK TOGETHER
         </RevealText>
 

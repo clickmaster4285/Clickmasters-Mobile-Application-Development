@@ -5,7 +5,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { site } from "@/lib/site";
 
-const title = "Privacy Policy | ClickMasters";
+const title = "Privacy Policy | ClickMasters Mobile App Development";
 const description =
   "How ClickMasters handles the information you send us, the analytics this website uses, and how to ask about or delete your data.";
 

@@ -56,9 +56,9 @@ export function Industries() {
       <div className="max-w-[85vw] mx-auto">
         <div className="mb-14 max-w-2xl">
           <p className="font-script text-3xl text-hot-pink">industries</p>
-          <h3 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
+          <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
             we serve
-          </h3>
+          </h2>
           <p className="mt-4 text-ink/70">
             These links go to mobile-app guides. They describe the product
             decisions for that industry. They are not case studies.

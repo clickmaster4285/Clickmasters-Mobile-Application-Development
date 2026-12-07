@@ -98,11 +98,15 @@ export function useMagnetic(intensity = 0.22) {
 export function RevealText({
   children,
   className = "",
+  as = "div",
 }: {
   children: ReactNode;
   className?: string;
+  /** Render as a section heading (h2) instead of a div. */
+  as?: "div" | "h2";
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const Component = as === "h2" ? motion.h2 : motion.div;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 0.85", "end 0.25"],
@@ -115,7 +119,7 @@ export function RevealText({
   const opacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
 
   return (
-    <motion.div
+    <Component
       ref={ref}
       className={className}
       style={{
@@ -130,7 +134,7 @@ export function RevealText({
       }}
     >
       {children}
-    </motion.div>
+    </Component>
   );
 }
 
