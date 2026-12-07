@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 function strokeColor(tone: "electric" | "pink" | "sun" | "ink" = "electric") {
@@ -202,19 +199,13 @@ export function Drift({
   className?: string;
   delay?: number;
 }) {
+  // CSS loop (app/styles.css); no animation library needed.
   return (
-    <motion.div
-      className={className}
-      animate={{ y: [0, -12, 0], rotate: [0, 2, -2, 0] }}
-      transition={{
-        duration: 8,
-        repeat: Infinity,
-        repeatType: "mirror",
-        ease: "easeInOut",
-        delay,
-      }}
+    <div
+      className={`animate-drift ${className}`}
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

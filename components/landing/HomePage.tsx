@@ -1,5 +1,6 @@
-"use client";
-
+// Server component: sections render as static HTML. Only the navbar, the
+// intro screen and the small islands in ./interactive ship JavaScript, and
+// none of them load framer-motion.
 import { CinematicEntry } from "@/components/landing/CinematicEntry";
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
@@ -12,13 +13,12 @@ import { Footer } from "@/components/landing/Footer";
 import { FAQ } from "@/components/landing/FAQ";
 import { Industries } from "@/components/landing/Industries";
 import { FloatingContact } from "@/components/landing/FloatingContact";
-import { useLenisScroll, ParallaxBackdrop } from "@/components/landing/motion";
+import { ParallaxBackdrop } from "@/components/landing/scroll-effects";
+import { ScrollReveal, SmoothScroll } from "@/components/landing/interactive";
 
 export function HomePage() {
-  useLenisScroll();
-
   return (
-    <div className="relative min-h-screen bg-cream overflow-x-hidden">
+    <div className="relative min-h-screen bg-cream overflow-x-clip">
       <ParallaxBackdrop />
       <CinematicEntry />
       <Navbar />
@@ -34,6 +34,8 @@ export function HomePage() {
       </main>
       <Footer />
       <FloatingContact />
+      <ScrollReveal />
+      <SmoothScroll />
     </div>
   );
 }

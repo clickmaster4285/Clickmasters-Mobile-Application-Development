@@ -1,6 +1,4 @@
-"use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Apple,
   ArrowRight,
@@ -13,7 +11,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { services } from "@/data/services";
-import { RevealText } from "./motion";
+import { RevealText } from "./scroll-effects";
+import { revealDelay } from "./reveal";
 
 // Explicit map instead of `import * as Icons` so only these icons are
 // bundled (the wildcard import pulled the whole lucide library into the
@@ -64,17 +63,7 @@ export function ServicesSection() {
           {services.map((service, i) => {
             const Icon = getIcon(service.icon);
             return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.55,
-                  delay: i * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
+              <div key={service.id} data-reveal style={revealDelay(i * 60)}>
                 <Link
                   href={`/${service.slug}`}
                   className="group relative block h-full rounded-3xl border border-ink/10 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_30px_70px_-30px_rgba(0,0,0,0.35)] overflow-hidden"
@@ -111,7 +100,7 @@ export function ServicesSection() {
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>

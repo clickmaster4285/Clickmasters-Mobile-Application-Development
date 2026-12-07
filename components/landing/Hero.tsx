@@ -1,45 +1,14 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import type { ReactNode, RefObject } from "react";
-import { useMagnetic } from "@/components/landing/motion";
+import { MagneticLink } from "@/components/landing/interactive";
 
 const digitalCity = "/assets/marketing/digital-city.webp";
 
-function MagneticLink({
-  href,
-  children,
-  className,
-}: {
-  href: string;
-  children: ReactNode;
-  className: string;
-}) {
-  const ref = useMagnetic();
-  return (
-    <a
-      href={href}
-      ref={ref as RefObject<HTMLAnchorElement>}
-      className={className}
-    >
-      {children}
-    </a>
-  );
-}
-
+// Floating loops are CSS (animate-float-*, app/styles.css), which also
+// handles prefers-reduced-motion; this file renders on the server.
 function PhoneMockup() {
-  const reduceMotion = useReducedMotion();
   return (
-    <motion.div
-      initial={{ y: 0, rotate: -6 }}
-      animate={
-        reduceMotion ? undefined : { y: [0, -10, 0], rotate: [-6, -4, -6] }
-      }
-      transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      className="absolute inset-0"
-    >
+    <div className="animate-float-front absolute inset-0">
       <div className="relative mx-auto h-full w-[68%] rounded-[2.6rem] bg-ink p-2.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] border-[6px] border-ink">
         <div className="absolute top-2.5 left-1/2 -translate-x-1/2 h-5 w-24 rounded-b-2xl bg-ink z-10" />
         <div className="h-full w-full rounded-[2rem] bg-gradient-to-br from-electric via-hot-pink to-sun overflow-hidden relative">
@@ -58,12 +27,7 @@ function PhoneMockup() {
               <p className="font-display font-extrabold text-3xl">Draft</p>
               <div className="mt-2 h-1.5 rounded-full bg-white/20 overflow-hidden">
                 {/* scaleX instead of width: composited, no layout work */}
-                <motion.div
-                  initial={{ scaleX: reduceMotion ? 1 : 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ delay: 0.4, duration: 1 }}
-                  className="h-full w-[82%] origin-left bg-white"
-                />
+                <div className="animate-grow-x h-full w-[82%] origin-left bg-white" />
               </div>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2">
@@ -87,19 +51,13 @@ function PhoneMockup() {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 function PhoneMockupBack() {
-  const reduceMotion = useReducedMotion();
   return (
-    <motion.div
-      initial={{ y: 0, rotate: 6 }}
-      animate={reduceMotion ? undefined : { y: [0, 8, 0], rotate: [6, 8, 6] }}
-      transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-      className="absolute inset-0"
-    >
+    <div className="animate-float-back absolute inset-0">
       <div className="relative ml-auto mr-[6%] h-[88%] mt-[6%] w-[55%] rounded-[2.2rem] bg-ink/90 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.4)] border-[5px] border-ink/80">
         <div className="h-full w-full rounded-[1.8rem] bg-gradient-to-br from-ink via-electric/60 to-ink overflow-hidden p-4 text-white">
           <p className="text-[9px] uppercase tracking-widest opacity-60">
@@ -132,12 +90,11 @@ function PhoneMockupBack() {
           </svg>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
   return (
     <section
       id="top"
@@ -194,12 +151,7 @@ export function Hero() {
           <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-electric/20 via-hot-pink/15 to-sun/30 blur-2xl" />
 
           {/* Digital city visualization */}
-          <motion.div
-            initial={{ y: 0 }}
-            animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-2 left-0 right-0 mx-auto w-[92%] aspect-[16/10] rounded-3xl overflow-hidden border-2 border-ink/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)] rotate-[-3deg]"
-          >
+          <div className="animate-float-y absolute top-2 left-0 right-0 mx-auto w-[92%] aspect-[16/10] rounded-3xl overflow-hidden border-2 border-ink/10 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)] rotate-[-3deg]">
             <Image
               src={digitalCity}
               alt="Abstract city skyline used as a visual for connected mobile products"
@@ -217,7 +169,7 @@ export function Hero() {
                 LIVE
               </span>
             </div>
-          </motion.div>
+          </div>
 
           <div className="absolute bottom-0 right-0 w-[58%] aspect-[3/5]">
             <PhoneMockup />

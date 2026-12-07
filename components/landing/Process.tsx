@@ -1,8 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { RevealText, ScrollFloat } from "./motion";
+import { RevealText, ScrollFloat } from "./scroll-effects";
+import { revealDelay } from "./reveal";
 import {
   Search,
   Layers,
@@ -61,14 +59,15 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative px-6 lg:px-10 py-24 border-t border-border overflow-hidden"
+      className="relative px-6 lg:px-10 py-24 border-t border-border overflow-clip"
     >
       <div className="max-w-[85vw] mx-auto relative">
         <div className="mb-16 max-w-2xl">
           <p className="font-script text-3xl text-hot-pink">our studio path</p>
           <RevealText
             as="h2"
-            className="tracking-normal font-display font-extrabold text-5xl md:text-7xl text-ink leading-none mt-2">
+            className="tracking-normal font-display font-extrabold text-5xl md:text-7xl text-ink leading-none mt-2"
+          >
             powerful process
           </RevealText>
           <p className="mt-6 text-ink/70 text-lg">
@@ -77,11 +76,8 @@ export function Process() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+        <div
+          data-reveal
           className="mb-16 relative rounded-3xl overflow-hidden border border-ink/10 shadow-[0_24px_60px_-25px_rgba(0,0,0,0.35)]"
         >
           <Image
@@ -93,23 +89,14 @@ export function Process() {
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/35 via-transparent to-ink/20" />
-        </motion.div>
+        </div>
 
-        <ScrollFloat
-          yRange={[20, -20]}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 relative"
-        >
+        <ScrollFloat className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 relative">
           {cols.map((c, i) => (
-            <motion.div
+            <div
               key={c.name}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.7,
-                ease: [0.22, 1, 0.36, 1],
-                delay: i * 0.1,
-              }}
+              data-reveal
+              style={revealDelay(i * 100)}
               className={`relative lg:px-8 ${i < cols.length - 1 ? "lg:border-r lg:border-dashed lg:border-ink/15" : ""}`}
             >
               <div className="flex items-baseline gap-3">
@@ -132,7 +119,7 @@ export function Process() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </ScrollFloat>
       </div>

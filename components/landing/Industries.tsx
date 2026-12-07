@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Landmark,
   HeartPulse,
@@ -10,6 +7,7 @@ import {
   Truck,
   Building2,
 } from "lucide-react";
+import { revealDelay } from "./reveal";
 
 const industries = [
   {
@@ -67,13 +65,7 @@ export function Industries() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {industries.map((it, i) => (
-            <motion.div
-              key={it.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-            >
+            <div key={it.name} data-reveal style={revealDelay(i * 60)}>
               <Link
                 href={it.href}
                 className={`${it.color} block rounded-2xl p-8 hover:-translate-y-1 transition-transform`}
@@ -83,7 +75,7 @@ export function Industries() {
                   {it.name}
                 </h3>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

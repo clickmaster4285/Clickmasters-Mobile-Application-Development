@@ -68,8 +68,9 @@
   --color-brand-pink-glow: var(--brand-pink-glow);
   /* --font-montserrat / --font-inter / --font-caveat come from next/font in
      app/layout.tsx (self-hosted, with metric-matched fallbacks). */
-  --font-display: var(--font-montserrat), "Montserrat", var(--font-inter),
-    system-ui, sans-serif;
+  --font-display:
+    var(--font-montserrat), "Montserrat", var(--font-inter), system-ui,
+    sans-serif;
   --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-script: var(--font-caveat), "Caveat", "Pacifico", cursive;
 }
@@ -295,6 +296,318 @@
   .animate-hero-settle,
   .animate-hero-slide-in,
   .animate-nav-drop {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Homepage motion without framer-motion (see components/landing/
+   interactive.tsx). Everything below uses transform/opacity only and is
+   switched off for prefers-reduced-motion.
+   ------------------------------------------------------------------ */
+
+/* Scroll reveal: ScrollReveal adds .reveal-pending only to elements that
+   start below the fold, then .is-revealed when they scroll into view, so
+   nothing visible at load is ever hidden. Without JS, content just shows. */
+[data-reveal] {
+  --reveal-x: 0px;
+  --reveal-y: 24px;
+  --reveal-scale: 1;
+}
+[data-reveal="left"] {
+  --reveal-x: -30px;
+  --reveal-y: 0px;
+}
+[data-reveal="right"] {
+  --reveal-x: 30px;
+  --reveal-y: 0px;
+}
+[data-reveal="scale"] {
+  --reveal-y: 0px;
+  --reveal-scale: 0.9;
+}
+.reveal-pending {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-pending:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
+    scale(var(--reveal-scale));
+}
+
+/* Scroll-linked effects (were framer useScroll). Browsers without
+   scroll-driven animations show the finished state. */
+@keyframes reveal-text {
+  from {
+    background-size: 100% 0%;
+    opacity: 0.25;
+  }
+  to {
+    background-size: 100% 100%;
+    opacity: 1;
+  }
+}
+@keyframes scroll-float {
+  from {
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    transform: translate3d(0, -20px, 0);
+  }
+}
+@keyframes backdrop-back {
+  to {
+    transform: translate3d(0, 30%, 0);
+  }
+}
+@keyframes backdrop-mid {
+  to {
+    transform: translate3d(0, 55%, 0);
+  }
+}
+@utility reveal-text {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-ink) 0%,
+    var(--color-electric) 55%,
+    var(--color-hot-pink) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  /* !important: the old inline style beat text-* classes on the element. */
+  color: transparent !important;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+@supports (animation-timeline: view()) {
+  .reveal-text {
+    animation: reveal-text linear both;
+    animation-timeline: view();
+    /* Same range as the old framer offset ["start 0.85", "end 0.25"]:
+       top at 85% of the viewport -> bottom at 25%. */
+    animation-range: entry 15vh entry calc(100% + 75vh);
+  }
+  .scroll-float {
+    animation: scroll-float linear both;
+    animation-timeline: view();
+  }
+  .backdrop-back {
+    animation: backdrop-back linear both;
+    animation-timeline: scroll(root);
+  }
+  .backdrop-mid {
+    animation: backdrop-mid linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Looping decorative floats (hero phones, city card, CTA doodles). */
+@keyframes float-front {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-4deg);
+  }
+}
+@keyframes float-back {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(8deg);
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(0, -8px, 0) rotate(2deg);
+  }
+  66% {
+    transform: translate3d(0, -12px, 0) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@utility animate-float-front {
+  transform: rotate(-6deg);
+  animation: float-front 8s ease-in-out infinite;
+}
+@utility animate-float-back {
+  transform: rotate(6deg);
+  animation: float-back 9s ease-in-out infinite;
+}
+@utility animate-float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+@utility animate-drift {
+  animation: drift 8s ease-in-out infinite alternate;
+}
+@utility animate-grow-x {
+  animation: grow-x 1s ease-in-out 0.4s both;
+}
+
+/* One-time intro screen (CinematicEntry). */
+@keyframes intro-particle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5), 0)
+      scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0);
+  }
+}
+@keyframes intro-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes intro-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(400%, 0, 0);
+  }
+}
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: var(--intro-opacity, 1);
+    transform: none;
+  }
+}
+@keyframes intro-title {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    text-shadow: 0 0 0 #00e5ff;
+  }
+  60% {
+    text-shadow: 0 0 40px #00e5ff;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    text-shadow: 0 0 12px #00e5ff;
+  }
+}
+@keyframes intro-tagline {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+.intro-overlay {
+  transition: opacity 0.35s ease-in-out;
+}
+.intro-overlay.is-leaving {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending,
+  .reveal-pending:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .reveal-text,
+  .scroll-float,
+  .backdrop-back,
+  .backdrop-mid,
+  .animate-float-front,
+  .animate-float-back,
+  .animate-float-y,
+  .animate-drift,
+  .animate-grow-x {
+    animation: none;
+  }
+}
+
+/* Navbar menus: entrance when mounted (were framer-motion presence). */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--menu-from, 8px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-menu-in {
+  animation: menu-in 0.2s ease-out both;
+}
+@utility animate-menu-in-down {
+  --menu-from: -8px;
+  animation: menu-in 0.2s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-menu-in,
+  .animate-menu-in-down {
     animation: none;
   }
 }

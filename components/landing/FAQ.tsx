@@ -1,9 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useState } from "react";
 import { Plus } from "lucide-react";
 import { FaqJsonLd } from "@/components/seo/StructuredData";
+import { revealDelay } from "./reveal";
 
 const faqs = [
   {
@@ -33,7 +30,6 @@ const faqs = [
 ];
 
 export function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="px-6 lg:px-10 py-24 bg-cream">
       <div className="max-w-4xl mx-auto">
@@ -43,47 +39,27 @@ export function FAQ() {
             Frequently asked questions
           </h2>
         </div>
+        {/* Native <details> (no JS). The shared `name` makes it an
+            accordion: opening one closes the others. */}
         <div className="space-y-3">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <motion.div
-                key={f.q}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
-                className="rounded-2xl border-2 border-ink/10 bg-white overflow-hidden"
-              >
-                <button
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between p-6 text-left hover:bg-ink/[0.02] transition-colors"
-                >
-                  <span className="font-display font-bold text-lg text-ink pr-4">
-                    {f.q}
-                  </span>
-                  <Plus
-                    className={`size-5 text-hot-pink shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-45" : ""
-                    }`}
-                  />
-                </button>
-                <div
-                  className={`grid transition-all duration-300 ease-out ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-6 pb-6 text-ink/70 leading-relaxed">
-                      {f.a}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {faqs.map((f, i) => (
+            <details
+              key={f.q}
+              name="home-faq"
+              open={i === 0}
+              data-reveal
+              style={revealDelay(i * 40)}
+              className="group rounded-2xl border-2 border-ink/10 bg-white overflow-hidden"
+            >
+              <summary className="w-full flex cursor-pointer list-none items-center justify-between p-6 text-left hover:bg-ink/[0.02] transition-colors [&::-webkit-details-marker]:hidden">
+                <span className="font-display font-bold text-lg text-ink pr-4">
+                  {f.q}
+                </span>
+                <Plus className="size-5 text-hot-pink shrink-0 transition-transform duration-300 group-open:rotate-45" />
+              </summary>
+              <p className="px-6 pb-6 text-ink/70 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
       {/* Same questions/answers as rendered above (answers stay in the DOM

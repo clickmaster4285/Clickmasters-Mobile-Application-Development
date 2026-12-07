@@ -1,10 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { Mail, Phone, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
-import { RevealText, useMagnetic, MouseParallax } from "./motion";
+import { MagneticLink, MouseParallax } from "./interactive";
+import { RevealText } from "./scroll-effects";
 import {
   DoodleCircle,
   PaperAirplane,
@@ -14,6 +12,8 @@ import {
   Drift,
   DottedTrail,
 } from "./decor";
+import { revealDelay } from "./reveal";
+
 const growthEngine = "/assets/marketing/growth-engine.webp";
 
 function MagneticCard({
@@ -27,16 +27,15 @@ function MagneticCard({
   children: React.ReactNode;
   rel?: string;
 }) {
-  const ref = useMagnetic(0.18);
   return (
-    <a
-      ref={ref as React.RefObject<HTMLAnchorElement>}
+    <MagneticLink
+      intensity={0.18}
       href={href}
       rel={rel}
       className={`group relative rounded-3xl p-7 will-change-transform overflow-hidden ${className}`}
     >
       {children}
-    </a>
+    </MagneticLink>
   );
 }
 
@@ -44,7 +43,7 @@ export function FinalCTA() {
   return (
     <section
       id="contact"
-      className="relative px-6 lg:px-10 py-32 bg-cream overflow-hidden"
+      className="relative px-6 lg:px-10 py-32 bg-cream overflow-clip"
     >
       <MouseParallax
         strength={12}
@@ -79,13 +78,7 @@ export function FinalCTA() {
       </svg>
 
       <div className="max-w-4xl mx-auto text-center relative">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative inline-block"
-        >
+        <div data-reveal="scale" className="relative inline-block">
           <p className="font-script text-5xl md:text-7xl text-ink -rotate-2">
             grow your app idea
           </p>
@@ -93,30 +86,26 @@ export function FinalCTA() {
             className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-48 text-hot-pink"
             tone="pink"
           />
-        </motion.div>
+        </div>
 
         <RevealText
           as="h2"
-          className="mt-6 font-display font-extrabold text-5xl md:text-8xl tracking-tight leading-[0.95]">
+          className="mt-6 font-display font-extrabold text-5xl md:text-8xl tracking-tight leading-[0.95]"
+        >
           LET'S WORK TOGETHER
         </RevealText>
 
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+        <p
+          data-reveal
+          style={revealDelay(300)}
           className="mt-6 text-ink/70 text-lg max-w-xl mx-auto"
         >
           Tell us your idea. We'll come back within 24 hours with a clear plan,
           timeline, and pricing.
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+        <div
+          data-reveal
           className="mt-16 relative rounded-3xl overflow-hidden border border-ink/10 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.3)]"
         >
           <Image
@@ -130,7 +119,7 @@ export function FinalCTA() {
           <div className="absolute top-4 left-4 rounded-full bg-ink/85 text-cream text-[10px] font-semibold uppercase tracking-[0.25em] px-3 py-1.5">
             Your end-to-end tech partner
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-16 grid sm:grid-cols-3 gap-5 max-w-3xl mx-auto">
           <MagneticCard
