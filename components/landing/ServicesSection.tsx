@@ -42,7 +42,7 @@ export function ServicesSection() {
             as="h2"
             className="mt-3 tracking-normal font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight"
           >
-            Mobile app development services that drive growth
+            Mobile app development services
           </RevealText>
           <p className="mt-5 text-ink/65 leading-relaxed">
             Custom mobile app development services for iOS, Android, and

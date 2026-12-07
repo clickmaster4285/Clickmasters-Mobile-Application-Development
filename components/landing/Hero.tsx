@@ -98,7 +98,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden px-6 pt-36 pb-24 lg:px-10"
+      className="relative overflow-hidden px-6 pt-28 md:pt-36 pb-24 lg:px-10"
     >
       <div className="max-w-[85vw] mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center relative">
         <div>
@@ -110,17 +110,15 @@ export function Hero() {
             · Flutter · React Native
           </p>
 
-          <h1 className="animate-hero-settle mt-6 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-balance">
-            Your{" "}
-            <span className="font-script text-hot-pink italic font-normal text-5xl sm:text-6xl md:text-7xl lg:text-8xl align-baseline">
-              friendly
-            </span>{" "}
-            <br />
-            mobile app <br />
-            development company
+          {/* Brand voice line; the H1 carries the primary keyword. */}
+          <p className="animate-hero-settle mt-6 font-script text-hot-pink text-3xl sm:text-4xl md:text-5xl leading-none">
+            your friendly tech partner
+          </p>
+          <h1 className="animate-hero-settle mt-3 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
+            Mobile app development company for iOS and Android products
           </h1>
 
-          <p className="animate-hero-rise [animation-delay:100ms] mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
+          <p className="animate-hero-rise [animation-delay:100ms] mt-6 md:mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
             ClickMasters is a remote-first mobile app development company
             working with startups and businesses across the United States and
             worldwide. We design and build custom iOS and Android apps, native
@@ -129,7 +127,7 @@ export function Hero() {
             launch, with support after release.
           </p>
 
-          <div className="animate-hero-rise [animation-delay:180ms] mt-10 flex flex-wrap items-center gap-4">
+          <div className="animate-hero-rise [animation-delay:180ms] mt-8 md:mt-10 flex flex-wrap items-center gap-4">
             <MagneticLink
               href="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-hot-pink text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"

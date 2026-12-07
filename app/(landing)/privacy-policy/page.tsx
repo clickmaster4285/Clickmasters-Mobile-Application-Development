@@ -80,14 +80,11 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2>Server logs and browser storage</h2>
+              <h2>Server logs</h2>
               <p>
                 Like most websites, our web server records standard request
                 details, such as IP address, browser type, the page requested,
-                and the time, to operate and secure the site. The homepage also
-                stores a small flag in your browser&apos;s session storage so
-                its intro animation plays only once per visit; it contains no
-                personal information.
+                and the time, to operate and secure the site.
               </p>
             </section>
 

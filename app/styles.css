@@ -233,13 +233,14 @@
  * cause layout shifts. The hero H1 (LCP element) is never hidden: it only
  * slides, so it is painted immediately.
  */
+/* Hero, header and CTA entrances move but never start invisible: if the
+   main thread is busy at load, an opacity fade can stall at 0 and hide
+   the CTA (audit CMD-02). */
 @keyframes hero-rise {
   from {
-    opacity: 0;
     transform: translate3d(0, 16px, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -255,22 +256,18 @@
 
 @keyframes hero-slide-in {
   from {
-    opacity: 0;
     transform: translate3d(24px, 0, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes nav-drop {
   from {
-    opacity: 0;
     transform: translate3d(0, -24px, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

@@ -3,7 +3,7 @@ import { HomePage } from "@/components/landing/HomePage";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { site } from "@/lib/site";
 
-const title = "Mobile App Development Company: iOS & Android | ClickMasters";
+const title = "Mobile App Development Company in the USA | ClickMasters";
 const description =
   "ClickMasters is a mobile app development company serving the US and worldwide, building iOS, Android, Flutter and React Native apps from idea to launch.";
 const ogImage = {

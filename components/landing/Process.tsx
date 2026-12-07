@@ -68,7 +68,7 @@ export function Process() {
             as="h2"
             className="tracking-normal font-display font-extrabold text-5xl md:text-7xl text-ink leading-none mt-2"
           >
-            powerful process
+            Our app development process
           </RevealText>
           <p className="mt-6 text-ink/70 text-lg">
             A proven, transparent workflow that turns ambitious ideas into

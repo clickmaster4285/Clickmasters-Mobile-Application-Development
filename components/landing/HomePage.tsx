@@ -1,7 +1,6 @@
-// Server component: sections render as static HTML. Only the navbar, the
-// intro screen and the small islands in ./interactive ship JavaScript, and
+// Server component: sections render as static HTML. Only the navbar and
+// the small islands in ./interactive ship JavaScript, and
 // none of them load framer-motion.
-import { CinematicEntry } from "@/components/landing/CinematicEntry";
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
 import { ServicesSection } from "@/components/landing/ServicesSection";
@@ -20,7 +19,9 @@ export function HomePage() {
   return (
     <div className="relative min-h-screen bg-cream overflow-x-clip">
       <ParallaxBackdrop />
-      <CinematicEntry />
+      {/* The CinematicEntry intro screen is not mounted: it can only appear
+          after the server-rendered page has painted, so it covered the
+          header and CTAs at ~2 s on mobile (audit CMD-02). */}
       <Navbar />
       <main>
         <Hero />

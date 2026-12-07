@@ -55,7 +55,7 @@ export function Industries() {
         <div className="mb-14 max-w-2xl">
           <p className="font-script text-3xl text-hot-pink">industries</p>
           <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
-            we serve
+            Industries we serve
           </h2>
           <p className="mt-4 text-ink/70">
             Looking for a healthcare, banking, or e-commerce mobile app

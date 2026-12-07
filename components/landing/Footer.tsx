@@ -24,7 +24,10 @@ export function Footer() {
             />
             <p className="text-sm text-cream/60 max-w-xs leading-relaxed">
               ClickMasters is a{" "}
-              <Link href="/" className="text-cream/80 hover:text-hot-pink">
+              <Link
+                href="/"
+                className="text-cream/80 underline underline-offset-2 hover:text-hot-pink"
+              >
                 mobile app development company
               </Link>{" "}
               building iOS, Android, Flutter, and React Native apps. The guides
