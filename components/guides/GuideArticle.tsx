@@ -65,11 +65,15 @@ export function GuideArticle({ guide }: { guide: Guide }) {
             ))}
           </div>
           {guide.faq?.length ? (
-            <PageFaq items={guide.faq} className="mt-14" />
+            <PageFaq
+              items={guide.faq}
+              heading={`${guide.h1}: frequently asked questions`}
+              className="mt-14"
+            />
           ) : null}
           <div className="mt-12 rounded-3xl bg-ink text-cream p-8">
             <h2 className="font-display font-extrabold text-3xl">
-              Ask for a scoped plan
+              Get a scoped plan: {guide.h1}
             </h2>
             <p className="mt-3 text-cream/70 leading-relaxed">
               Send the flows, the platforms, and the systems the app must call.
@@ -84,11 +88,16 @@ export function GuideArticle({ guide }: { guide: Guide }) {
             </Link>
           </div>
           <div className="mt-14">
-            <h2 className="font-display font-bold text-2xl">Related guides</h2>
+            <h2 className="font-display font-bold text-2xl">
+              Guides related to {guide.h1}
+            </h2>
             <ul className="mt-4 space-y-3">
               {related.map((item) => (
                 <li key={item.path}>
-                  <Link href={item.path} className="font-semibold text-hot-pink">
+                  <Link
+                    href={item.path}
+                    className="font-semibold text-hot-pink"
+                  >
                     {item.h1}
                   </Link>
                   <p className="text-sm text-ink/60">{item.description}</p>

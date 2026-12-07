@@ -309,7 +309,11 @@ export default function ContactPage() {
           </div>
         </section>
         <div className="px-6 lg:px-10 pb-24">
-          <PageFaq items={contactFaqs} className="max-w-3xl mx-auto" />
+          <PageFaq
+            items={contactFaqs}
+            heading="Questions before you contact us"
+            className="max-w-3xl mx-auto"
+          />
         </div>
       </main>
       <BreadcrumbJsonLd trail={[{ name: "Contact", path: "/contact" }]} />

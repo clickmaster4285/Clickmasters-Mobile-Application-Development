@@ -7,9 +7,12 @@ import { FaqJsonLd, type FaqItem } from "@/components/seo/StructuredData";
  */
 export function PageFaq({
   items,
+  heading = "Frequently asked questions",
   className = "",
 }: {
   items: FaqItem[];
+  /** Page-specific heading, so H2 text is not duplicated across pages. */
+  heading?: string;
   className?: string;
 }) {
   if (items.length === 0) return null;
@@ -19,7 +22,7 @@ export function PageFaq({
         id="page-faq-heading"
         className="font-display font-extrabold text-3xl text-ink"
       >
-        Frequently asked questions
+        {heading}
       </h2>
       <div className="mt-6 space-y-3">
         {items.map((item) => (

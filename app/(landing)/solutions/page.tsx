@@ -196,7 +196,11 @@ export default function SolutionsPage() {
         </section>
 
         <div className="px-6 lg:px-10 pb-24">
-          <PageFaq items={solutionsFaqs} className="max-w-3xl mx-auto" />
+          <PageFaq
+            items={solutionsFaqs}
+            heading="Industry app questions"
+            className="max-w-3xl mx-auto"
+          />
         </div>
 
         <section className="px-6 lg:px-10 py-24 bg-ink text-cream text-center">
