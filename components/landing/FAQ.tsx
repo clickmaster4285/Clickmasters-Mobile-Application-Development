@@ -34,7 +34,7 @@ export function FAQ() {
     <section id="faq" className="px-6 lg:px-10 py-24 bg-cream">
       <div className="max-w-4xl mx-auto">
         <div className="mb-14 text-center">
-          <p className="font-script text-3xl text-hot-pink">questions?</p>
+          <p className="font-script text-3xl text-pink-strong">questions?</p>
           <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
             Frequently asked questions
           </h2>
@@ -55,7 +55,7 @@ export function FAQ() {
                 <span className="font-display font-bold text-lg text-ink pr-4">
                   {f.q}
                 </span>
-                <Plus className="size-5 text-hot-pink shrink-0 transition-transform duration-300 group-open:rotate-45" />
+                <Plus className="size-5 text-pink-strong shrink-0 transition-transform duration-300 group-open:rotate-45" />
               </summary>
               <p className="px-6 pb-6 text-ink/70 leading-relaxed">{f.a}</p>
             </details>

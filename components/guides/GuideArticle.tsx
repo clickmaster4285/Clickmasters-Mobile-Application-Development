@@ -99,7 +99,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
               </>
             ) : null}
           </nav>
-          <p className="mt-8 font-script text-3xl text-hot-pink">guide</p>
+          <p className="mt-8 font-script text-3xl text-pink-strong">guide</p>
           <h1 className="mt-2 font-display font-extrabold text-4xl md:text-6xl leading-[0.95] tracking-tight">
             {guide.h1}
           </h1>
@@ -143,7 +143,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
             </p>
             <Link
               href="/contact"
-              className="mt-6 inline-flex rounded-full bg-hot-pink px-6 py-3 font-semibold text-white"
+              className="mt-6 inline-flex rounded-full bg-pink-strong px-6 py-3 font-semibold text-white"
             >
               Contact ClickMasters
             </Link>
@@ -157,7 +157,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
                 <li key={item.path}>
                   <Link
                     href={item.path}
-                    className="font-semibold text-hot-pink"
+                    className="font-semibold text-pink-strong"
                   >
                     {item.h1}
                   </Link>

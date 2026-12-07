@@ -103,7 +103,7 @@ export function Footer() {
           </div>
         </div>
         <CmsFooterColumns />
-        <div className="mt-12 pt-8 border-t border-cream/10 flex flex-wrap justify-between items-center gap-4 text-xs text-cream/40">
+        <div className="mt-12 pt-8 border-t border-cream/10 flex flex-wrap justify-between items-center gap-4 text-xs text-cream/60">
           <p>© {new Date().getFullYear()} ClickMasters.</p>
           <nav aria-label="Legal" className="flex gap-5">
             <Link href="/privacy" className="hover:text-hot-pink">

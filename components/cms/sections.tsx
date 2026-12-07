@@ -53,7 +53,7 @@ const contentOf = (p: SectionProps): C => p.section.content ?? {};
 
 const SHADOW = "shadow-[0_30px_70px_-30px_rgba(0,0,0,0.3)]";
 const ARROW_LINK =
-  "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-hot-pink";
+  "mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-pink-strong";
 
 // ERP "header" / "footer" sections are intentionally not rendered: CMS
 // pages use the site's own Navbar and Footer (see CmsPage).
@@ -493,7 +493,7 @@ function TestimonialsSection(p: SectionProps) {
       >
         {asItems(c.items).map((item, i) => (
           <Card key={i} className="flex h-full flex-col">
-            <Quote className="size-8 text-hot-pink" />
+            <Quote className="size-8 text-pink-strong" />
             <blockquote className="mt-4 flex-1 leading-relaxed text-[var(--cms-fg-muted)]">
               “{text(item.quote)}”
             </blockquote>
@@ -595,7 +595,7 @@ function PricingSection(p: SectionProps) {
               }`}
             >
               {featured && (
-                <span className="absolute right-6 top-6 rounded-full bg-hot-pink px-3 py-1 text-xs font-bold text-white">
+                <span className="absolute right-6 top-6 rounded-full bg-pink-strong px-3 py-1 text-xs font-bold text-white">
                   Popular
                 </span>
               )}
@@ -795,7 +795,7 @@ const INPUT =
   "h-12 w-full rounded-2xl border-2 border-[var(--cms-border)] bg-[var(--cms-card)] px-4 text-sm text-[var(--cms-fg)] placeholder:text-[var(--cms-fg-muted)] transition-colors focus:border-hot-pink focus:outline-none";
 
 const SUBMIT =
-  "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-hot-pink px-7 font-semibold text-white shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300 hover:-translate-y-0.5";
+  "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-pink-strong px-7 font-semibold text-white shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300 hover:-translate-y-0.5";
 
 const TILE =
   "flex items-start gap-4 rounded-3xl border border-[var(--cms-border)] bg-[var(--cms-card)] p-5";

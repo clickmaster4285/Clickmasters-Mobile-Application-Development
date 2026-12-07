@@ -232,7 +232,7 @@ export function CmsLink({
 
 // Same as the Hero's "pink pill" and "ink outline" buttons.
 const BUTTON_PRIMARY =
-  "group inline-flex items-center gap-2 rounded-full bg-hot-pink px-7 py-4 font-semibold text-white shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300 hover:-translate-y-0.5";
+  "group inline-flex items-center gap-2 rounded-full bg-pink-strong px-7 py-4 font-semibold text-white shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300 hover:-translate-y-0.5";
 const BUTTON_SECONDARY =
   "inline-flex items-center gap-2 rounded-full border-2 border-[var(--cms-fg)] px-7 py-4 font-semibold text-[var(--cms-fg)] transition-colors hover:bg-[var(--cms-fg)] hover:text-[var(--cms-bg)]";
 

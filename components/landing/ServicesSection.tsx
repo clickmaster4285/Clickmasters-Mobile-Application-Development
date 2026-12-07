@@ -35,7 +35,7 @@ export function ServicesSection() {
     <section id="services" className="relative px-6 lg:px-10 py-28 bg-cream">
       <div className="max-w-[85vw] mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="font-script text-3xl text-hot-pink -rotate-2">
+          <p className="font-script text-3xl text-pink-strong -rotate-2">
             what we build
           </p>
           <RevealText
@@ -95,7 +95,7 @@ export function ServicesSection() {
                     )}
                   </div>
 
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-hot-pink">
+                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-pink-strong">
                     Learn more
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                   </div>
