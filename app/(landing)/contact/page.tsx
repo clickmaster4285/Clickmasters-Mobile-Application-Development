@@ -15,6 +15,10 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
 import { site } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
+import { PageFaq } from "@/components/landing/PageFaq";
+import { RouteBreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { contactFaqs } from "@/content/guides/faqs";
 
 const channels = [
   {
@@ -80,6 +84,8 @@ export default function ContactPage() {
       "",
       payload.message,
     ].join("\n");
+    // Only the form id and method: no name, email or message text.
+    trackEvent("generate_lead", { form_id: "contact", method: "email_app" });
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("App project")}&body=${encodeURIComponent(body)}`;
     form.reset();
     setStatus("success");
@@ -125,7 +131,9 @@ export default function ContactPage() {
                       key={c.label}
                       href={c.href}
                       rel={
-                        c.href.startsWith("https://") ? site.whatsappRel : undefined
+                        c.href.startsWith("https://")
+                          ? site.whatsappRel
+                          : undefined
                       }
                       className="block hover:-translate-y-0.5 transition-transform"
                     >
@@ -254,27 +262,28 @@ export default function ContactPage() {
               decision.
             </p>
             <p>
-              List the systems the app must call. A booking tool, a till, a
-              bank core, a clinical sandbox, or nothing yet. &quot;Nothing
-              yet&quot; is a valid answer and it changes the estimate, because
-              the app then needs somewhere to keep accounts and records. Also
-              say which countries you will ship to. Store rules and tax on
-              digital goods are not the same everywhere.
+              List the systems the app must call. A booking tool, a till, a bank
+              core, a clinical sandbox, or nothing yet. &quot;Nothing yet&quot;
+              is a valid answer and it changes the estimate, because the app
+              then needs somewhere to keep accounts and records. Also say which
+              countries you will ship to. Store rules and tax on digital goods
+              are not the same everywhere.
             </p>
             <p>
               Separate what is in the first release from what can wait. A
-              customer flow and a staff console are often two releases. Payments,
-              offline use, and chat are line items, not adjectives. If you have
-              a deadline, say what the deadline is for: a TestFlight build, a
-              closed Play test, or a public listing. Those are different dates.
+              customer flow and a staff console are often two releases.
+              Payments, offline use, and chat are line items, not adjectives. If
+              you have a deadline, say what the deadline is for: a TestFlight
+              build, a closed Play test, or a public listing. Those are
+              different dates.
             </p>
             <p>
               You can reach the studio at {site.email} or {site.phoneDisplay}.
               WhatsApp uses the same phone number as the call button. We reply
               with questions when the note is missing a platform or a job, and
               with a scoped plan when the note has both. We do not send a price
-              from a slogan, and we do not attach review scores or awards to
-              the reply.
+              from a slogan, and we do not attach review scores or awards to the
+              reply.
             </p>
             <p>
               If you are still choosing a topic, start with the{" "}
@@ -297,15 +306,23 @@ export default function ContactPage() {
               Include your name, a return email, and whether you need a
               discovery conversation or a build. If a vendor already holds the
               store accounts, say who can invite a developer. If the app handles
-              health or financial data, say who owns the policy. You do not
-              need a visual design. You do need the job the first version must
+              health or financial data, say who owns the policy. You do not need
+              a visual design. You do need the job the first version must
               complete. We would rather delay a quote by a day than price a
               product nobody has described. The phone number and the WhatsApp
               link are the same line, {site.phoneDisplay}.
             </p>
           </div>
         </section>
+        <div className="px-6 lg:px-10 pb-24">
+          <PageFaq
+            items={contactFaqs}
+            heading="Questions before you contact us"
+            className="max-w-3xl mx-auto"
+          />
+        </div>
       </main>
+      <RouteBreadcrumbJsonLd path="/contact" />
       <Footer />
     </div>
   );

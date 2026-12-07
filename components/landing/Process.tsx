@@ -1,8 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { RevealText, ScrollFloat } from "./motion";
+import { RevealText, ScrollFloat } from "./scroll-effects";
+import { revealDelay } from "./reveal";
 import {
   Search,
   Layers,
@@ -21,7 +19,7 @@ const cols: {
 }[] = [
   {
     name: "Understand",
-    color: "text-hot-pink",
+    color: "bg-hot-pink",
     items: [
       { label: "UX Research & Strategy", icon: Search },
       { label: "Product Architecture", icon: Layers },
@@ -30,7 +28,7 @@ const cols: {
   },
   {
     name: "Analyze",
-    color: "text-electric",
+    color: "bg-electric",
     items: [
       { label: "Market & competitive research", icon: Search },
       { label: "Data architecture", icon: Layers },
@@ -39,7 +37,7 @@ const cols: {
   },
   {
     name: "Build",
-    color: "text-ink",
+    color: "bg-ink",
     items: [
       { label: "Native iOS & Android", icon: Smartphone },
       { label: "Cross-Platform Development", icon: Globe },
@@ -48,7 +46,7 @@ const cols: {
   },
   {
     name: "Ship",
-    color: "text-whatsapp",
+    color: "bg-whatsapp",
     items: [
       { label: "QA & Automated Testing", icon: ShieldCheck },
       { label: "Release management", icon: GitBranch },
@@ -61,13 +59,16 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative px-6 lg:px-10 py-24 border-t border-border overflow-hidden"
+      className="relative px-6 lg:px-10 py-24 border-t border-border overflow-clip"
     >
       <div className="max-w-[85vw] mx-auto relative">
         <div className="mb-16 max-w-2xl">
           <p className="font-script text-3xl text-hot-pink">our studio path</p>
-          <RevealText className="font-display font-extrabold text-5xl md:text-7xl text-ink leading-none mt-2">
-            powerful process
+          <RevealText
+            as="h2"
+            className="tracking-normal font-display font-extrabold text-5xl md:text-7xl text-ink leading-none mt-2"
+          >
+            Our app development process
           </RevealText>
           <p className="mt-6 text-ink/70 text-lg">
             A proven, transparent workflow that turns ambitious ideas into
@@ -75,11 +76,8 @@ export function Process() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+        <div
+          data-reveal
           className="mb-16 relative rounded-3xl overflow-hidden border border-ink/10 shadow-[0_24px_60px_-25px_rgba(0,0,0,0.35)]"
         >
           <Image
@@ -91,32 +89,27 @@ export function Process() {
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/35 via-transparent to-ink/20" />
-        </motion.div>
+        </div>
 
-        <ScrollFloat
-          yRange={[20, -20]}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 relative"
-        >
+        <ScrollFloat className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-0 relative">
           {cols.map((c, i) => (
-            <motion.div
+            <div
               key={c.name}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.7,
-                ease: [0.22, 1, 0.36, 1],
-                delay: i * 0.1,
-              }}
+              data-reveal
+              style={revealDelay(i * 100)}
               className={`relative lg:px-8 ${i < cols.length - 1 ? "lg:border-r lg:border-dashed lg:border-ink/15" : ""}`}
             >
+              {/* Step names are ink for contrast (pink/green on cream fail
+                  WCAG); the brand colour is a decorative dot. */}
               <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className={`size-2.5 shrink-0 self-center rounded-full ${c.color}`}
+                />
                 <span className="font-script text-xl text-ink/30">
                   0{i + 1}
                 </span>
-                <h3
-                  className={`font-display font-extrabold text-3xl md:text-4xl ${c.color}`}
-                >
+                <h3 className="font-display font-extrabold text-3xl md:text-4xl text-ink">
                   {c.name}
                 </h3>
               </div>
@@ -130,7 +123,7 @@ export function Process() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </ScrollFloat>
       </div>

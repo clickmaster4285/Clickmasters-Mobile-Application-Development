@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./styles.css";
 import { Providers } from "./providers";
-import { Geist } from "next/font/google";
+import { Caveat, Inter, Montserrat } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
 import { CmsNavProvider } from "@/components/cms/CmsNavContext";
@@ -13,9 +14,38 @@ import {
   erpAntiFlickerScript,
 } from "@/lib/cms/anti-flicker";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
-import { site } from "@/lib/site";
+import { defaultOgImage, site } from "@/lib/site";
+import { analyticsEnabled, analyticsIds } from "@/lib/analytics";
+import { TagScripts } from "@/components/analytics/TagScripts";
+import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+// Self-hosted brand fonts (previously a render-blocking Google Fonts <link>
+// with display=swap). next/font preloads them and generates size-adjusted
+// fallbacks, so the hero text does not reflow when the web fonts arrive.
+// Only the fonts used by the hero H1 (the LCP element) are preloaded;
+// Inter (body copy) loads normally and swaps in without a layout shift.
+// (Geist was removed: it was only set on <html> and always overridden by
+// the body font, but its preload still cost ~29 KB before first paint.)
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  preload: false,
+});
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
+// GA4, GTM and Clarity load only when a valid ID is configured (README.md,
+// lib/analytics.ts). None are set in the repo.
+const gaMeasurementId = analyticsIds.ga;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,16 +54,17 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: site.description,
+  // Site-wide share defaults only. No url/title/description here: pages
+  // inherited the homepage's values from these (see completeSocialMetadata
+  // in lib/cms/metadata.ts, which fills them per page).
   openGraph: {
-    title: "ClickMasters | iOS and Android App Development",
-    description: site.description,
     type: "website",
-    url: site.url,
+    siteName: site.name,
+    images: [defaultOgImage],
   },
   twitter: {
-    card: "summary",
-    title: "ClickMasters | iOS and Android App Development",
-    description: site.description,
+    card: "summary_large_image",
+    images: [defaultOgImage.url],
   },
   verification: {
     google: "8Q2IR2BEPc-qizdU0b-FRF6r3OLYynSSTTK-4h-HZIU",
@@ -76,7 +107,12 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={cn("font-sans", geist.variable)}
+      className={cn(
+        "font-sans",
+        montserrat.variable,
+        inter.variable,
+        caveat.variable,
+      )}
       style={erpThemeVars}
       // The anti-flicker <head> script may set data-erp-pending before hydration.
       suppressHydrationWarning
@@ -92,25 +128,18 @@ export default async function RootLayout({
             />
           </>
         )}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap"
-        />
       </head>
       <body>
         {/* Must stay before {children}: see ErpPageEdits for why. Renders no DOM. */}
         <ErpPageEdits editedSlugs={editedSlugs} antiFlicker={antiFlicker} />
         <SiteJsonLd />
+        <TagScripts />
+        {analyticsEnabled && <AnalyticsEvents />}
         <CmsNavProvider header={cmsHeaderNav} footer={cmsFooterColumns}>
           <Providers>{children}</Providers>
         </CmsNavProvider>
       </body>
+      {gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}
     </html>
   );
 }

@@ -1,14 +1,33 @@
-"use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import * as Icons from "lucide-react";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import {
+  Apple,
+  ArrowRight,
+  Bot,
+  Building2,
+  CircleDollarSign,
+  Code,
+  RefreshCw,
+  Rocket,
+  type LucideIcon,
+} from "lucide-react";
 import { services } from "@/data/services";
-import { RevealText } from "./motion";
+import { RevealText } from "./scroll-effects";
+import { revealDelay } from "./reveal";
+
+// Explicit map instead of `import * as Icons` so only these icons are
+// bundled (the wildcard import pulled the whole lucide library into the
+// homepage JS). Add an entry here when data/services.ts uses a new icon.
+const iconMap: Record<string, LucideIcon> = {
+  Apple,
+  Bot,
+  Building2,
+  CircleDollarSign,
+  RefreshCw,
+  Rocket,
+};
 
 function getIcon(name: string): LucideIcon {
-  const lib = Icons as unknown as Record<string, LucideIcon>;
-  return lib[name] ?? Icons.Code;
+  return iconMap[name] ?? Code;
 }
 
 export function ServicesSection() {
@@ -19,12 +38,24 @@ export function ServicesSection() {
           <p className="font-script text-3xl text-hot-pink -rotate-2">
             what we build
           </p>
-          <RevealText className="mt-3 font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight">
-            Services that drive digital growth
+          <RevealText
+            as="h2"
+            className="mt-3 tracking-normal font-display font-extrabold text-4xl md:text-5xl text-ink leading-tight"
+          >
+            Mobile app development services
           </RevealText>
           <p className="mt-5 text-ink/65 leading-relaxed">
-            End-to-end mobile development expertise — from concept to launch and
-            beyond.
+            Custom mobile app development services for iOS, Android, and
+            cross-platform products, from concept to launch and beyond. Our{" "}
+            <Link
+              href="/ios-development/swift-app-development"
+              className="text-ink underline decoration-hot-pink/60 underline-offset-4 hover:text-hot-pink"
+            >
+              iOS app development services
+            </Link>{" "}
+            cover native Swift builds, and we also provide web app development
+            services for the dashboards, admin panels, and APIs your app relies
+            on.
           </p>
         </div>
 
@@ -32,17 +63,7 @@ export function ServicesSection() {
           {services.map((service, i) => {
             const Icon = getIcon(service.icon);
             return (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.55,
-                  delay: i * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
+              <div key={service.id} data-reveal style={revealDelay(i * 60)}>
                 <Link
                   href={`/${service.slug}`}
                   className="group relative block h-full rounded-3xl border border-ink/10 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_30px_70px_-30px_rgba(0,0,0,0.35)] overflow-hidden"
@@ -79,7 +100,7 @@ export function ServicesSection() {
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>

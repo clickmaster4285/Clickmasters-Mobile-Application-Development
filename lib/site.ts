@@ -11,6 +11,45 @@ export const site = {
     "ClickMasters builds iOS, Android, Flutter, and React Native apps and publishes practical guides on cost, store listings, and industry apps.",
 };
 
+type PostalAddress = {
+  streetAddress: string;
+  addressLocality: string;
+  addressRegion?: string;
+  postalCode?: string;
+  /** ISO 3166-1 alpha-2, e.g. "US". */
+  addressCountry: string;
+};
+
+/**
+ * Company facts for the About page and the Organization schema (audit
+ * CMD-07 / PF-02). Fill a field only with a verified fact from the owner;
+ * empty fields are not rendered or emitted. Nothing below is set yet
+ * except what the site already states.
+ */
+export const company: {
+  /** Stated on the contact page and in the homepage copy. */
+  workingModel: string;
+  founder?: { name: string; role?: string; url?: string };
+  foundingYear?: number;
+  office?: PostalAddress;
+  /** e.g. "12 engineers and designers"; only a real, current figure. */
+  team?: string;
+  /** Official profiles the company owns (LinkedIn, Clutch, GitHub...). */
+  sameAs: string[];
+} = {
+  workingModel:
+    "Remote-first, working with clients in the United States and worldwide",
+  sameAs: [],
+};
+
+/** Default share image (public/og-image.png, 1200x630) for every page. */
+export const defaultOgImage = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "ClickMasters, mobile app development company for iOS, Android, Flutter and React Native apps",
+};
+
 export function capDescription(text: string, max = 155) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;

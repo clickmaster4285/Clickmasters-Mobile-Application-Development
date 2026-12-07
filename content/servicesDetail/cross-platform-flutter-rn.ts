@@ -24,7 +24,7 @@ export const data = [
 
 **Key takeaways**
 
-- Flutter compiles to native ARM code and renders its own UI via the Impeller engine, which is why it avoids the \"webview feel\" of older hybrid frameworks.
+- Flutter compiles to native ARM code and renders its own UI via the Impeller engine, which is why it avoids the "webview feel" of older hybrid frameworks.
 - One codebase covers iOS, Android, web, and desktop — but budget real platform-specific work: teams we've worked with spend **10–20%** of effort on per-platform polish.
 - Flutter is usually the wrong choice for apps that live inside platform-specific APIs (widgets-heavy iOS experiences, Wear OS/watchOS-first products, or apps needing bleeding-edge OS features on day one).
 - A mid-complexity Flutter app costs **$50,000–$120,000** from a hybrid US/nearshore team versus **$90,000–$200,000** for two native builds.
@@ -46,7 +46,7 @@ For development workflow, Flutter's headline feature is **hot reload**: code cha
 
 Flutter's sweet spot is the standard business app — the category that covers most of what gets built: marketplaces, fintech and banking front-ends, e-commerce, health and fitness, internal enterprise tools, and MVPs that need to hit both stores on a startup budget. It is especially strong when brand-consistent custom UI matters more than platform-native chrome, because Flutter renders your design identically on both platforms instead of translating it through each platform's components.
 
-> 💡 **Key insight:** The biggest driver of a good outcome with DRAFT 1 of 1,000 — Cluster: Cross-Platform · Brief: \"flutter mobile app development\" is clear scope and realistic expectations. Teams that define success criteria up front — and choose the right partner or approach rather than the cheapest — consistently get better results.
+> 💡 **Key insight:** The biggest driver of a good outcome with DRAFT 1 of 1,000 — Cluster: Cross-Platform · Brief: "flutter mobile app development" is clear scope and realistic expectations. Teams that define success criteria up front — and choose the right partner or approach rather than the cheapest — consistently get better results.
 
 ## Benefits vs Limitations: The Honest Take
 
@@ -74,7 +74,7 @@ Deeper comparisons: · [cross-platform mobile development → cluster pillar].
 
 ## Expert Predictions & Trends for 2026
 
-> \"[Quote about Impeller maturity / Dart 3 macros / Flutter's trajectory vs Kotlin Multiplatform]\" — ****,
+> "[Quote about Impeller maturity / Dart 3 macros / Flutter's trajectory vs Kotlin Multiplatform]" — ****,
 
 The trend line worth watching honestly: Kotlin Multiplatform is emerging as the strongest challenger for teams that want shared logic with fully native UI, and any evergreen Flutter page should track that comparison rather than pretend the landscape is static.
 

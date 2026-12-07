@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Landmark,
   HeartPulse,
@@ -10,6 +7,7 @@ import {
   Truck,
   Building2,
 } from "lucide-react";
+import { revealDelay } from "./reveal";
 
 const industries = [
   {
@@ -56,23 +54,18 @@ export function Industries() {
       <div className="max-w-[85vw] mx-auto">
         <div className="mb-14 max-w-2xl">
           <p className="font-script text-3xl text-hot-pink">industries</p>
-          <h3 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
-            we serve
-          </h3>
+          <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
+            Industries we serve
+          </h2>
           <p className="mt-4 text-ink/70">
-            These links go to mobile-app guides. They describe the product
-            decisions for that industry. They are not case studies.
+            Looking for a healthcare, banking, or e-commerce mobile app
+            development company? These guides describe the product decisions for
+            each industry. They are not case studies.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {industries.map((it, i) => (
-            <motion.div
-              key={it.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-            >
+            <div key={it.name} data-reveal style={revealDelay(i * 60)}>
               <Link
                 href={it.href}
                 className={`${it.color} block rounded-2xl p-8 hover:-translate-y-1 transition-transform`}
@@ -82,7 +75,7 @@ export function Industries() {
                   {it.name}
                 </h3>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

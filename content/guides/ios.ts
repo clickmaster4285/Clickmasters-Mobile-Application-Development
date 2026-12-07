@@ -29,7 +29,7 @@ export const iosGuides: Guide[] = [
     kind: "article",
     path: `${hub}/swift-app-development`,
     hubPath: hub,
-    title: "Swift App Development | ClickMasters",
+    title: "Swift iOS App Development Services | ClickMasters",
     description:
       "What Swift and SwiftUI are used for in an iPhone app, how modules are split, and what to decide before writing the first screen.",
     h1: "Swift app development",
@@ -42,7 +42,7 @@ export const iosGuides: Guide[] = [
       "Testing a Swift app is a mix of unit tests for pricing, permissions, and parsing, and UI tests for the few flows that must not break: sign-in, the core task, and purchase or submission. A thousand snapshot tests of static screens do not replace one test that walks the happy path on a device. This is a description of a sensible test mix, not a claim that we ran a benchmark on a particular suite.",
       "Interoperability with Objective-C still appears in older codebases and in some Apple APIs. Bridging is fine. Rewriting a stable Objective-C library as a first task is usually not. Wrap it, call it from Swift, and replace it when the behavior must change.",
       "Shipping Swift code includes a minimum iOS version. Supporting too many years multiplies the layout bugs and blocks newer APIs. Pick a floor from the devices your audience still uses, write it down, and stop debating it in every ticket. The App Store page for the product should match that floor so people on older phones are not offered an install that will not run.",
-      "ClickMasters writes Swift for native Apple apps. Use this page to prepare a build, then contact the studio with the screens you need and the systems they must talk to. Nothing on this page is a first-hand performance test.",
+      "ClickMasters provides iOS app development services in Swift for native Apple apps. Use this page to prepare a build, then contact the studio with the screens you need and the systems they must talk to. Nothing on this page is a first-hand performance test.",
     ],
   },
   {

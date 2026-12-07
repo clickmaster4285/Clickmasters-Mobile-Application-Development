@@ -1,21 +1,16 @@
 import { site } from "@/lib/site";
 
+// Child sitemaps carry their own dates; the index omits <lastmod> rather
+// than stamping every request with the current time.
 export async function GET() {
-  const lastModified = new Date().toISOString();
+  const maps = [
+    "sitemap_pages.xml",
+    "sitemap_services.xml",
+    "sitemap_solutions.xml",
+  ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${site.url}/sitemap_pages.xml</loc>
-    <lastmod>${lastModified}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${site.url}/sitemap_services.xml</loc>
-    <lastmod>${lastModified}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${site.url}/sitemap_solutions.xml</loc>
-    <lastmod>${lastModified}</lastmod>
-  </sitemap>
+${maps.map((m) => `  <sitemap>\n    <loc>${site.url}/${m}</loc>\n  </sitemap>`).join("\n")}
 </sitemapindex>`;
 
   return new Response(sitemap, {

@@ -5,7 +5,7 @@ export const industryGuides: Guide[] = [
     kind: "article",
     path: "/industry-healthcare/medical-mobile-app-development",
     hubPath: "/solutions",
-    title: "Medical Mobile App Development | ClickMasters",
+    title: "Healthcare & Medical Mobile App Development | ClickMasters",
     description:
       "What a medical mobile app has to decide about data, consent, offline notes, and clinical safety before anyone picks a framework.",
     h1: "Medical mobile app development",
@@ -18,7 +18,7 @@ export const industryGuides: Guide[] = [
       "Integrations are the schedule. A mobile client that must read appointments from an existing system needs a supported interface, test patients, and a sandbox. Promising a launch date before the sandbox exists is how healthcare apps slip. Video visits add a media vendor, a consent line, and a fallback when the camera is denied.",
       "App stores will ask about health data. The privacy labels must match the SDKs. Advertising SDKs and health data are a bad mix and sometimes a forbidden one. Leave analytics at the minimum you will actually use. Do not paste a consumer growth stack into a clinical app out of habit.",
       "Clinical safety means a named owner for content. Dosage text, triage advice, and alert thresholds should not be invented by a developer in a ticket. If the app gives advice, a clinician signs that advice. If the app only moves data, do not decorate it with advice to seem more medical.",
-      "ClickMasters builds mobile clients for healthcare workflows when the data owner, the sandbox, and the safety owner are identified. We do not claim a certification on this page, and we do not publish patient outcomes. The solutions page links the other industry briefs. Electronic record catalogs and trading-style lead pages are not part of this site anymore.",
+      "ClickMasters offers healthcare app development services for mobile clients in care workflows when the data owner, the sandbox, and the safety owner are identified. We do not claim a certification on this page, and we do not publish patient outcomes. The solutions page links the other industry briefs. Electronic record catalogs and trading-style lead pages are not part of this site anymore.",
     ],
   },
   {

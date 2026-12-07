@@ -49,7 +49,7 @@ export const costGuides: Guide[] = [
     kind: "article",
     path: `${hub}/app-build-cost`,
     hubPath: hub,
-    title: "App Build Cost | ClickMasters",
+    title: "App Build Cost: App Development Cost of a First Release",
     description:
       "How an app build cost is assembled for a first release, including what to postpone so the number stays honest.",
     h1: "App build cost",

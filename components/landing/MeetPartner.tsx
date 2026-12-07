@@ -1,7 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Lightbulb, Pencil, Code2, Rocket, ArrowRight } from "lucide-react";
+import { revealDelay } from "./reveal";
 
 const flow = [
   { label: "Strategy", icon: Lightbulb, color: "text-sun" },
@@ -22,19 +20,13 @@ export function MeetPartner() {
           backgroundSize: "24px 24px",
         }}
       />
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.7 }}
-        className="max-w-4xl mx-auto text-center relative"
-      >
-        <h3 className="font-display font-extrabold text-4xl md:text-6xl leading-tight">
+      <div data-reveal className="max-w-4xl mx-auto text-center relative">
+        <h2 className="font-display font-extrabold text-4xl md:text-6xl leading-tight">
           Meet your new{" "}
           <span className="font-script text-hot-pink italic font-normal">
             tech partner
           </span>
-        </h3>
+        </h2>
         <p className="mt-8 text-lg md:text-xl text-cream/70 leading-relaxed max-w-3xl mx-auto">
           With us, you&apos;ll discover a strategic partner equipped with the
           expertise, skill, and dedication to bring your vision to life. We
@@ -44,11 +36,9 @@ export function MeetPartner() {
         <div className="mt-14 flex flex-wrap justify-center items-center gap-3 md:gap-5">
           {flow.map((step, i) => (
             <div key={step.label} className="flex items-center gap-3 md:gap-5">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
+              <div
+                data-reveal
+                style={revealDelay(i * 120)}
                 className="flex flex-col items-center gap-2"
               >
                 <div
@@ -59,14 +49,14 @@ export function MeetPartner() {
                 <span className="text-xs font-semibold uppercase tracking-widest text-cream/70">
                   {step.label}
                 </span>
-              </motion.div>
+              </div>
               {i < flow.length - 1 && (
                 <ArrowRight className="size-4 text-cream/30" />
               )}
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

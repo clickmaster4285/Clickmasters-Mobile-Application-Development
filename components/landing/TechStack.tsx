@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
 const caps = [
@@ -31,16 +28,11 @@ export function TechStack() {
   return (
     <section className="px-6 lg:px-10 py-24 border-t border-border">
       <div className="max-w-[85vw] mx-auto grid lg:grid-cols-2 gap-16">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
+        <div data-reveal="left">
           <p className="font-script text-3xl text-hot-pink">our</p>
-          <h3 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
+          <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
             studio path
-          </h3>
+          </h2>
           <ul className="mt-8 space-y-4">
             {caps.map((c) => (
               <li
@@ -54,12 +46,9 @@ export function TechStack() {
               </li>
             ))}
           </ul>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
+        </div>
+        <div
+          data-reveal="right"
           className="grid grid-cols-3 md:grid-cols-4 gap-3"
         >
           {stack.map((s) => (
@@ -70,7 +59,7 @@ export function TechStack() {
               {s}
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

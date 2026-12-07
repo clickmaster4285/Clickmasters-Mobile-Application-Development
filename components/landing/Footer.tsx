@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getHubs } from "@/content/guides";
 import { site } from "@/lib/site";
 
-const logo = "/assets/logo_white.webp";
+// 600px-wide copy of logo_white.webp (displayed at <=263 CSS px; was 2048px, 23 KB).
+const logo = "/assets/logo_white_600.webp";
 
 export function Footer() {
   const hubs = getHubs();
@@ -13,11 +14,24 @@ export function Footer() {
       <div className="max-w-[85vw] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10">
           <div>
-            <img src={logo} alt="ClickMasters" className="h-8 w-auto mb-5" />
+            <img
+              src={logo}
+              alt="ClickMasters"
+              width={600}
+              height={73}
+              loading="lazy"
+              className="h-8 w-auto mb-5"
+            />
             <p className="text-sm text-cream/60 max-w-xs leading-relaxed">
-              ClickMasters builds iOS, Android, Flutter, and React Native apps.
-              The guides on this site explain the work. They are not client
-              scorecards.
+              ClickMasters is a{" "}
+              <Link
+                href="/"
+                className="text-cream/80 underline underline-offset-2 hover:text-hot-pink"
+              >
+                mobile app development company
+              </Link>{" "}
+              building iOS, Android, Flutter, and React Native apps. The guides
+              on this site explain the work. They are not client scorecards.
             </p>
           </div>
           <div>
@@ -61,12 +75,18 @@ export function Footer() {
             <h3 className="font-display font-bold text-cream mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-cream/60">
               <li>
-                <a href={`mailto:${site.email}`} className="hover:text-hot-pink break-all">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="hover:text-hot-pink break-all"
+                >
                   {site.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${site.phoneTel}`} className="hover:text-hot-pink">
+                <a
+                  href={`tel:${site.phoneTel}`}
+                  className="hover:text-hot-pink"
+                >
                   {site.phoneDisplay}
                 </a>
               </li>
@@ -85,6 +105,14 @@ export function Footer() {
         <CmsFooterColumns />
         <div className="mt-12 pt-8 border-t border-cream/10 flex flex-wrap justify-between items-center gap-4 text-xs text-cream/40">
           <p>© {new Date().getFullYear()} ClickMasters.</p>
+          <nav aria-label="Legal" className="flex gap-5">
+            <Link href="/privacy" className="hover:text-hot-pink">
+              Privacy policy
+            </Link>
+            <Link href="/terms" className="hover:text-hot-pink">
+              Terms of use
+            </Link>
+          </nav>
           <p>clickmastersmobiledevelopmentcompany.com</p>
         </div>
       </div>

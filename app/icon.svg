@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Vector trace of app/icon.png (the ClickMasters logo mark). -->
+  <rect width="512" height="512" rx="100" fill="#0a0a0a"/>
+  <g fill="#ed6f3d">
+    <rect x="250" y="112" width="36" height="37"/>
+    <path d="M96 297V175q0-25 25-25h129v35H130v112z"/>
+    <rect x="185" y="229" width="47" height="46"/>
+    <rect x="278" y="229" width="47" height="46"/>
+    <path d="M380 203h34v129q0 25-25 25H149v-35h231z"/>
+    <rect x="231" y="357" width="55" height="38"/>
+  </g>
+</svg>

@@ -4,6 +4,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { getChildren, getHubs } from "@/content/guides";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { RouteBreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 const baseMetadata: Metadata = {
   title: "Mobile App Development Services | ClickMasters",
@@ -37,36 +38,36 @@ export default function ServicesIndexPage() {
           </h1>
           <div className="mt-6 max-w-3xl space-y-5 text-lg leading-relaxed text-ink/70">
             <p>
-              These are the guides we kept. Each one is about building,
-              pricing, or releasing a mobile app. Off-topic keyword pages have
-              been removed. Start with a hub, then open the article that
-              matches the decision in front of you. The six hubs are iOS,
-              Android, Flutter and React Native, app cost, how to build an app
-              (including the store listing), and industry apps, which live on
-              the solutions page and link back here.
+              These are the guides we kept. Each one is about building, pricing,
+              or releasing a mobile app. Off-topic keyword pages have been
+              removed. Start with a hub, then open the article that matches the
+              decision in front of you. The six hubs are iOS, Android, Flutter
+              and React Native, app cost, how to build an app (including the
+              store listing), and industry apps, which live on the solutions
+              page and link back here.
             </p>
             <p>
-              A hub is the page to read first. It says when that way of
-              building fits, what a first release usually contains, and what
-              this studio will and will not claim. The articles under a hub
-              take one decision further: Swift rather than “an iPhone app” in
-              the abstract, publishing to Google Play, a Flutter project, a
-              React Native project, Kotlin Multiplatform, the cost line items,
-              a business app, a hybrid shell versus a shared UI toolkit, and
-              the industry briefs for care, banking, grocery, and local
-              delivery. Every one of those URLs is linked from this index, from
-              its hub, and from the footer, so none of them is an orphan.
+              A hub is the page to read first. It says when that way of building
+              fits, what a first release usually contains, and what this studio
+              will and will not claim. The articles under a hub take one
+              decision further: Swift rather than “an iPhone app” in the
+              abstract, publishing to Google Play, a Flutter project, a React
+              Native project, Kotlin Multiplatform, the cost line items, a
+              business app, a hybrid shell versus a shared UI toolkit, and the
+              industry briefs for care, banking, grocery, and local delivery.
+              Every one of those URLs is linked from this index, from its hub,
+              and from the footer, so none of them is an orphan.
             </p>
             <p>
               Pages that used to rank for jobs, courses, venture-capital lists,
               forex and trading platforms, electronic medical record catalogs,
-              and generic software pricing are gone. Requesting one returns
-              HTTP 410 and a noindex header. They are not in the sitemap. If a
-              search result still shows one, that is a stale index entry, not
-              a page we want you to brief a project from. Use the guides below
-              instead, then contact the studio with the flows, the platforms,
-              and the systems the app must call. A planning range in a guide is
-              not a quote and not a test we ran.
+              and generic software pricing are gone. Requesting one returns HTTP
+              410 and a noindex header. They are not in the sitemap. If a search
+              result still shows one, that is a stale index entry, not a page we
+              want you to brief a project from. Use the guides below instead,
+              then contact the studio with the flows, the platforms, and the
+              systems the app must call. A planning range in a guide is not a
+              quote and not a test we ran.
             </p>
           </div>
           <div className="mt-12 space-y-10">
@@ -118,6 +119,7 @@ export default function ServicesIndexPage() {
           </div>
         </div>
       </main>
+      <RouteBreadcrumbJsonLd path="/services" />
       <Footer />
     </div>
   );

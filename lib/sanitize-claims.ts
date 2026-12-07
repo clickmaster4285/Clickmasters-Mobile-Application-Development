@@ -3,7 +3,10 @@
  * Retained guides are written without those claims; this is a backstop.
  */
 const replacements: [RegExp, string][] = [
-  [/written and reviewed by working mobile engineers/gi, "written as a planning guide"],
+  [
+    /written and reviewed by working mobile engineers/gi,
+    "written as a planning guide",
+  ],
   [/examples from shipped apps/gi, "planning examples"],
   [/original data/gi, "public planning context"],
   [/in our tests/gi, "in general practice"],
