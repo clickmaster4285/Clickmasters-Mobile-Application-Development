@@ -52,7 +52,7 @@ function PhoneMockup() {
               Good morning, Alex
             </p>
             <div className="mt-5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 p-3">
-                <p className="text-[10px] opacity-80 uppercase tracking-wider">
+              <p className="text-[10px] opacity-80 uppercase tracking-wider">
                 Status
               </p>
               <p className="font-display font-extrabold text-3xl">Draft</p>
@@ -159,8 +159,7 @@ export function Hero() {
               friendly
             </span>{" "}
             <br />
-            mobile app{" "}
-            <br />
+            mobile app <br />
             development company
           </h1>
 
@@ -206,7 +205,6 @@ export function Hero() {
               alt="Abstract city skyline used as a visual for connected mobile products"
               width={960}
               height={536}
-              priority
               sizes="(min-width: 1024px) 470px, 85vw"
               className="w-full h-full object-cover"
             />

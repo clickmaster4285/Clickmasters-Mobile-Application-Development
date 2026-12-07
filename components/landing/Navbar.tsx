@@ -7,7 +7,8 @@ import Link from "next/link";
 import { getChildren, getHubs } from "@/content/guides";
 import { useCmsNav } from "@/components/cms/CmsNavContext";
 
-const logo = "/assets/logo_white.webp";
+// 600px-wide copy of logo_white.webp (displayed at <=263 CSS px; was 2048px, 23 KB).
+const logo = "/assets/logo_white_600.webp";
 
 const links = [
   { label: "Solutions", href: "/solutions" },
@@ -48,8 +49,8 @@ export function Navbar() {
           <img
             src={logo}
             alt="ClickMasters"
-            width={2048}
-            height={250}
+            width={600}
+            height={73}
             className="h-4 md:h-5 w-auto"
           />
         </Link>

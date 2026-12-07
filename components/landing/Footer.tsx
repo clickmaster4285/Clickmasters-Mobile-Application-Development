@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getHubs } from "@/content/guides";
 import { site } from "@/lib/site";
 
-const logo = "/assets/logo_white.webp";
+// 600px-wide copy of logo_white.webp (displayed at <=263 CSS px; was 2048px, 23 KB).
+const logo = "/assets/logo_white_600.webp";
 
 export function Footer() {
   const hubs = getHubs();
@@ -16,8 +17,8 @@ export function Footer() {
             <img
               src={logo}
               alt="ClickMasters"
-              width={2048}
-              height={250}
+              width={600}
+              height={73}
               loading="lazy"
               className="h-8 w-auto mb-5"
             />

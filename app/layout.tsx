@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./styles.css";
 import { Providers } from "./providers";
-import { Caveat, Geist, Inter, Montserrat } from "next/font/google";
+import { Caveat, Inter, Montserrat } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
@@ -16,11 +16,13 @@ import {
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
 import { site } from "@/lib/site";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
-
 // Self-hosted brand fonts (previously a render-blocking Google Fonts <link>
 // with display=swap). next/font preloads them and generates size-adjusted
 // fallbacks, so the hero text does not reflow when the web fonts arrive.
+// Only the fonts used by the hero H1 (the LCP element) are preloaded;
+// Inter (body copy) loads normally and swaps in without a layout shift.
+// (Geist was removed: it was only set on <html> and always overridden by
+// the body font, but its preload still cost ~29 KB before first paint.)
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
@@ -30,6 +32,7 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 const caveat = Caveat({
   subsets: ["latin"],
@@ -113,7 +116,6 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={cn(
         "font-sans",
-        geist.variable,
         montserrat.variable,
         inter.variable,
         caveat.variable,
