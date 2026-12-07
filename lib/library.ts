@@ -16,7 +16,11 @@ export type RouteDecision =
 export function decidePath(pathname: string): RouteDecision {
   const path = normalizePath(pathname.split("?")[0] || "/");
 
-  if (gonePrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
+  if (
+    gonePrefixes.some(
+      (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+    )
+  ) {
     return { type: "gone" };
   }
 

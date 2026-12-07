@@ -43,7 +43,12 @@ export function ServicesContentDropdown() {
         key,
         fileName: key.replace(/_/g, "-"),
         label: getCategoryLabel(key),
-        items: (items as { slug: string; metadata: any }[]).map((item) => ({
+        items: (
+          items as {
+            slug: string;
+            metadata: { title_tag?: string; meta_description?: string };
+          }[]
+        ).map((item) => ({
           slug: item.slug,
           title: formatTitle(item.metadata.title_tag || item.slug),
           description: item.metadata.meta_description || "",

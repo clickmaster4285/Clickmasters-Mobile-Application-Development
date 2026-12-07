@@ -55,7 +55,8 @@ export default async function ServiceDetailPage({
 
   if (decision.type === "redirect") permanentRedirect(decision.to);
   // Not a known guide: render an ERP-created page, else 404.
-  if (decision.type === "unknown") return renderCmsPageOrNotFound(`${service}/${slug}`);
+  if (decision.type === "unknown")
+    return renderCmsPageOrNotFound(`${service}/${slug}`);
   if (decision.type !== "guide") notFound();
 
   const guide = getGuide(decision.path);

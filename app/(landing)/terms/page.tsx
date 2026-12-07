@@ -137,7 +137,10 @@ export default function TermsPage() {
               <p>
                 We may update these terms and will change the date at the top
                 when we do. Questions:{" "}
-                <a href={`mailto:${site.email}`} className="text-ink underline">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="text-ink underline [overflow-wrap:anywhere]"
+                >
                   {site.email}
                 </a>
                 .

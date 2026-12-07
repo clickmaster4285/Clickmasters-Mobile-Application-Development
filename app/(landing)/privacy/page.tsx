@@ -25,7 +25,10 @@ const updated = "7 December 2026";
 
 function Email() {
   return (
-    <a href={`mailto:${site.email}`} className="text-ink underline">
+    <a
+      href={`mailto:${site.email}`}
+      className="text-ink underline [overflow-wrap:anywhere]"
+    >
       {site.email}
     </a>
   );

@@ -69,7 +69,7 @@ Within any region, seniority and specialty move the rate substantially. Junior e
 > 💰 **Pricing:** Costs depend on scope, complexity, and team model. _Clickmasters provides current, itemized pricing on request — this section is a pricing container to be populated with your live rates._ **[Request a tailored quote →]**
 ## Limitations & What These Numbers Don't Tell You
 
-Rate benchmarks are useful and incomplete. They don't capture **quality variance** — two engineers at the same rate can differ 3–5× in real output. They don't capture **fit** — a cheaper engineer who knows your exact stack can beat a pricier generalist. They age fast: rates drift with demand, AI-tool productivity, and currency, so any pay-rate figure older than months should be treated with suspicion (which is why this page carries a refresh date). And a single \"average\" hides the spread that actually determines your budget — always plan around the range, not the midpoint.
+Rate benchmarks are useful and incomplete. They don't capture **quality variance** — two engineers at the same rate can differ 3–5× in real output. They don't capture **fit** — a cheaper engineer who knows your exact stack can beat a pricier generalist. They age fast: rates drift with demand, AI-tool productivity, and currency, so any pay-rate figure older than months should be treated with suspicion (which is why this page carries a refresh date). And a single "average" hides the spread that actually determines your budget — always plan around the range, not the midpoint.
 
 ## Alternatives: Ways to Lower Your Effective Rate
 
