@@ -4,6 +4,7 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { getChildren, getHubs } from "@/content/guides";
 import { withEditedSeo } from "@/lib/cms/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 const baseMetadata: Metadata = {
   title: "Mobile App Development Services | ClickMasters",
@@ -118,6 +119,7 @@ export default function ServicesIndexPage() {
           </div>
         </div>
       </main>
+      <BreadcrumbJsonLd trail={[{ name: "Services", path: "/services" }]} />
       <Footer />
     </div>
   );

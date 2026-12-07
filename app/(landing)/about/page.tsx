@@ -5,6 +5,7 @@ import { Target, Heart, Zap, Users } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
+import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 const values = [
   {
@@ -150,6 +151,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      <BreadcrumbJsonLd trail={[{ name: "About", path: "/about" }]} />
       <Footer />
     </div>
   );

@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/components/seo/StructuredData";
+
 export type Guide = {
   kind: "hub" | "article";
   path: string;
@@ -7,4 +9,6 @@ export type Guide = {
   serviceType: string;
   hubPath: string;
   body: string[];
+  /** Visible FAQ + FAQPage schema (see content/guides/faqs.ts). */
+  faq?: FaqItem[];
 };

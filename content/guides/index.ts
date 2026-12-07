@@ -5,6 +5,7 @@ import { crossPlatformGuides } from "./cross-platform";
 import { industryGuides } from "./industries";
 import { extras } from "./extra";
 import { iosGuides } from "./ios";
+import { guideFaqs } from "./faqs";
 import type { Guide } from "./types";
 
 export type { Guide } from "./types";
@@ -16,11 +17,15 @@ export const guides: Guide[] = [
   ...costGuides,
   ...buildGuides,
   ...industryGuides,
-].map((guide) =>
-  extras[guide.path]
-    ? { ...guide, body: [...guide.body, extras[guide.path]] }
-    : guide,
-);
+]
+  .map((guide) =>
+    extras[guide.path]
+      ? { ...guide, body: [...guide.body, extras[guide.path]] }
+      : guide,
+  )
+  .map((guide) =>
+    guideFaqs[guide.path] ? { ...guide, faq: guideFaqs[guide.path] } : guide,
+  );
 
 const byPath = new Map(guides.map((guide) => [guide.path, guide]));
 

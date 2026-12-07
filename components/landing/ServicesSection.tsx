@@ -1,14 +1,34 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import * as Icons from "lucide-react";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import {
+  Apple,
+  ArrowRight,
+  Bot,
+  Building2,
+  CircleDollarSign,
+  Code,
+  RefreshCw,
+  Rocket,
+  type LucideIcon,
+} from "lucide-react";
 import { services } from "@/data/services";
 import { RevealText } from "./motion";
 
+// Explicit map instead of `import * as Icons` so only these icons are
+// bundled (the wildcard import pulled the whole lucide library into the
+// homepage JS). Add an entry here when data/services.ts uses a new icon.
+const iconMap: Record<string, LucideIcon> = {
+  Apple,
+  Bot,
+  Building2,
+  CircleDollarSign,
+  RefreshCw,
+  Rocket,
+};
+
 function getIcon(name: string): LucideIcon {
-  const lib = Icons as unknown as Record<string, LucideIcon>;
-  return lib[name] ?? Icons.Code;
+  return iconMap[name] ?? Code;
 }
 
 export function ServicesSection() {

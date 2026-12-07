@@ -165,10 +165,12 @@ export function Hero() {
           </h1>
 
           <p className="animate-hero-rise [animation-delay:100ms] mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
-            We design and build custom iOS and Android apps, native with Swift
-            and Kotlin or cross-platform with Flutter and React Native, and take
-            them from strategy and UX through to App Store and Google Play
-            launch, with support after release.
+            ClickMasters is a remote-first mobile app development company
+            working with startups and businesses worldwide. We design and build
+            custom iOS and Android apps, native with Swift and Kotlin or
+            cross-platform with Flutter and React Native, from strategy and UX
+            through App Store and Google Play launch, with support after
+            release.
           </p>
 
           <div className="animate-hero-rise [animation-delay:180ms] mt-10 flex flex-wrap items-center gap-4">
@@ -202,8 +204,8 @@ export function Hero() {
             <Image
               src={digitalCity}
               alt="Abstract city skyline used as a visual for connected mobile products"
-              width={1376}
-              height={768}
+              width={960}
+              height={536}
               priority
               sizes="(min-width: 1024px) 470px, 85vw"
               className="w-full h-full object-cover"

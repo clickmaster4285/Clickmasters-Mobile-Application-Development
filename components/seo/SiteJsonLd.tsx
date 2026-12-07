@@ -12,6 +12,18 @@ export function SiteJsonLd() {
         email: site.email,
         telephone: site.phoneSchema,
         logo: `${site.url}/assets/logo_white.webp`,
+        description:
+          "Remote-first mobile app development company building custom iOS, Android, Flutter and React Native apps.",
+        areaServed: "Worldwide",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: site.email,
+          telephone: site.phoneSchema,
+          availableLanguage: "English",
+        },
+        // sameAs (official social/directory profiles) and address are
+        // intentionally omitted until real, owned URLs/address are provided.
       },
       {
         "@type": "WebSite",

@@ -15,6 +15,9 @@ import {
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
+import { PageFaq } from "@/components/landing/PageFaq";
+import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { solutionsFaqs } from "@/content/guides/faqs";
 
 type Solution = {
   icon: LucideIcon;
@@ -192,6 +195,10 @@ export default function SolutionsPage() {
           </div>
         </section>
 
+        <div className="px-6 lg:px-10 pb-24">
+          <PageFaq items={solutionsFaqs} className="max-w-3xl mx-auto" />
+        </div>
+
         <section className="px-6 lg:px-10 py-24 bg-ink text-cream text-center">
           <div className="max-w-3xl mx-auto">
             <h3 className="font-display font-extrabold text-4xl md:text-5xl">
@@ -211,6 +218,7 @@ export default function SolutionsPage() {
           </div>
         </section>
       </main>
+      <BreadcrumbJsonLd trail={[{ name: "Solutions", path: "/solutions" }]} />
       <Footer />
     </div>
   );

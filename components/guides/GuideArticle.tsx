@@ -3,6 +3,8 @@ import { Footer } from "@/components/landing/Footer";
 import { Navbar } from "@/components/landing/Navbar";
 import { getChildren, getGuide, guides, type Guide } from "@/content/guides";
 import { site } from "@/lib/site";
+import { PageFaq } from "@/components/landing/PageFaq";
+import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 
 function relatedGuides(guide: Guide) {
   const siblings = getChildren(guide.hubPath).filter(
@@ -62,6 +64,9 @@ export function GuideArticle({ guide }: { guide: Guide }) {
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
           </div>
+          {guide.faq?.length ? (
+            <PageFaq items={guide.faq} className="mt-14" />
+          ) : null}
           <div className="mt-12 rounded-3xl bg-ink text-cream p-8">
             <h2 className="font-display font-extrabold text-3xl">
               Ask for a scoped plan
@@ -97,6 +102,13 @@ export function GuideArticle({ guide }: { guide: Guide }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      {/* Mirrors the visible breadcrumb above (Home / hub / page). */}
+      <BreadcrumbJsonLd
+        trail={[
+          ...(parent ? [{ name: parent.h1, path: parent.path }] : []),
+          { name: guide.h1, path: guide.path },
+        ]}
       />
     </div>
   );

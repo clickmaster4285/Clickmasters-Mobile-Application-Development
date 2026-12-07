@@ -9,7 +9,14 @@ function buildUrlElement(url: string, lastMod: string) {
 
 export async function GET() {
   const lastMod = new Date().toISOString().split("T")[0];
-  const pages = ["", "/about", "/contact", "/services"];
+  const pages = [
+    "",
+    "/about",
+    "/contact",
+    "/services",
+    "/privacy-policy",
+    "/terms",
+  ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

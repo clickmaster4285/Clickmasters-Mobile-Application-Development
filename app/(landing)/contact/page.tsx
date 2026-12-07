@@ -15,6 +15,9 @@ import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
 import { site } from "@/lib/site";
+import { PageFaq } from "@/components/landing/PageFaq";
+import { BreadcrumbJsonLd } from "@/components/seo/StructuredData";
+import { contactFaqs } from "@/content/guides/faqs";
 
 const channels = [
   {
@@ -305,7 +308,11 @@ export default function ContactPage() {
             </p>
           </div>
         </section>
+        <div className="px-6 lg:px-10 pb-24">
+          <PageFaq items={contactFaqs} className="max-w-3xl mx-auto" />
+        </div>
       </main>
+      <BreadcrumbJsonLd trail={[{ name: "Contact", path: "/contact" }]} />
       <Footer />
     </div>
   );

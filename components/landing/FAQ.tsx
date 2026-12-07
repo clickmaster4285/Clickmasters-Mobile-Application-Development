@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Plus } from "lucide-react";
+import { FaqJsonLd } from "@/components/seo/StructuredData";
 
 const faqs = [
   {
@@ -38,9 +39,9 @@ export function FAQ() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-14 text-center">
           <p className="font-script text-3xl text-hot-pink">questions?</p>
-          <h3 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
-            we have answers
-          </h3>
+          <h2 className="font-display font-extrabold text-4xl md:text-5xl text-ink">
+            Frequently asked questions
+          </h2>
         </div>
         <div className="space-y-3">
           {faqs.map((f, i) => {
@@ -85,6 +86,9 @@ export function FAQ() {
           })}
         </div>
       </div>
+      {/* Same questions/answers as rendered above (answers stay in the DOM
+          when collapsed), so the schema matches the visible FAQ. */}
+      <FaqJsonLd items={faqs} />
     </section>
   );
 }
