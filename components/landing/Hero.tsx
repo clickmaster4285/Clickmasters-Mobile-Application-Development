@@ -111,7 +111,7 @@ export function Hero() {
           </p>
 
           <h1 className="mt-6 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
-            Mobile app development company for iOS and Android products
+            Custom Mobile App Development Company for iOS &amp; Android
           </h1>
           {/* Brand line (the original hero headline), kept as the sub-line.
               Solid ink for contrast; "friendly" keeps the script accent. */}
@@ -137,7 +137,7 @@ export function Hero() {
               href="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-pink-strong text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
             >
-              Discuss your app project
+              Get a free consultation
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
             </MagneticLink>
             <MagneticLink

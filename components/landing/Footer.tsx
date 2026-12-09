@@ -1,18 +1,71 @@
-import { CmsFooterColumns } from "@/components/cms/CmsFooterColumns";
 import Link from "next/link";
-import { getHubs } from "@/content/guides";
-import { site } from "@/lib/site";
+import { CmsFooterColumns } from "@/components/cms/CmsFooterColumns";
+import { labelFor, liveLinks } from "@/content/pages";
+import { company, site } from "@/lib/site";
 
-// 600px-wide copy of logo_white.webp (displayed at <=263 CSS px; was 2048px, 23 KB).
+// 600px-wide copy of logo_white.webp (displayed at <=263 CSS px).
 const logo = "/assets/logo_white_600.webp";
 
-export function Footer() {
-  const hubs = getHubs();
+type Column = { heading: string; links: [string, string?][] };
 
+// [path, label override]. Links to pages that are not live are dropped.
+const columns: Column[] = [
+  {
+    heading: "Company",
+    links: [
+      ["/about", "About Us"],
+      ["/resources/app-development-process", "Our Process"],
+      ["/contact", "Contact Us"],
+    ],
+  },
+  {
+    heading: "Services",
+    links: [
+      ["/services/ios-app-development", "iOS Development"],
+      ["/services/android-app-development", "Android Development"],
+      ["/services/flutter-app-development", "Flutter Development"],
+      ["/services/react-native-app-development", "React Native Development"],
+      ["/services/custom-app-development", "Custom App Development"],
+      ["/services", "All Services"],
+    ],
+  },
+  {
+    heading: "Solutions",
+    links: [
+      ["/solutions/mvp-development", "Startup MVP"],
+      ["/solutions/enterprise-app-development", "Enterprise Apps"],
+      ["/industries/ecommerce-app-development", "E-commerce Apps"],
+      ["/solutions/ai-mobile-app-development", "AI Mobile Apps"],
+      ["/solutions", "All Solutions"],
+    ],
+  },
+  {
+    heading: "Industries",
+    links: [
+      ["/industries/healthcare-app-development", "Healthcare"],
+      ["/industries/fintech-app-development", "Fintech"],
+      ["/industries/education-app-development", "Education"],
+      ["/industries/logistics-app-development", "Logistics"],
+      ["/industries/real-estate-app-development", "Real Estate"],
+      ["/industries", "All Industries"],
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      ["/blog", "Blog"],
+      ["/resources", "Guides"],
+      ["/cost-pricing", "Development Cost"],
+      ["/resources/faqs", "FAQs"],
+    ],
+  },
+];
+
+export function Footer() {
   return (
-    <footer className="px-6 lg:px-10 py-16 bg-ink text-cream">
-      <div className="max-w-[85vw] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10">
+    <footer className="bg-ink px-6 pt-20 pb-10 text-cream lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_3fr]">
           <div>
             <img
               src={logo}
@@ -20,64 +73,24 @@ export function Footer() {
               width={600}
               height={73}
               loading="lazy"
-              className="h-8 w-auto mb-5"
+              className="mb-6 h-7 w-auto"
             />
-            <p className="text-sm text-cream/60 max-w-xs leading-relaxed">
+            <p className="max-w-xs text-sm leading-relaxed text-cream/60">
               ClickMasters is a{" "}
               <Link
                 href="/"
-                className="text-cream/80 underline underline-offset-2 hover:text-hot-pink"
+                className="text-cream/85 underline underline-offset-2 hover:text-hot-pink"
               >
                 mobile app development company
               </Link>{" "}
-              building iOS, Android, Flutter, and React Native apps. The guides
-              on this site explain the work. They are not client scorecards.
+              building custom iOS, Android, Flutter and React Native apps for
+              startups and businesses. {company.workingModel}.
             </p>
-          </div>
-          <div>
-            <h3 className="font-display font-bold text-cream mb-4">Guides</h3>
-            <ul className="space-y-2 text-sm text-cream/60">
-              {hubs.map((hub) => (
-                <li key={hub.path}>
-                  <Link href={hub.path} className="hover:text-hot-pink">
-                    {hub.h1}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-display font-bold text-cream mb-4">Company</h3>
-            <ul className="space-y-2 text-sm text-cream/60">
-              <li>
-                <Link href="/solutions" className="hover:text-hot-pink">
-                  Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-hot-pink">
-                  All services
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-hot-pink">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-hot-pink">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-display font-bold text-cream mb-4">Contact</h3>
-            <ul className="space-y-2 text-sm text-cream/60">
+            <ul className="mt-6 space-y-2 text-sm text-cream/70">
               <li>
                 <a
                   href={`mailto:${site.email}`}
-                  className="hover:text-hot-pink break-all"
+                  className="break-all hover:text-hot-pink"
                 >
                   {site.email}
                 </a>
@@ -100,20 +113,67 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+            {company.sameAs.length ? (
+              <ul aria-label="Social media" className="mt-6 flex gap-4 text-sm">
+                {company.sameAs.map((url) => (
+                  <li key={url}>
+                    <a
+                      href={url}
+                      rel="noopener noreferrer me"
+                      target="_blank"
+                      className="text-cream/70 hover:text-hot-pink"
+                    >
+                      {new URL(url).hostname.replace(/^www\./, "")}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5"
+          >
+            {columns.map((column) => {
+              const live = new Set(liveLinks(column.links.map(([p]) => p)));
+              return (
+                <div key={column.heading}>
+                  <h2 className="mb-4 font-display text-base font-bold text-cream">
+                    {column.heading}
+                  </h2>
+                  <ul className="space-y-2.5 text-sm text-cream/60">
+                    {column.links
+                      .filter(([path]) => live.has(path))
+                      .map(([path, label]) => (
+                        <li key={path}>
+                          <Link
+                            href={path}
+                            prefetch={false}
+                            className="hover:text-hot-pink"
+                          >
+                            {label ?? labelFor(path)}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </nav>
         </div>
         <CmsFooterColumns />
-        <div className="mt-12 pt-8 border-t border-cream/10 flex flex-wrap justify-between items-center gap-4 text-xs text-cream/60">
-          <p>© {new Date().getFullYear()} ClickMasters.</p>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-cream/10 pt-8 text-xs text-cream/60">
+          <p>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
           <nav aria-label="Legal" className="flex gap-5">
             <Link href="/privacy" className="hover:text-hot-pink">
-              Privacy policy
+              Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-hot-pink">
-              Terms of use
+              Terms &amp; Conditions
             </Link>
           </nav>
-          <p>clickmastersmobiledevelopmentcompany.com</p>
         </div>
       </div>
     </footer>

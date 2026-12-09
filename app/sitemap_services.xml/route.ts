@@ -1,23 +1,25 @@
 import { guides } from "@/content/guides";
 import { guideDates } from "@/content/guides/dates";
-import { site } from "@/lib/site";
+import { pagePath, pagesIn } from "@/content/pages";
+import { LANDING_PAGES_DATE, urlset } from "@/lib/sitemap";
 
-// <lastmod> is the guide's real last content change (content/guides/dates.ts),
-// not the time of the request.
+// Service and technology landing pages plus the kept guides. <lastmod> is the real date of
+// the last content change (content/guides/dates.ts), not the request time.
 export async function GET() {
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${guides
-  .map(
-    (guide) => `  <url>
-    <loc>${site.url}${guide.path}</loc>
-    <lastmod>${guideDates(guide.path).updated}</lastmod>
-  </url>`,
-  )
-  .join("\n")}
-</urlset>`;
-
-  return new Response(xml, {
-    headers: { "Content-Type": "application/xml; charset=utf-8" },
-  });
+  return urlset([
+    { path: "/services", lastmod: LANDING_PAGES_DATE },
+    ...pagesIn("services").map((page) => ({
+      path: pagePath(page),
+      lastmod: LANDING_PAGES_DATE,
+    })),
+    { path: "/technologies", lastmod: LANDING_PAGES_DATE },
+    ...pagesIn("technologies").map((page) => ({
+      path: pagePath(page),
+      lastmod: LANDING_PAGES_DATE,
+    })),
+    ...guides.map((guide) => ({
+      path: guide.path,
+      lastmod: guideDates(guide.path).updated,
+    })),
+  ]);
 }

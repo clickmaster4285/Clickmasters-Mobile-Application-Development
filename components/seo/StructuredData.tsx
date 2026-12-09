@@ -60,6 +60,11 @@ const ROUTE_NAMES: Record<string, string> = {
   "/contact": "Contact",
   "/services": "Services",
   "/solutions": "Solutions",
+  "/industries": "Industries",
+  "/technologies": "Technologies",
+  "/hire-developers": "Hire Developers",
+  "/resources": "Resources",
+  "/blog": "Blog",
   "/privacy": "Privacy policy",
   "/terms": "Terms of use",
 };

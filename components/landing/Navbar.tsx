@@ -1,15 +1,10 @@
-import { getChildren, getHubs } from "@/content/guides";
-import { NavbarClient, type NavHub } from "./NavbarClient";
+import { buildNav } from "@/components/landing/nav-data";
+import { NavbarClient } from "./NavbarClient";
 
 /**
- * Builds the services menu on the server and hands the interactive navbar
- * just titles, paths and counts, instead of shipping every guide's text.
+ * Builds the mega menu on the server (labels, paths and one-line blurbs
+ * only) so the page content modules are not bundled into browser JS.
  */
 export function Navbar() {
-  const hubs: NavHub[] = getHubs().map((hub) => ({
-    path: hub.path,
-    h1: hub.h1,
-    guideCount: getChildren(hub.path).length,
-  }));
-  return <NavbarClient hubs={hubs} />;
+  return <NavbarClient groups={buildNav()} />;
 }

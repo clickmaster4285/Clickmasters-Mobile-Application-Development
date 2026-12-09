@@ -10,6 +10,7 @@ import {
 } from "@/content/guides";
 import { formatGuideDate, guideDates } from "@/content/guides/dates";
 import { site } from "@/lib/site";
+import { isLivePath, labelFor } from "@/content/pages";
 import { PageFaq } from "@/components/landing/PageFaq";
 import {
   BreadcrumbJsonLd,
@@ -17,6 +18,29 @@ import {
   trailFromPath,
   type Crumb,
 } from "@/components/seo/StructuredData";
+
+/**
+ * Commercial page each guide hands off to (hybrid architecture: guides
+ * stay informational, the service/industry page owns the commercial term).
+ */
+const serviceForHub: Record<string, string> = {
+  "/ios-development": "/services/ios-app-development",
+  "/android-development": "/services/android-app-development",
+  "/cross-platform-flutter-rn": "/services/cross-platform-app-development",
+  "/cost-pricing": "/services/mobile-app-development",
+  "/how-to-build-an-app": "/solutions/mvp-development",
+};
+const serviceForGuide: Record<string, string> = {
+  "/cross-platform-flutter-rn/kotlin-multiplatform":
+    "/services/cross-platform-app-development",
+  "/how-to-build-an-app/build-an-app-for-my-business":
+    "/solutions/business-app-development",
+  "/how-to-build-an-app/hybrid-app-development":
+    "/services/cross-platform-app-development",
+  "/industry-ecommerce/grocery-delivery-app":
+    "/industries/ecommerce-app-development",
+  "/industry-ecommerce/delivery-app": "/industries/logistics-app-development",
+};
 
 function relatedGuides(guide: Guide) {
   const siblings = getChildren(guide.hubPath).filter(
@@ -35,6 +59,10 @@ function relatedGuides(guide: Guide) {
 export function GuideArticle({ guide }: { guide: Guide }) {
   const parent = guide.kind === "article" ? getGuide(guide.hubPath) : undefined;
   const related = relatedGuides(guide);
+  const servicePath =
+    serviceForGuide[guide.path] ?? serviceForHub[guide.hubPath];
+  const servicePage =
+    servicePath && isLivePath(servicePath) ? servicePath : undefined;
   // Hub crumb: the parent guide, or for industry guides (whose hub is the
   // /solutions page, not a guide) the hub page itself.
   const hub: Crumb | undefined = parent
@@ -141,12 +169,22 @@ export function GuideArticle({ guide }: { guide: Guide }) {
               We will reply with what is in the first release and what should
               wait. This guide is not a quote and not a test report.
             </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex rounded-full bg-pink-strong px-6 py-3 font-semibold text-white"
-            >
-              Contact ClickMasters
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex rounded-full bg-pink-strong px-6 py-3 font-semibold text-white"
+              >
+                Get a free consultation
+              </Link>
+              {servicePage ? (
+                <Link
+                  href={servicePage}
+                  className="inline-flex rounded-full border border-cream/25 px-6 py-3 font-semibold text-cream hover:border-cream"
+                >
+                  Our {labelFor(servicePage)} services
+                </Link>
+              ) : null}
+            </div>
           </div>
           <div className="mt-14">
             <h2 className="font-display font-bold text-2xl">

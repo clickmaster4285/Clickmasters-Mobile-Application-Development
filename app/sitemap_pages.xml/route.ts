@@ -4,7 +4,8 @@ import { site } from "@/lib/site";
 
 // Code-owned pages. No <lastmod>: there is no reliable per-page date, and a
 // lastmod that is always "today" teaches Google to ignore the field.
-const codePages = ["", "/about", "/contact", "/services", "/privacy", "/terms"];
+// Section hubs (/services, /solutions, ...) are in their own sitemaps.
+const codePages = ["", "/about", "/contact", "/privacy", "/terms"];
 
 function urlElement(url: string, lastMod?: string) {
   return `  <url>

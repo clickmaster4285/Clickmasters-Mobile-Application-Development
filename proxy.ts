@@ -17,7 +17,22 @@ const CODE_PAGE_SLUGS = new Set([
   "solutions",
   "privacy",
   "terms",
+  "industries",
+  "technologies",
+  "hire-developers",
+  "resources",
+  "blog",
 ]);
+
+// Sections whose child pages are implemented in app/ (content/pages).
+const CODE_PAGE_PREFIXES = [
+  "services/",
+  "solutions/",
+  "industries/",
+  "technologies/",
+  "hire-developers/",
+  "resources/",
+];
 
 // Never CRM pages: API routes and file-like requests (anything with an extension).
 function isPageRequest(pathname: string): boolean {
@@ -42,7 +57,10 @@ export async function proxy(request: NextRequest) {
   if (isPageRequest(pathname)) {
     const slug = normalizeSlug(pathname);
     // Code-owned URLs don't wait on the ERP for a cache miss (see hasCmsPage).
-    const codeOwned = CODE_PAGE_SLUGS.has(slug) || decision.type === "guide";
+    const codeOwned =
+      CODE_PAGE_SLUGS.has(slug) ||
+      CODE_PAGE_PREFIXES.some((prefix) => slug.startsWith(prefix)) ||
+      decision.type === "guide";
     if (await hasCmsPage(slug, { backgroundOnMiss: codeOwned })) {
       const url = request.nextUrl.clone();
       url.pathname =

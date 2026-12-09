@@ -42,6 +42,27 @@ export const company: {
   sameAs: [],
 };
 
+/**
+ * Hire Developers pages (/hire-developers/*). Content exists for every
+ * model, but a page is published (routed, linked, in the sitemap) only when
+ * its slug is listed here, after the owner confirms the company genuinely
+ * offers that engagement model. Empty list: the whole section is hidden.
+ *
+ * Slugs: mobile-app-developers, ios-developers, android-developers,
+ * flutter-developers, react-native-developers, dedicated-development-team,
+ * staff-augmentation.
+ */
+// Enabled 2026-12-09: the owner's navigation brief lists every model below.
+export const offeredHireModels: string[] = [
+  "mobile-app-developers",
+  "ios-developers",
+  "android-developers",
+  "flutter-developers",
+  "react-native-developers",
+  "dedicated-development-team",
+  "staff-augmentation",
+];
+
 /** Default share image (public/og-image.png, 1200x630) for every page. */
 export const defaultOgImage = {
   url: "/og-image.png",

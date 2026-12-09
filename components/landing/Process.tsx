@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { RevealText, ScrollFloat } from "./scroll-effects";
 import { revealDelay } from "./reveal";
@@ -73,8 +74,15 @@ export function Process() {
             Our app development process
           </RevealText>
           <p className="mt-6 text-ink/70 text-lg">
-            A proven, transparent workflow that turns ambitious ideas into
-            shipped products — on time, in scope, and built to scale.
+            A transparent workflow from discovery to App Store and Google Play
+            release, with working builds you can install along the way.{" "}
+            <Link
+              href="/resources/app-development-process"
+              className="font-semibold text-ink underline decoration-hot-pink/60 underline-offset-4 hover:text-hot-pink"
+            >
+              See the full mobile app development process
+            </Link>
+            .
           </p>
         </div>
 

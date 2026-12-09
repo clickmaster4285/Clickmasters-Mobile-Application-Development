@@ -1,4 +1,6 @@
 import { getChildren, getHubs } from "@/content/guides";
+import { pagePath, pagesIn, sections as pageSections } from "@/content/pages";
+import type { PageSection } from "@/content/pages";
 import { site } from "@/lib/site";
 
 // /llms.txt (https://llmstxt.org): a plain-markdown map of the site for AI
@@ -8,6 +10,30 @@ export const revalidate = 3600;
 export function GET() {
   const link = (title: string, path: string, note?: string) =>
     `- [${title}](${site.url}${path})${note ? `: ${note}` : ""}`;
+
+  const landing = (
+    [
+      "services",
+      "solutions",
+      "industries",
+      "technologies",
+      "hire-developers",
+      "resources",
+    ] as PageSection[]
+  )
+    .filter((section) => pagesIn(section).length > 0)
+    .map((section) =>
+      [
+        `## ${pageSections[section].heading}`,
+        "",
+        link(
+          pageSections[section].heading,
+          pageSections[section].path,
+          pageSections[section].blurb,
+        ),
+        ...pagesIn(section).map((p) => link(p.h1, pagePath(p), p.description)),
+      ].join("\n"),
+    );
 
   const sections = getHubs().map((hub) =>
     [
@@ -28,19 +54,15 @@ export function GET() {
     "## Company",
     "",
     link("Home", "/", "Mobile app development company overview and FAQ"),
-    link("Services", "/services", "Index of mobile app development guides"),
-    link(
-      "Solutions",
-      "/solutions",
-      "Industry app briefs: healthcare, banking, grocery and local delivery",
-    ),
+    link("Blog", "/blog", "All guides and articles"),
     link("About", "/about", "Who ClickMasters is and how to read this site"),
     link("Contact", "/contact", "How to request a scoped estimate"),
     "",
+    ...landing.flatMap((s) => [s, ""]),
     ...sections.flatMap((s) => [s, ""]),
-    "## Industry apps",
+    "## Industry guides",
     "",
-    ...getChildren("/solutions").map((g) => link(g.h1, g.path, g.description)),
+    ...getChildren("/industries").map((g) => link(g.h1, g.path, g.description)),
     "",
     "## Optional",
     "",

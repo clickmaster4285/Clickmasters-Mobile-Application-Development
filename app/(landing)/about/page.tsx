@@ -2,8 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Target, Heart, Zap, Users } from "lucide-react";
-import { Navbar } from "@/components/landing/Navbar";
-import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
 import { RouteBreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { company, site } from "@/lib/site";
@@ -79,7 +77,6 @@ export default function AboutPage() {
 
   return (
     <div className="relative min-h-screen bg-cream overflow-x-hidden">
-      <Navbar />
       <main>
         {/* Hero */}
         <section className="relative px-6 lg:px-10 pt-36 pb-20 overflow-hidden">
@@ -220,7 +217,6 @@ export default function AboutPage() {
         </section>
       </main>
       <RouteBreadcrumbJsonLd path="/about" />
-      <Footer />
     </div>
   );
 }

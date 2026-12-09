@@ -5,7 +5,9 @@ import retired from "@/data/retired-paths.json";
 const retiredSet = new Set(retired);
 const redirectMap = redirects as Record<string, string>;
 
-const gonePrefixes = ["/blog", "/blogs", "/ebooks", "/case-studies"];
+// /blog is live again (the guide library index, app/(landing)/blog); the
+// old posts lived under /blogs and stay gone.
+const gonePrefixes = ["/blogs", "/ebooks", "/case-studies"];
 
 export type RouteDecision =
   | { type: "guide"; path: string }

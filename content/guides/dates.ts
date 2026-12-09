@@ -15,7 +15,6 @@ const UPDATED: Record<string, string> = {
   "/cost-pricing": "2026-12-07",
   "/cost-pricing/app-build-cost": "2026-12-07",
   "/how-to-build-an-app": "2026-12-07",
-  "/industry-healthcare/medical-mobile-app-development": "2026-12-07",
 };
 
 export function guideDates(path: string) {
@@ -25,7 +24,7 @@ export function guideDates(path: string) {
   };
 }
 
-/** "2026-11-05" -> "5 November 2026" (UTC, no locale dependence). */
+/** "2026-11-05" -> "November 5, 2026" (US style; no locale dependence). */
 export function formatGuideDate(iso: string) {
   const months = [
     "January",
@@ -42,5 +41,5 @@ export function formatGuideDate(iso: string) {
     "December",
   ];
   const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${months[m - 1]} ${y}`;
+  return `${months[m - 1]} ${d}, ${y}`;
 }

@@ -3,9 +3,9 @@ import { HomePage } from "@/components/landing/HomePage";
 import { withEditedSeo } from "@/lib/cms/metadata";
 import { site } from "@/lib/site";
 
-const title = "Mobile App Development Company in the USA | ClickMasters";
+const title = "ClickMasters | Mobile App Development Company USA";
 const description =
-  "ClickMasters is a mobile app development company serving the US and worldwide, building iOS, Android, Flutter and React Native apps from idea to launch.";
+  "ClickMasters builds custom iOS, Android and cross-platform mobile applications for startups and businesses. Discuss your app idea with our development team.";
 const ogImage = {
   url: "/og-image.png",
   width: 1200,

@@ -1,3 +1,5 @@
+import { Navbar } from "@/components/landing/Navbar";
+import { Footer } from "@/components/landing/Footer";
 import type { Metadata } from "next";
 import { withEditedSeo } from "@/lib/cms/metadata";
 
@@ -18,5 +20,13 @@ export default function AboutLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  // Navbar and Footer are server components (they read the page registry),
+  // so they render here rather than inside the client page.
+  return (
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  );
 }

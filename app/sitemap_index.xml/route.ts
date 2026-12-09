@@ -7,6 +7,7 @@ export async function GET() {
     "sitemap_pages.xml",
     "sitemap_services.xml",
     "sitemap_solutions.xml",
+    "sitemap_resources.xml",
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

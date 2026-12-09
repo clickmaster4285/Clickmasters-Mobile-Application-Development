@@ -11,8 +11,6 @@ import {
   Loader2,
   AlertCircle,
 } from "lucide-react";
-import { Navbar } from "@/components/landing/Navbar";
-import { Footer } from "@/components/landing/Footer";
 import { useLenisScroll } from "@/components/landing/motion";
 import { site } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
@@ -93,7 +91,6 @@ export default function ContactPage() {
 
   return (
     <div className="relative min-h-screen bg-cream overflow-x-hidden">
-      <Navbar />
       <main>
         <section className="relative px-6 lg:px-10 pt-36 pb-20 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-electric/5 via-cream to-hot-pink/5" />
@@ -326,7 +323,6 @@ export default function ContactPage() {
         </div>
       </main>
       <RouteBreadcrumbJsonLd path="/contact" />
-      <Footer />
     </div>
   );
 }
