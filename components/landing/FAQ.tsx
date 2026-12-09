@@ -4,28 +4,28 @@ import { revealDelay } from "./reveal";
 
 const faqs = [
   {
-    q: "How long does it take to build an app?",
-    a: "A first release is often planned across 8–20 weeks, depending on how many platforms and integrations are in scope. We confirm a timeline after the flows are listed. That range is a planning habit, not a measured average from a portfolio.",
+    q: "Which are the best mobile app development agencies for iOS and Android?",
+    a: "The best mobile app development agencies offer iOS and Android development, custom application design, backend integration, and ongoing maintenance. When comparing agencies in the USA, evaluate their technical expertise, previous projects, client testimonials, and ability to deliver secure, scalable mobile applications.",
   },
   {
-    q: "Do you only build mobile apps?",
-    a: "Mobile is our specialty, but we routinely ship web dashboards, admin panels, and APIs that power them. One team, one stack, zero handoff friction.",
+    q: "What services does a mobile app development company typically offer?",
+    a: "A professional mobile app development company typically offers custom mobile app development, iOS and Android development, cross-platform development, UI/UX design, backend development, API integration, quality assurance, app deployment, and ongoing maintenance.",
   },
   {
-    q: "What does your design process look like?",
-    a: "Discovery → wireframes → hi-fi UI → interactive prototype → engineering. You're in the loop at every gate with async Loom walkthroughs.",
+    q: "What should I look for in a mobile app development company's portfolio?",
+    a: "Look for relevant industry experience, strong UI/UX design, technical expertise, application performance, real client projects, and documented results. Review published applications, case studies, integrations, and previous projects to assess whether the company can meet your requirements.",
   },
   {
-    q: "Do you offer post-launch support?",
-    a: "Yes. Every launch includes 30 days of free hypercare. After that, choose a monthly maintenance plan with guaranteed response times.",
+    q: "What questions should I ask before hiring a mobile development company?",
+    a: "Ask about previous projects, technical expertise, development methodology, pricing, timelines, and post-launch support. Clarify source code ownership, application security, quality assurance, communication, and how changes to project scope are handled.",
   },
   {
-    q: "What technologies do you use?",
-    a: "Native Swift & Kotlin when performance matters. Flutter or React Native when speed-to-market wins. Backend: Node, Go, Postgres, Supabase.",
+    q: "Should I hire freelance mobile developers or a digital development agency?",
+    a: "Freelancers may suit smaller projects with limited requirements. Agencies typically provide designers, developers, project managers, and QA specialists, making them useful for complex applications requiring coordinated skills, ongoing support, and broader delivery capacity.",
   },
   {
-    q: "Can you sign an NDA?",
-    a: "Absolutely — it's standard practice before we see anything sensitive. We can sign yours or send ours.",
+    q: "How can I find verified mobile app development partners with proven track records?",
+    a: "Review independent client ratings, published case studies, completed projects, and live apps in official app stores. Evaluate technical expertise, delivery history, communication, and customer feedback to assess whether a partner has a credible track record.",
   },
 ];
 

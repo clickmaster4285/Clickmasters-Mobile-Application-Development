@@ -1,8 +1,9 @@
 import type { FaqItem } from "@/components/seo/StructuredData";
 
 // Visible FAQs (and FAQPage schema) for hub guides and a few static pages.
-// Every answer restates guidance already on that page. Do not add prices,
-// timelines, results, or claims here that the page itself does not make.
+// Do not add results or company claims the page itself does not make. The
+// owner-supplied SEO FAQ set (2026-12-09) adds market price ranges to
+// /cost-pricing, each labelled as a planning estimate rather than a quote.
 export const guideFaqs: Record<string, FaqItem[]> = {
   "/ios-development": [
     {
@@ -91,6 +92,26 @@ export const guideFaqs: Record<string, FaqItem[]> = {
       q: "Is maintenance part of the cost of an app?",
       a: "Yes. Store SDK deadlines, new OS releases, and dependencies that stop compiling are ordinary. Plan a retainer or a named hypercare window with hours rather than a budget that ends on launch day.",
     },
+    {
+      q: "How much does it cost to hire a mobile app development company in the USA?",
+      a: "Costs can range from approximately $10,000 to $150,000 or more depending on application complexity, features, design, integrations, and development requirements. Enterprise applications may require larger budgets. These are planning estimates; request a detailed project estimate for accurate pricing.",
+    },
+    {
+      q: "How should I compare quotes from different mobile app development companies?",
+      a: "Compare project scope, included features, technology stack, development timeline, UI/UX design, testing, and post-launch support. Also evaluate source code ownership, communication, and maintenance costs. The best proposal should offer long-term value rather than simply the lowest price.",
+    },
+    {
+      q: "How much do US-based app development studios charge per hour?",
+      a: "US-based studios may charge approximately $75–$200 or more per hour depending on developer experience, location, specialization, and project complexity. Rates vary by provider and are not fixed market prices. Request a detailed quote and compare deliverables as well as hourly rates.",
+    },
+    {
+      q: "What should I budget for app design, testing, and launch services?",
+      a: "Budget for UI/UX design, prototyping, development, quality assurance, security testing, and app store deployment. Costs depend on scope and complexity. Request an itemized estimate that identifies included deliverables and any recurring or third-party expenses.",
+    },
+    {
+      q: "How do mobile development companies price projects billed by the hour?",
+      a: "Hourly pricing depends on developer skills, experience, location, project complexity, and required roles. Ask for estimated hours by task, rates for each role, project management costs, testing estimates, and a process for approving additional work.",
+    },
   ],
   "/how-to-build-an-app": [
     {
@@ -132,6 +153,18 @@ export const contactFaqs: FaqItem[] = [
   {
     q: "Does the contact form store my message?",
     a: "No. The form opens your email app with the message addressed to our sales email. Send it from there so it reaches us; this page does not store it.",
+  },
+  {
+    q: "How can I find local mobile app development agencies near me?",
+    a: "Search local business listings and software directories, review client feedback, and compare agencies' portfolios, technical capabilities, pricing, and communication. Consider both nearby providers and experienced remote teams serving your area.",
+  },
+  {
+    q: "How do I request a proposal from a mobile software agency?",
+    a: "Provide a project brief describing business objectives, target users, features, platforms, and budget. Ask for the proposed technology, timeline, itemized pricing, milestones, deliverables, and post-launch support so you can compare agencies consistently.",
+  },
+  {
+    q: "Can I book a consultation with a mobile app development company?",
+    a: "Yes. A consultation can cover project requirements, technical challenges, estimated costs, and development strategy. Explain your idea, ask about the process, and discuss how the company could turn the concept into a functional mobile product.",
   },
 ];
 

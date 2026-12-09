@@ -1132,6 +1132,10 @@ export const industriesB: LandingPage[] = [
         q: "What does a fitness app cost?",
         a: "Video libraries, wearable companions, live classes, and coach tools each add scope. A focused coaching app is smaller than a full content platform. See our cost guide for the main drivers, then contact us for an estimate.",
       },
+      {
+        q: "Which mobile app development companies specialize in wearable device integration?",
+        a: "Look for developers who connect apps with smartwatches, fitness trackers, and other devices through Bluetooth, data synchronization, and wearable APIs. Experience with Apple Watch, Wear OS, and device compatibility is valuable.",
+      },
     ],
     cta: {
       heading: "Plan your fitness app",

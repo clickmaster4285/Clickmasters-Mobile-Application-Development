@@ -216,6 +216,14 @@ export const servicesEngineering: LandingPage[] = [
         q: "How is design priced?",
         a: "It depends on the number of flows, how much research is needed, and whether a design system already exists. We scope it after a discovery call. Our cost guide explains the factors that move the number.",
       },
+      {
+        q: "Which mobile development firms offer UI/UX research and app prototyping?",
+        a: "These firms offer user research, competitor analysis, wireframing, interactive prototypes, usability testing, and interface design. Research and prototyping help validate concepts, identify usability issues, and improve the product before full development.",
+      },
+      {
+        q: "How can I find mobile app creators focused on accessibility standards compliance?",
+        a: "Review developers' experience with WCAG, relevant ADA accessibility considerations, Apple accessibility features, and Android accessibility services. Ask about accessibility audits, screen reader testing, inclusive design, and documented remediation.",
+      },
     ],
     cta: {
       heading: "Get a design your engineers can build",
@@ -458,6 +466,14 @@ export const servicesEngineering: LandingPage[] = [
         q: "What does a backend cost?",
         a: "It depends on the number of roles, integrations, real-time features, and compliance needs. We estimate after reviewing your scope. The cost guide covers how backend work affects the overall budget.",
       },
+      {
+        q: "Which software vendors build cloud-connected mobile applications?",
+        a: "Cloud-connected app vendors use cloud platforms, secure APIs, real-time databases, and scalable backend infrastructure to support synchronization, remote access, backups, and enterprise integrations. Relevant experience may include AWS, Microsoft Azure, and Google Cloud.",
+      },
+      {
+        q: "How do mobile app developers plan for high traffic and rapid business growth?",
+        a: "Developers plan for growth with scalable architecture, cloud infrastructure, load balancing, database optimization, caching, monitoring, and load testing. These practices help applications handle increasing users and transactions while maintaining performance.",
+      },
     ],
     cta: {
       heading: "Plan the backend before it becomes the bottleneck",
@@ -692,6 +708,14 @@ export const servicesEngineering: LandingPage[] = [
         q: "What happens when a vendor changes their API?",
         a: "Each integration has contract tests and monitoring, so breaking changes surface quickly. Because the logic is isolated in an adapter on the server, the fix is usually a backend deploy rather than an app update. Ongoing upkeep can be covered by a maintenance arrangement.",
       },
+      {
+        q: "Which mobile app developers have experience integrating apps with Salesforce or other business software?",
+        a: "Look for developers experienced with Salesforce, CRM and ERP platforms, payment systems, and business APIs. They should understand secure integration, data synchronization, authentication, and enterprise architecture.",
+      },
+      {
+        q: "How can I find a mobile app developer experienced in integrating payment gateways and digital wallets?",
+        a: "Review experience with payment gateways and wallets such as Stripe, PayPal, Apple Pay, and Google Pay. Developers should understand secure payment flows, transaction verification, tokenization, error handling, and applicable payment security requirements.",
+      },
     ],
     cta: {
       heading: "Connect your app to the systems you already run",
@@ -925,6 +949,10 @@ export const servicesEngineering: LandingPage[] = [
         q: "Do you help with App Store and Google Play rejections?",
         a: "Yes. We review rejection notices, fix or document the issue, and add the check to the release checklist. Before submission we review privacy labels, data safety forms, demo credentials, and guideline-sensitive features to reduce the chance of rejection.",
       },
+      {
+        q: "Which mobile app development companies provide accessibility testing for apps?",
+        a: "Look for companies that test screen readers, keyboard navigation, color contrast, text resizing, and assistive technology compatibility. Experience with WCAG guidance and iOS and Android accessibility features is valuable.",
+      },
     ],
     cta: {
       heading: "Find the bugs before your users do",
@@ -1144,6 +1172,22 @@ export const servicesEngineering: LandingPage[] = [
       {
         q: "How is app maintenance priced?",
         a: "It depends on the size of the app, the number of platforms, backend involvement, and how quickly you need responses. We recommend a scope after the onboarding audit. Our cost guide explains how ongoing costs fit into the total cost of owning an app.",
+      },
+      {
+        q: "Can a mobile development company maintain and update an existing app?",
+        a: "Yes. Services can include bug fixing, security updates, performance optimization, operating system compatibility, UI/UX improvements, API integrations, and new feature development. Regular maintenance helps keep applications secure, functional, and up to date.",
+      },
+      {
+        q: "What ongoing support should I expect after an app launches?",
+        a: "Post-launch support can include bug fixes, security updates, performance monitoring, operating system compatibility, feature enhancements, and troubleshooting. Agree on maintenance coverage, response times, costs, and support arrangements before launch.",
+      },
+      {
+        q: "How do I find app development partners that offer post-launch maintenance agreements?",
+        a: "Look for maintenance agreements covering bug fixes, security updates, performance monitoring, OS compatibility, and feature enhancements. Review response times, service levels, costs, support coverage, and exclusions before signing.",
+      },
+      {
+        q: "What app analytics and crash-reporting tools can a development team integrate?",
+        a: "Teams can integrate tools such as Firebase Analytics, Firebase Crashlytics, Sentry, and Mixpanel. These help monitor user engagement, crashes, performance, and usage patterns so businesses can identify issues and make informed improvements.",
       },
     ],
     cta: {
@@ -1377,6 +1421,14 @@ export const servicesEngineering: LandingPage[] = [
       {
         q: "What does modernization cost?",
         a: "It depends on the size and condition of the codebase, the target stack, and whether you choose a rewrite or a migration. We estimate after an assessment. The cost guide explains the factors behind app budgets.",
+      },
+      {
+        q: "Which firms offer mobile app modernization services for enterprise systems?",
+        a: "Modernization firms upgrade legacy apps through code and architecture improvements, modern UI/UX, cloud integration, API development, and database modernization. Look for enterprise system experience and a migration plan that protects data and minimizes disruption.",
+      },
+      {
+        q: "Can a mobile app development company help migrate an app to a new technology stack?",
+        a: "Yes. An experienced company can assess existing code, plan architecture changes, migrate databases, rebuild APIs, transfer data, and test the new app. A structured migration plan helps reduce downtime and protect existing information.",
       },
     ],
     cta: {

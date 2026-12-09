@@ -222,6 +222,18 @@ export const servicesCore: LandingPage[] = [
         q: "Can you work alongside our existing developers?",
         a: "Yes. We often own the mobile client while an internal team owns the backend, or the reverse. We agree on API contracts, branching, and review rules early so the two teams are not stepping on each other.",
       },
+      {
+        q: "How can I find full-service digital agencies that handle UI/UX design and coding?",
+        a: "Look for agencies providing business analysis, UI/UX design, wireframing, prototyping, mobile development, backend integration, testing, and deployment. One coordinated team can improve project communication, design consistency, and delivery efficiency.",
+      },
+      {
+        q: "What is the typical timeline for an app development project managed by a professional studio?",
+        a: "A basic app may take about 2–3 months, a medium-complexity app 3–6 months, and an advanced enterprise app 6–12 months or longer. Timelines depend on requirements, integrations, design, testing, approvals, and team availability.",
+      },
+      {
+        q: "What App Store submission services do mobile development companies provide?",
+        a: "Services may include app packaging, code signing, metadata, screenshots, privacy disclosures, testing, and submission to the Apple App Store and Google Play. Providers may also help respond to review feedback, resolve publishing issues, and manage updates.",
+      },
     ],
     cta: {
       heading: "Plan your app with a team that ships it",
@@ -912,6 +924,14 @@ export const servicesCore: LandingPage[] = [
       {
         q: "Do we still need iOS and Android expertise?",
         a: "Yes. Every cross-platform app contains real Xcode and Gradle projects, and someone has to own signing, permissions, native modules, and OS upgrades. Our team includes that native depth so the shared codebase is not left stranded at the edges.",
+      },
+      {
+        q: "What is the difference between native and cross-platform app development?",
+        a: "Native development builds separate applications for iOS and Android using platform-specific technologies, while cross-platform development uses frameworks such as Flutter and React Native to share code across platforms. Native development offers platform-specific optimization, while cross-platform development can reduce duplicated work, time, and cost.",
+      },
+      {
+        q: "What mobile development companies can build apps using Flutter or React Native?",
+        a: "Cross-platform development companies use Flutter or React Native to build iOS and Android apps with shared code. Flutter uses Dart, while React Native commonly uses JavaScript or TypeScript. Review framework experience, performance optimization, UI quality, and API integration skills.",
       },
     ],
     cta: {
@@ -1611,6 +1631,14 @@ export const servicesCore: LandingPage[] = [
       {
         q: "Can we start small and expand later?",
         a: "Yes, and we usually recommend it. Shipping one high-value workflow first proves the integrations and gets real feedback, and the architecture is designed so later modules can be added without rework.",
+      },
+      {
+        q: "How do I find top software companies building custom mobile applications?",
+        a: "Evaluate software companies' portfolios, technology stacks, industry experience, and client reviews. Prioritize companies offering tailored iOS, Android, Flutter, and React Native solutions with scalable architecture and reliable technical support.",
+      },
+      {
+        q: "How can I find a company to develop a custom mobile app for my business?",
+        a: "Review portfolios, technical expertise, client testimonials, and industry experience. Choose a provider offering iOS and Android development, UI/UX design, backend integration, and maintenance. The partner should understand your requirements and build a secure, scalable application.",
       },
     ],
     cta: {

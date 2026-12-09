@@ -218,6 +218,10 @@ export const hirePages: LandingPage[] = [
         q: "What happens if a developer is not a good fit?",
         a: "Tell us early. The replacement process, including notice and handover, is discussed in the contract before the engagement begins, so there is a clear path if the match is wrong.",
       },
+      {
+        q: "How much does it cost to hire a professional mobile app development team?",
+        a: "Costs depend on team size, developer expertise, project duration, and application complexity. Expenses may include project management, UI/UX design, iOS and Android developers, backend engineering, and quality assurance. Dedicated teams and outsourced development have different pricing structures.",
+      },
     ],
     cta: {
       heading: "Tell us what your app needs next",
@@ -1288,7 +1292,7 @@ export const hirePages: LandingPage[] = [
         a: "Yes. Roles can be added or reduced as your roadmap changes. Notice periods for changes are discussed in the contract.",
       },
       {
-        q: "How involved do we need to be?",
+        q: "How involved do we need to be with a dedicated team?",
         a: "You need a product owner or decision-maker available for sprint planning, demos, and priority calls. Day-to-day coordination is handled by the team's project manager.",
       },
       {
@@ -1298,6 +1302,18 @@ export const hirePages: LandingPage[] = [
       {
         q: "Can a dedicated team take over an existing app?",
         a: "Yes. The first sprint is typically spent auditing the code, setting up builds, and documenting risks before new features begin.",
+      },
+      {
+        q: "How can I find nearshore mobile app development outsourcing vendors?",
+        a: "Evaluate vendors' technical capabilities, location, time-zone compatibility, communication standards, outsourcing experience, security practices, and client references. Compare costs and project management processes before selecting a nearshore partner.",
+      },
+      {
+        q: "How can I hire an app development team for an ongoing product roadmap?",
+        a: "Choose a team experienced in agile delivery, continuous integration, product planning, and iterative releases. A dedicated team may include project managers, designers, mobile developers, backend engineers, and QA specialists to support ongoing improvements.",
+      },
+      {
+        q: "How can I find app development partners providing dedicated remote engineering teams?",
+        a: "Evaluate partners' developer skills, project management, communication, time-zone overlap, and engagement flexibility. A dedicated team may include mobile and backend developers, designers, and QA specialists who work continuously on your product.",
       },
     ],
     cta: {
@@ -1502,6 +1518,10 @@ export const hirePages: LandingPage[] = [
       {
         q: "How are rates set for augmented developers?",
         a: "Each augmented role is quoted individually. Longer engagements and the seniority of the person you need both affect the figure, as does the scope of responsibility. We confirm all of this on a scoping call before quoting.",
+      },
+      {
+        q: "Which mobile development firms offer staff augmentation for in-house app teams?",
+        a: "Staff augmentation firms provide additional iOS, Android, Flutter, React Native, backend, and QA specialists to work alongside an existing team. Assess technical screening, onboarding, management arrangements, and contract flexibility.",
       },
     ],
     cta: {

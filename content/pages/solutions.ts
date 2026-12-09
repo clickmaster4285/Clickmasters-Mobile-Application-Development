@@ -198,6 +198,22 @@ export const solutionPages: LandingPage[] = [
         q: "Who owns the code and accounts?",
         a: "You do. The repository, App Store Connect and Google Play Console accounts, and cloud projects are set up under your organization from the start, and we work inside them.",
       },
+      {
+        q: "How do I choose the best mobile app development company for my startup?",
+        a: "Choose a mobile app development company with proven experience, a strong portfolio, positive client reviews, and expertise in iOS, Android, and cross-platform development. Look for transparent pricing, effective communication, scalable solutions, and ongoing technical support to ensure your startup receives a reliable mobile application.",
+      },
+      {
+        q: "How can I find a reliable mobile app development partner for my startup?",
+        a: "Review the company's portfolio, technical expertise, client feedback, development process, and pricing transparency. Choose a partner that understands your startup's goals and can deliver scalable, user-friendly applications with ongoing development and post-launch support.",
+      },
+      {
+        q: "Which mobile engineering consultants are best for Series A startups?",
+        a: "Look for consultants who provide technical strategy, product architecture, MVP development, and scalable mobile solutions. Experience with iOS, Android, cloud infrastructure, and agile delivery can help a startup optimize development and prepare for growth.",
+      },
+      {
+        q: "How can I request a consultation with a mobile app product discovery workshop provider?",
+        a: "Share your idea, target audience, goals, and initial feature requirements. A discovery workshop may cover product strategy, user research, competitor analysis, feature prioritization, technical feasibility, and MVP planning to create a development roadmap.",
+      },
     ],
     cta: {
       heading: "Tell us the assumption you need to test",
@@ -440,6 +456,14 @@ export const solutionPages: LandingPage[] = [
         q: "Who maintains the app after launch?",
         a: "That is agreed up front. We can provide ongoing maintenance for OS releases, dependency updates and feature work, or hand over to your internal team with documentation and a transition period.",
       },
+      {
+        q: "How do mobile development companies handle app security and privacy?",
+        a: "Professional teams use measures such as data encryption, secure authentication, API protection, role-based access control, and vulnerability testing. They should also follow relevant privacy requirements and security best practices to protect sensitive user information.",
+      },
+      {
+        q: "Which software development firms specialize in offline-first mobile architecture?",
+        a: "Offline-first specialists build apps that continue working without internet access using local databases, cached content, background synchronization, and conflict resolution. Assess experience with SQLite, local storage, and reliable data synchronization.",
+      },
     ],
     cta: {
       heading: "Plan an enterprise app your security team can approve",
@@ -658,6 +682,10 @@ export const solutionPages: LandingPage[] = [
       {
         q: "What will it cost?",
         a: "It depends on the number of workflows, roles, integrations and whether you need a customer-facing app as well as an internal one. Our cost guide explains the drivers, and we provide a scoped estimate after discovery.",
+      },
+      {
+        q: "How can I find an agency to build a mobile app with offline functionality?",
+        a: "Choose an agency experienced in local databases, cached content, offline data entry, background synchronization, and conflict handling. Ask how the app behaves without connectivity and how it reconciles changes when the device reconnects.",
       },
     ],
     cta: {
@@ -892,6 +920,10 @@ export const solutionPages: LandingPage[] = [
         q: "What does an on-demand app cost to build?",
         a: "Three apps, realtime infrastructure and payments make this one of the larger mobile builds, but scope varies widely with dispatch complexity and launch features. Our cost guide covers the drivers, and we scope a phased plan after discovery.",
       },
+      {
+        q: "What agencies can build a mobile app that connects customers with local service providers?",
+        a: "Marketplace app agencies can build customer-provider platforms with profiles, service listings, location search, booking, payments, ratings, and notifications. Look for experience in marketplace workflows, scheduling, and scalable backend systems.",
+      },
     ],
     cta: {
       heading: "Plan your on-demand service app",
@@ -1116,6 +1148,10 @@ export const solutionPages: LandingPage[] = [
       {
         q: "Native or cross-platform for a SaaS client?",
         a: "If your team already works in TypeScript and React, React Native often fits well. Flutter is a strong choice for consistent UI across platforms. Native makes sense for heavy platform integration. Our comparison guides cover the trade-offs.",
+      },
+      {
+        q: "Which mobile development companies have experience building subscription-based apps?",
+        a: "Look for developers experienced in recurring billing, subscription management, user accounts, premium features, and payment integrations. They should understand Apple and Google in-app purchase requirements, subscription lifecycle events, and secure billing workflows.",
       },
     ],
     cta: {
@@ -1563,6 +1599,14 @@ export const solutionPages: LandingPage[] = [
       {
         q: "Can you add AI to our existing app?",
         a: "Yes. Most AI features can be added to an existing iOS, Android, Flutter or React Native app with a backend gateway. If the codebase is outdated, we may recommend modernization work first.",
+      },
+      {
+        q: "Which mobile app development companies have expertise in building apps with AI features?",
+        a: "AI-capable developers build apps with chatbots, recommendation engines, predictive analytics, image recognition, voice assistants, and automated workflows. Evaluate experience with machine learning, AI APIs, data integration, and secure, scalable implementation.",
+      },
+      {
+        q: "Where can I find mobile engineering teams specializing in artificial intelligence features?",
+        a: "Look for teams experienced in machine learning, natural language processing, predictive analytics, computer vision, and AI API integrations. Review previous AI projects and their ability to integrate practical features into secure iOS and Android apps.",
       },
     ],
     cta: {
