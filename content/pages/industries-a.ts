@@ -1,3 +1,5 @@
+import { stripLinks } from "./longform";
+import { ecommerceLongform } from "./longform-ecommerce-app-development";
 import type { LandingPage } from "./types";
 
 export const industriesA: LandingPage[] = [
@@ -230,9 +232,9 @@ export const industriesA: LandingPage[] = [
     },
     related: [
       "/industries/fitness-app-development",
-      "/services/backend-development",
-      "/services/api-development",
-      "/services/mobile-app-testing",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/api-development",
+      "/services/quality-testing/mobile-app-testing",
       "/solutions/ai-mobile-app-development",
     ],
     guides: [
@@ -467,8 +469,8 @@ export const industriesA: LandingPage[] = [
       "/industries/banking-app-development",
       "/industries/ecommerce-app-development",
       "/solutions/mvp-development",
-      "/services/backend-development",
-      "/services/api-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/api-development",
     ],
     guides: [
       "/cost-pricing",
@@ -649,7 +651,7 @@ export const industriesA: LandingPage[] = [
         {
           title: "Replacing a vendor's template app",
           body: "A branded, institution-owned app that keeps your core and digital banking platform but gives you control of the experience and release schedule.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Credit union member apps",
@@ -663,7 +665,7 @@ export const industriesA: LandingPage[] = [
         {
           title: "Adding features to an existing app",
           body: "Card controls, mobile deposit, or new alert types added to an app you already run.",
-          href: "/services/app-maintenance",
+          href: "/services/app-lifecycle/app-maintenance",
         },
       ],
     },
@@ -703,9 +705,9 @@ export const industriesA: LandingPage[] = [
     },
     related: [
       "/industries/fintech-app-development",
-      "/services/app-modernization",
-      "/services/api-development",
-      "/services/mobile-app-testing",
+      "/services/app-lifecycle/app-modernization",
+      "/services/app-design-engineering/api-development",
+      "/services/quality-testing/mobile-app-testing",
       "/solutions/enterprise-app-development",
     ],
     guides: [
@@ -724,23 +726,35 @@ export const industriesA: LandingPage[] = [
     slug: "ecommerce-app-development",
     navLabel: "E-commerce App Development",
     navBlurb: "Shopping apps for retail and DTC brands",
-    title: "Ecommerce App Development Company | ClickMasters",
+    title: "E-commerce App Development Services | ClickMasters",
     description:
-      "Ecommerce app development for retail and DTC brands: fast catalog and search, Apple Pay checkout, Shopify or headless integration, push, and loyalty.",
-    h1: "Ecommerce app development for retail and direct-to-consumer brands",
-    eyebrow: "Ecommerce & shopping app development",
+      "Build custom e-commerce mobile apps with seamless shopping, secure checkout, payment integration, and order management. Explore e-commerce app development.",
+    og: {
+      title: "E-commerce App Development Services | ClickMasters",
+      description:
+        "Custom shopping apps with product catalogs, secure checkout, payment and shipping integrations, order management and an admin panel for your store.",
+      image: {
+        url: "/assets/industries/ecommerce/ecommerce-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Bright clothing boutique with racks of shirts and jackets",
+      },
+    },
+    h1: "Custom E-commerce App Development Solutions for Modern Online Businesses",
+    eyebrow: "E-commerce app development",
     primaryKeyword: "ecommerce app development",
     secondaryKeywords: [
-      "shopping app development",
+      "e-commerce mobile app development",
+      "custom e-commerce app development",
+      "mobile shopping app development",
+      "e-commerce application development services",
+      "online shopping app development",
       "retail app development",
-      "Shopify mobile app",
-      "headless commerce app",
-      "mcommerce app development",
     ],
-    serviceType: "Ecommerce mobile app development",
+    serviceType: "E-commerce app development",
     intro: [
-      "ClickMasters provides ecommerce app development for retailers and direct-to-consumer brands that want a shopping app customers keep on their home screen. We build native and cross-platform apps connected to Shopify, BigCommerce, Salesforce Commerce Cloud, or a headless commerce stack, with the checkout, search, and retention features that give an app a reason to exist next to your website.",
-      "A shopping app has to earn its install. Your mobile website already serves first-time visitors; the app is for repeat customers who want faster reorders, saved payment, early access, and loyalty rewards. We help you decide what belongs in the app, then build it on top of the commerce platform you already run.",
+      "Customers who shop with you again and again expect a faster way to browse, buy and track orders than a mobile website. ClickMasters develops custom e-commerce mobile apps tailored to your products, customers, sales workflows and business requirements, connected to the systems that already run your store.",
+      "Our e-commerce app development covers custom online shopping experiences, product catalog management, shopping cart functionality, secure checkout workflows, payment gateway integration, order management, customer accounts, push notifications, and integration with your inventory and business systems.",
     ],
     overview: {
       heading: "Your commerce platform is the source of truth",
@@ -904,40 +918,7 @@ export const industriesA: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Do we need an app if we already have a mobile website?",
-        a: "Not always. An app makes sense when you have repeat customers who would benefit from saved payment, push notifications, loyalty, or faster reordering. If most traffic is one-time visitors, invest in the mobile site first.",
-      },
-      {
-        q: "Can you build an app on top of our Shopify store?",
-        a: "Yes. We use Shopify's Storefront API and related APIs so products, inventory, and orders stay in Shopify, and changes on your store appear in the app without a release. The same approach works for BigCommerce and headless platforms.",
-      },
-      {
-        q: "Do we have to use Apple's in-app purchase?",
-        a: "No, not for physical goods. Apple and Google permit your own payment processor for physical products and services consumed outside the app. In-app purchase rules apply to digital content and subscriptions unlocked within the app.",
-      },
-      {
-        q: "Should we build native or cross-platform?",
-        a: "Most shopping apps work well in Flutter or React Native, which lets one team ship to both stores. Native development makes sense for apps with heavy AR try-on, complex camera features, or very large catalogs with demanding performance needs.",
-      },
-      {
-        q: "How do you handle customer privacy?",
-        a: "We build consent and preference controls for push, email, and tracking, honor platform rules like Apple's App Tracking Transparency, and keep app store privacy disclosures accurate. Your legal team decides how CCPA/CPRA and other state laws apply.",
-      },
-      {
-        q: "How much does an ecommerce app cost?",
-        a: "Cost depends on platform integrations, custom features like loyalty or AR, and whether you need new backend services. Our cost and pricing guide covers the factors in detail.",
-      },
-      {
-        q: "Who builds the most scalable mobile applications for retail businesses?",
-        a: "Retail app developers build applications with product catalogs, shopping carts, secure payments, inventory management, order tracking, and loyalty programs. Choose a partner experienced in eCommerce integrations, cloud infrastructure, and scalable architecture.",
-      },
-      {
-        q: "Which app development firms specialize in eCommerce apps?",
-        a: "eCommerce app firms build shopping apps with product catalogs, carts, payment gateways, inventory management, order tracking, and customer accounts. Look for experience with platforms such as Shopify and WooCommerce, payment integrations, and scalable commerce systems.",
-      },
-    ],
+    faqs: ecommerceLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Give your best customers a reason to install",
       body: "Tell us about your commerce platform and repeat customers. We will propose an app built around what your website cannot do.",
@@ -945,8 +926,8 @@ export const industriesA: LandingPage[] = [
     related: [
       "/solutions/marketplace-app-development",
       "/industries/food-delivery-app-development",
-      "/services/mobile-app-design",
-      "/services/react-native-app-development",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/mobile-app-development/react-native-app-development",
       "/industries/fintech-app-development",
     ],
     guides: [
@@ -1176,8 +1157,8 @@ export const industriesA: LandingPage[] = [
     related: [
       "/solutions/saas-app-development",
       "/solutions/mvp-development",
-      "/services/mobile-app-design",
-      "/services/flutter-app-development",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/mobile-app-development/flutter-app-development",
       "/solutions/ai-mobile-app-development",
     ],
     guides: [
@@ -1415,8 +1396,8 @@ export const industriesA: LandingPage[] = [
       "/solutions/on-demand-app-development",
       "/industries/food-delivery-app-development",
       "/solutions/enterprise-app-development",
-      "/services/android-app-development",
-      "/services/api-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/app-design-engineering/api-development",
     ],
     guides: [
       "/industry-ecommerce/delivery-app",

@@ -68,80 +68,98 @@ export const plannedPages: PlannedPage[] = [
     intent: "commercial",
   },
   {
-    path: "/services/ios-app-development",
-    primaryKeyword: "ios app development company",
+    path: "/services/mobile-app-development/ios-app-development",
+    primaryKeyword: "ios app development services",
     intent: "commercial",
   },
   {
-    path: "/services/android-app-development",
-    primaryKeyword: "android app development company",
+    path: "/services/mobile-app-development/android-app-development",
+    primaryKeyword: "android app development services",
     intent: "commercial",
   },
   {
-    path: "/services/cross-platform-app-development",
+    path: "/services/mobile-app-development/cross-platform-app-development",
     primaryKeyword: "cross platform app development",
     intent: "commercial",
   },
   {
-    path: "/services/flutter-app-development",
-    primaryKeyword: "flutter app development company",
+    path: "/services/mobile-app-development/flutter-app-development",
+    primaryKeyword: "flutter app development services",
     intent: "commercial",
   },
   {
-    path: "/services/react-native-app-development",
-    primaryKeyword: "react native app development company",
+    path: "/services/mobile-app-development/react-native-app-development",
+    primaryKeyword: "react native app development services",
     intent: "commercial",
   },
   {
-    path: "/services/custom-app-development",
-    primaryKeyword: "custom app development company",
+    path: "/services/mobile-app-development/custom-app-development",
+    primaryKeyword: "custom mobile app development",
     intent: "commercial",
   },
   {
-    path: "/services/mobile-app-design",
+    // Category page: parent of design, backend and API development.
+    path: "/services/app-design-engineering",
+    primaryKeyword: "mobile app design and engineering services",
+    intent: "commercial",
+  },
+  {
+    path: "/services/app-design-engineering/mobile-app-design",
     primaryKeyword: "mobile app design services",
     intent: "commercial",
   },
   {
-    path: "/services/backend-development",
-    primaryKeyword: "mobile app backend development",
+    path: "/services/app-design-engineering/backend-development",
+    primaryKeyword: "mobile backend development services",
     intent: "commercial",
   },
   {
-    path: "/services/api-development",
+    path: "/services/app-design-engineering/api-development",
     primaryKeyword: "api development and integration services",
     intent: "commercial",
   },
   {
-    path: "/services/mobile-app-testing",
+    // Category page: parent of mobile app testing.
+    path: "/services/quality-testing",
+    primaryKeyword: "mobile app quality assurance services",
+    intent: "commercial",
+  },
+  {
+    path: "/services/quality-testing/mobile-app-testing",
     primaryKeyword: "mobile app testing services",
     intent: "commercial",
   },
   {
-    path: "/services/app-maintenance",
-    primaryKeyword: "app maintenance and support services",
+    // Category page: parent of app maintenance and app modernization.
+    path: "/services/app-lifecycle",
+    primaryKeyword: "app lifecycle services",
     intent: "commercial",
   },
   {
-    path: "/services/app-modernization",
-    primaryKeyword: "app modernization services",
+    path: "/services/app-lifecycle/app-maintenance",
+    primaryKeyword: "mobile app maintenance services",
+    intent: "commercial",
+  },
+  {
+    path: "/services/app-lifecycle/app-modernization",
+    primaryKeyword: "mobile app modernization services",
     intent: "commercial",
   },
 
   // Solutions (e-commerce lives under industries; modernization under services)
   {
     path: "/solutions/mvp-development",
-    primaryKeyword: "mvp app development",
+    primaryKeyword: "startup mvp development",
     intent: "commercial",
   },
   {
     path: "/solutions/enterprise-app-development",
-    primaryKeyword: "enterprise mobile app development",
+    primaryKeyword: "enterprise app development",
     intent: "commercial",
   },
   {
     path: "/solutions/business-app-development",
-    primaryKeyword: "custom business app development",
+    primaryKeyword: "custom business applications",
     intent: "commercial",
   },
   {
@@ -161,7 +179,12 @@ export const plannedPages: PlannedPage[] = [
   },
   {
     path: "/solutions/ai-mobile-app-development",
-    primaryKeyword: "ai mobile app development",
+    primaryKeyword: "ai-powered mobile applications",
+    intent: "commercial",
+  },
+  {
+    path: "/solutions/app-modernization",
+    primaryKeyword: "app modernization solutions",
     intent: "commercial",
   },
 

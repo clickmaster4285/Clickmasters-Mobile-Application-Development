@@ -1,4 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { heroValuePoints } from "@/components/landing/home-content";
 import Image from "next/image";
 import { MagneticLink } from "@/components/landing/interactive";
 
@@ -110,26 +111,25 @@ export function Hero() {
             · Flutter · React Native
           </p>
 
-          <h1 className="mt-6 font-display font-extrabold text-ink text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight text-balance">
-            Custom Mobile App Development Company for iOS &amp; Android
+          <h1 className="mt-6 font-display font-extrabold text-ink text-4xl sm:text-5xl xl:text-[3.4rem] leading-[1.02] tracking-tight">
+            Mobile App Development Company Building Custom iOS and Android
+            Applications
           </h1>
-          {/* Brand line (the original hero headline), kept as the sub-line.
-              Solid ink for contrast; "friendly" keeps the script accent. */}
-          <p className="mt-3 md:mt-4 font-display font-bold text-ink text-xl sm:text-2xl md:text-3xl leading-tight">
-            powerful{" "}
-            <span className="font-script font-normal text-[1.3em] leading-none pr-1">
-              friendly
-            </span>{" "}
-            tech products start-to-end
+          {/* Professional sub-line under the H1 (replaces the earlier
+              "powerful friendly tech products" brand line). */}
+          <p className="mt-3 md:mt-4 font-display font-bold text-ink text-xl sm:text-2xl md:text-[1.7rem] leading-tight">
+            Strategy, design, engineering and launch, delivered by{" "}
+            <span className="text-pink-strong">one accountable team</span>.
           </p>
 
           <p className="mt-5 md:mt-8 text-lg text-ink/70 max-w-xl leading-relaxed">
-            ClickMasters is a remote-first mobile app development company
-            working with startups and businesses across the United States and
-            worldwide. We design and build custom iOS and Android apps, native
-            with Swift and Kotlin or cross-platform with Flutter and React
-            Native, from strategy and UX through App Store and Google Play
-            launch, with support after release.
+            ClickMasters helps startups, growing businesses and established
+            organizations turn ideas into reliable mobile apps. We plan, design
+            and build custom iOS and Android applications, native or
+            cross-platform with Flutter and React Native, together with the
+            backend and API integrations behind them. Product strategy, UI/UX
+            design, testing, App Store and Google Play launch and post-launch
+            support are all part of the same engagement.
           </p>
 
           <div className="mt-6 md:mt-10 flex flex-wrap items-center gap-4">
@@ -137,16 +137,27 @@ export function Hero() {
               href="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-pink-strong text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
             >
-              Get a free consultation
+              Discuss Your App Project
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
             </MagneticLink>
             <MagneticLink
               href="/services"
               className="rounded-full border-2 border-ink text-ink px-7 py-4 font-semibold bg-white/70 backdrop-blur-sm transition-colors hover:bg-ink hover:text-cream"
             >
-              Explore our services
+              Explore Our Services
             </MagneticLink>
           </div>
+
+          <ul className="mt-8 grid gap-3 text-sm font-semibold text-ink/80 sm:grid-cols-3 sm:gap-4">
+            {heroValuePoints.map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-hot-pink/15 text-pink-strong">
+                  <Check aria-hidden="true" className="size-3.5" />
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* aspect-[4/5] reserves the visual's box before the image loads */}

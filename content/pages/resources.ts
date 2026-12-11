@@ -178,9 +178,9 @@ export const resourcePages: ResourcePage[] = [
     },
     related: [
       "/services/mobile-app-development",
-      "/services/mobile-app-design",
-      "/services/mobile-app-testing",
-      "/services/app-maintenance",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/quality-testing/mobile-app-testing",
+      "/services/app-lifecycle/app-maintenance",
       "/solutions/mvp-development",
     ],
     guides: [
@@ -347,9 +347,9 @@ export const resourcePages: ResourcePage[] = [
       body: "Share your audience, product and timeline. We will recommend native, cross-platform or a phased launch, and explain the trade-offs.",
     },
     related: [
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/cross-platform-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
       "/resources/flutter-vs-react-native",
     ],
     guides: [
@@ -504,9 +504,9 @@ export const resourcePages: ResourcePage[] = [
       body: "Tell us about your product, team and roadmap. We will recommend Flutter, React Native or native, and explain why.",
     },
     related: [
-      "/services/flutter-app-development",
-      "/services/react-native-app-development",
-      "/services/cross-platform-app-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/mobile-app-development/react-native-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
       "/resources/ios-vs-android",
     ],
     guides: [
@@ -636,8 +636,8 @@ export const resourcePages: ResourcePage[] = [
     },
     related: [
       "/solutions/ai-mobile-app-development",
-      "/services/app-modernization",
-      "/services/app-maintenance",
+      "/services/app-lifecycle/app-modernization",
+      "/services/app-lifecycle/app-maintenance",
       "/resources/flutter-vs-react-native",
       "/resources/ios-vs-android",
     ],
@@ -802,7 +802,7 @@ export const resourcePages: ResourcePage[] = [
     related: [
       "/services/mobile-app-development",
       "/resources/app-development-process",
-      "/services/app-maintenance",
+      "/services/app-lifecycle/app-maintenance",
       "/solutions/mvp-development",
       "/contact",
     ],

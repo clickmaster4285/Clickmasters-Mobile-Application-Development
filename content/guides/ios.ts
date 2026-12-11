@@ -10,7 +10,7 @@ export const iosGuides: Guide[] = [
     title: "iOS App Development Guide | ClickMasters",
     description:
       "How native iOS apps are planned in Swift and SwiftUI, what App Store review checks, and when iPhone-only is the right scope.",
-    h1: "iOS app development",
+    h1: "iOS App Development Guide: Planning a Native iPhone App",
     serviceType: "iOS app development",
     body: [
       "Native iOS development means the app is written for Apple's platforms, usually in Swift, and shipped through App Store Connect. The interface is built with SwiftUI, UIKit, or a mix of both. The phone, the iPad, and sometimes Apple Watch or Apple TV are separate targets. They share a language, but they do not share a layout. A screen that feels right on an iPhone 16 can feel empty on an iPad unless the layout is designed for the larger canvas.",
@@ -19,7 +19,7 @@ export const iosGuides: Guide[] = [
       "App Store review is a checklist with human judgment behind it. Apple rejects apps that crash on launch, that ask for permissions before explaining why, that hide subscription terms, or that look like a thin website wrapper with no native function. Review times vary. Plan a buffer of several days, and plan a second submission. The first binary is rarely the one that stays in review if the metadata, the demo account, or the privacy answers are incomplete.",
       "SwiftUI is the default for new screens because the code tracks the view state more directly. UIKit still matters for mature controls, for complex text input, and for libraries that have not moved. A mixed app is normal. The mistake is rewriting a working UIKit flow only to look modern. Rewrite a screen when the behavior is changing, not when the fashion of the framework changes.",
       "Cost is a scope question. Public planning conversations often place a small single-platform iOS MVP in a broad band from the mid five figures upward, and a product with payments, roles, and an admin tool much higher. Those bands are not a measurement from this studio and they are not a quote. Hardware matrix, design completeness, and third-party reviews (health, finance, kids) move the number more than the hourly rate does. Ask for a scoped estimate after the flows are listed.",
-      "Signing and devices are part of the schedule. An Apple Developer Program account, certificates, provisioning, and TestFlight seats should exist before the first external demo. Waiting until the last week turns a code-complete build into a blocked one. The same is true of App Store screenshots, the subtitle, the keywords field, and the support URL. Store listing work is described on the app store optimisation page.",
+      "Signing and devices are part of the schedule. An Apple Developer Program account, certificates, provisioning, and TestFlight seats should exist before the first external demo. Waiting until the last week turns a code-complete build into a blocked one. The same is true of App Store screenshots, the subtitle, the keywords field, and the support URL. Store listing work is described on the app store optimization page.",
       "ClickMasters builds native iOS apps and can also ship the Android or cross-platform companion when the product needs it. This page is a planning guide. It does not report a lab test, a private benchmark, or a client result. If you want a plan for a specific product, write with the flows, the must-have integrations, and the date you need a TestFlight build.",
       "Accessibility is not a final pass. Dynamic Type, VoiceOver labels, and sufficient contrast are cheaper when the components are built with them. Apple reviewers and real users both notice when a custom control has no accessibility label. Treat that as acceptance criteria for each screen, alongside the empty state and the error state.",
       "A useful discovery conversation covers six items: who the user is, the one job the first release must do, the data you already have, the systems the app must call, the countries you will sell in, and what 'done' means for the App Store version. With that list, an iOS build can be sequenced. Without it, the team estimates a fantasy product.",
@@ -69,13 +69,13 @@ export const iosGuides: Guide[] = [
     kind: "article",
     path: `${hub}/app-store-optimization`,
     hubPath: hub,
-    title: "App Store Optimisation | ClickMasters",
+    title: "App Store Optimization | ClickMasters",
     description:
-      "How App Store and Google Play listings are structured: title, screenshots, keywords, reviews, and what optimisation cannot fix.",
-    h1: "App store optimisation",
-    serviceType: "App store optimisation",
+      "How App Store and Google Play listings are structured: title, screenshots, keywords, reviews, and what optimization cannot fix.",
+    h1: "App store optimization",
+    serviceType: "App store optimization",
     body: [
-      "App store optimisation, often shortened to ASO, is the work of making a store listing accurate and easy to understand. On Apple's App Store the fields people actually see are the name, subtitle, icon, screenshots, and preview video. Keywords are a hidden field with a character limit. On Google Play the short description and the long description are indexed more directly, and the title still carries weight. The two stores are not the same form with different logos.",
+      "App store optimization, often shortened to ASO, is the work of making a store listing accurate and easy to understand. On Apple's App Store the fields people actually see are the name, subtitle, icon, screenshots, and preview video. Keywords are a hidden field with a character limit. On Google Play the short description and the long description are indexed more directly, and the title still carries weight. The two stores are not the same form with different logos.",
       "Start from the words a person types, not from the words the company uses internally. If someone looks for 'mileage log' and the title only says a brand name, the listing depends on the brand being known. A small product usually needs the job in the title or subtitle. A known brand can spend that space on a different message. Either way, the first screenshot should show the product doing the job, with a short caption, not a slogan about innovation.",
       "Screenshot sets fail when they are a tour of every menu. Three to five frames that follow the main task are easier to scan on a phone. Use the device sizes the store currently requires and check them on a real phone, because a caption that fits a desktop mock is often truncated on the store. Localized listings matter when you sell in more than one language. A machine-translated subtitle can change the meaning of a purchase.",
       "Ratings are an outcome of the product and of when you ask. Asking for a review after a failure, or before the person has done anything, trains people to ignore the prompt or to leave a low score. Apple and Google both limit how naggy the prompt can be. A listing cannot outrun a crash on launch. Fix the crash before you buy ads that send strangers to that listing.",

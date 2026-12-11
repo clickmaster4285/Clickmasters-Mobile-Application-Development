@@ -19,3 +19,15 @@ the same name; the menu, homepage and industry page pick it up on the next build
 | social-media-app-development.webp | photo-1758275557315-2685e63fa8d2 | Vitaly Gariev |
 | fitness-app-development.webp | photo-1571019613454-1cb2f99b2d8b | Jonathan Borba |
 | on-demand-app-development.webp | photo-1758273238415-01ec03d9ef27 | Vitaly Gariev |
+
+## ecommerce/ (E-commerce App Development page, /industries/ecommerce-app-development)
+
+All photos: Unsplash License (free), cropped to 1376×768 WebP.
+
+| File | Photographer | Unsplash photo |
+|---|---|---|
+| ecommerce-boutique-clothing-racks.webp (and ecommerce-app-development-og.jpg) | Clark Street Mercantile | https://unsplash.com/photos/clothing-boutique-interior-with-hanging-racks-qnKhZJPKFD8 |
+| ecommerce-fashion-clothing-rack.webp | Kamilla Isalieva | https://unsplash.com/photos/assortment-of-clothing-hanging-on-a-rack-zFTSUkodDlU |
+| ecommerce-order-shipping-boxes.webp | Rohit Choudhari | https://unsplash.com/photos/a-large-pile-of-brown-cardboard-boxes-with-blue-tape-qO2ztAz5g7A |
+| ecommerce-retail-store-interior.webp | Zooey Li | https://unsplash.com/photos/modern-retail-store-interior-with-display-shelves-and-products-lkDZJL5psKU |
+| ecommerce-shopping-journey-diagram.webp | Custom ClickMasters diagram | — |

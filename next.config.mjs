@@ -32,6 +32,28 @@ const securityHeaders = [
   },
 ];
 
+/**
+ * Service pages nested under a parent page: /services/<parent>/<slug>.
+ * Each old flat URL /services/<slug> 301-redirects to the nested one.
+ */
+const nestedServices = {
+  "mobile-app-development": [
+    "ios-app-development",
+    "android-app-development",
+    "cross-platform-app-development",
+    "flutter-app-development",
+    "react-native-app-development",
+    "custom-app-development",
+  ],
+  "app-design-engineering": [
+    "mobile-app-design",
+    "backend-development",
+    "api-development",
+  ],
+  "quality-testing": ["mobile-app-testing"],
+  "app-lifecycle": ["app-maintenance", "app-modernization"],
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ["192.168.88.62"],
@@ -51,6 +73,23 @@ const nextConfig = {
         destination: "/privacy",
         permanent: true,
       },
+      // E-commerce lives under industries; the /solutions URL used in the
+      // SEO briefs points there (owner decision, December 11, 2026).
+      {
+        source: "/solutions/ecommerce-app-development",
+        destination: "/industries/ecommerce-app-development",
+        statusCode: 301,
+      },
+      // Services moved under their parent page (pillar or category). 301
+      // so the old indexed URLs pass their signals to the new ones. Keep
+      // these indefinitely.
+      ...Object.entries(nestedServices).flatMap(([parent, slugs]) =>
+        slugs.map((slug) => ({
+          source: `/services/${slug}`,
+          destination: `/services/${parent}/${slug}`,
+          statusCode: 301,
+        })),
+      ),
     ];
   },
   async rewrites() {

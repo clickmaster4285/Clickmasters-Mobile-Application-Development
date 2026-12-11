@@ -1,35 +1,41 @@
 import type { Metadata } from "next";
-import { SectionHub } from "@/components/pages/SectionHub";
+import { LongformTemplate } from "@/components/pages/LongformTemplate";
+import {
+  solutionsOverview,
+  solutionsOverviewHead,
+} from "@/content/pages/solutions-overview";
 import { pageMetadata } from "@/lib/page-metadata";
 
+/**
+ * Solutions overview and hub for the whole Solutions section. Content lives
+ * in content/pages/solutions-overview.ts; each solution's detail stays on
+ * its own page under /solutions/[slug].
+ */
 export function generateMetadata(): Promise<Metadata> {
   return pageMetadata(
     "/solutions",
-    "Mobile App Solutions for Business | ClickMasters",
-    "Mobile app solutions for startups and enterprises: MVPs, business and enterprise apps, SaaS, marketplaces, on-demand platforms and AI-powered apps.",
+    "Mobile App Development Solutions for Businesses | ClickMasters",
+    "Explore mobile app development solutions for startups and businesses: MVPs, on-demand apps, marketplaces, enterprise, e-commerce, SaaS and AI-powered apps.",
+    "website",
+    {
+      title: "Mobile App Development Solutions for Businesses | ClickMasters",
+      description:
+        "Nine business-focused app solutions, from startup MVPs and marketplaces to enterprise, SaaS, e-commerce and AI-powered apps, planned around your users and workflows.",
+      image: {
+        url: "/assets/solutions/solutions-overview-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Business team around a conference table with laptops, planning a mobile app project",
+      },
+    },
   );
 }
 
 export default function SolutionsPage() {
   return (
-    <SectionHub
-      section="solutions"
-      h1="Mobile app solutions for startups and enterprises"
-      intro={[
-        "A solution starts from the business problem, not the framework: validating an idea with an MVP, giving field teams an app that works offline, launching a two-sided marketplace, or adding AI features users actually rely on.",
-        "Each page below explains how we scope that kind of product, what the first release usually includes, and which technical decisions matter most. Looking for an app for a specific industry? See the industries we build for.",
-      ]}
-      extraLinks={[
-        "/industries",
-        "/industries/ecommerce-app-development",
-        "/services/app-modernization",
-        "/how-to-build-an-app/build-an-app-for-my-business",
-      ]}
-      extraLinksHeading="Also relevant"
-      cta={{
-        heading: "Talk through your product with an engineer",
-        body: "Share the problem, the users and the deadline. We will suggest a first-release scope and the platform approach that fits it.",
-      }}
+    <LongformTemplate
+      page={solutionsOverviewHead}
+      content={solutionsOverview}
     />
   );
 }

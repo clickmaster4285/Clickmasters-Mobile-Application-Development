@@ -175,12 +175,12 @@ export const technologyPages: LandingPage[] = [
         {
           title: "Shared logic for native iOS and Android apps",
           body: "Keep SwiftUI and Compose for the interface while sharing networking, caching, and business rules in one tested module.",
-          href: "/services/cross-platform-app-development",
+          href: "/services/mobile-app-development/cross-platform-app-development",
         },
         {
           title: "Modernizing a Java Android app",
           body: "Move to Kotlin, coroutines, and Compose incrementally, with no feature freeze.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Offline-first field apps",
@@ -225,9 +225,9 @@ export const technologyPages: LandingPage[] = [
       body: "Tell us what you are building and where Kotlin already lives in your stack. We will suggest what to share, what to keep native, and how to get there safely.",
     },
     related: [
-      "/services/android-app-development",
-      "/services/cross-platform-app-development",
-      "/services/app-modernization",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/app-lifecycle/app-modernization",
       "/technologies/nodejs-development",
       "/hire-developers/android-developers",
     ],
@@ -418,7 +418,7 @@ export const technologyPages: LandingPage[] = [
         {
           title: "React Native teams",
           body: "One language and shared validation schemas across the app and the API.",
-          href: "/services/react-native-app-development",
+          href: "/services/mobile-app-development/react-native-app-development",
         },
       ],
     },
@@ -453,9 +453,9 @@ export const technologyPages: LandingPage[] = [
       body: "Tell us what the app needs from its server. We will propose an API contract, a runtime approach, and a plan your mobile team can build against.",
     },
     related: [
-      "/services/backend-development",
-      "/services/api-development",
-      "/services/react-native-app-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/api-development",
+      "/services/mobile-app-development/react-native-app-development",
       "/technologies/aws-development",
       "/technologies/python-development",
     ],
@@ -675,8 +675,8 @@ export const technologyPages: LandingPage[] = [
     },
     related: [
       "/solutions/ai-mobile-app-development",
-      "/services/backend-development",
-      "/services/api-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/api-development",
       "/technologies/nodejs-development",
       "/technologies/aws-development",
     ],
@@ -912,7 +912,7 @@ export const technologyPages: LandingPage[] = [
       body: "Share your app's requirements, data sensitivity, and any existing AWS setup. We will propose an architecture, an account structure, and a plan to get to production.",
     },
     related: [
-      "/services/backend-development",
+      "/services/app-design-engineering/backend-development",
       "/solutions/enterprise-app-development",
       "/industries/healthcare-app-development",
       "/technologies/firebase-development",
@@ -1113,7 +1113,7 @@ export const technologyPages: LandingPage[] = [
         {
           title: "Flutter apps",
           body: "FlutterFire gives Flutter teams first-party-quality access to the whole Firebase platform.",
-          href: "/services/flutter-app-development",
+          href: "/services/mobile-app-development/flutter-app-development",
         },
       ],
     },
@@ -1149,8 +1149,8 @@ export const technologyPages: LandingPage[] = [
     },
     related: [
       "/solutions/mvp-development",
-      "/services/flutter-app-development",
-      "/services/backend-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/app-design-engineering/backend-development",
       "/technologies/aws-development",
       "/technologies/kotlin-development",
     ],

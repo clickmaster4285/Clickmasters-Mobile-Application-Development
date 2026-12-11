@@ -1,18 +1,20 @@
 // Server component: sections render as static HTML. Only the navbar and
 // the small islands in ./interactive ship JavaScript.
 //
-// Section order follows the US homepage spec. "Featured case studies" and
-// "Client testimonials" are intentionally not rendered: there is no
-// verified client material yet (the old ones in Testimonials.tsx and
+// Section order follows the US homepage SEO rewrite (December 2026). The
+// projects section is a short introduction and client testimonials are not
+// rendered: there is no verified client material yet (the old ones in Testimonials.tsx and
 // content/case-study.ts were invented and are retired). Add them here once
 // real, approved case studies and quotes exist.
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
 import {
+  Capabilities,
+  CompanyIntro,
   CoreServices,
   Engagement,
   IndustriesGrid,
-  Platforms,
+  Projects,
   SolutionsGrid,
   TrustBar,
   WhyChoose,
@@ -34,13 +36,15 @@ export function HomePage() {
       <main>
         <Hero />
         <TrustBar />
+        <CompanyIntro />
         <CoreServices />
-        <Platforms />
-        <IndustriesGrid />
+        <Capabilities />
         <SolutionsGrid />
+        <IndustriesGrid />
         <Process />
         <TechStack />
         <WhyChoose />
+        <Projects />
         <Engagement />
         <FAQ />
         <FinalCTA />

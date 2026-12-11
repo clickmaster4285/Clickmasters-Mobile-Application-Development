@@ -2,21 +2,28 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { IndustryArt } from "@/components/landing/IndustryArt";
 import { iconFor } from "@/components/landing/nav-icons";
+import { RichText } from "@/components/landing/rich-text";
+import {
+  capabilities,
+  companyIntro,
+  industries,
+  moreIndustries,
+  primaryServices,
+  reasons,
+  solutions,
+  solutionsNote,
+  type Card,
+} from "@/components/landing/home-content";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  hireSectionLive,
-  liveLinks,
-  pagePath,
-  pagesIn,
-  labelFor,
-} from "@/content/pages";
+import { hireSectionLive, liveLinks } from "@/content/pages";
 
 /**
- * Homepage sections added for the US SEO architecture. Server components,
- * no client JS. Trust content states only commitments the site already
- * makes elsewhere (FAQ, contact page); no client names, ratings or
- * statistics are shown until verified material exists.
+ * Homepage sections. Server components, no client JS. Copy lives in
+ * ./home-content.ts (US homepage SEO rewrite, December 2026). Trust content
+ * states only commitments the site already makes elsewhere (FAQ, contact
+ * page); no client names, ratings or statistics are shown until verified
+ * material exists.
  */
 
 function Kicker({ children, dark }: { children: string; dark?: boolean }) {
@@ -32,6 +39,8 @@ function Kicker({ children, dark }: { children: string; dark?: boolean }) {
 }
 
 const wrap = "mx-auto w-full max-w-7xl px-6 lg:px-10";
+const h2 =
+  "mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight md:text-5xl";
 
 function ServiceIcon({ href }: { href: string }) {
   const Icon = iconFor(href);
@@ -74,202 +83,214 @@ export function TrustBar() {
   );
 }
 
-/* 3. Core services ------------------------------------------------------- */
-const coreServiceSlugs = [
-  "mobile-app-development",
-  "custom-app-development",
-  "mobile-app-design",
-  "backend-development",
-  "api-development",
-  "mobile-app-testing",
-  "app-maintenance",
-  "app-modernization",
-];
+/* 3. Company introduction ------------------------------------------------ */
+export function CompanyIntro() {
+  return (
+    <section
+      id="about-clickmasters"
+      aria-labelledby="intro-heading"
+      className="bg-cream py-24"
+    >
+      <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
+        <div>
+          <Kicker>Who we are</Kicker>
+          <h2 id="intro-heading" className={`${h2} text-ink`}>
+            Your Technology Partner for Mobile App Development
+          </h2>
+        </div>
+        <div className="space-y-5 text-lg leading-relaxed text-ink/70">
+          {companyIntro.map((p) => (
+            <p key={p.slice(0, 32)}>
+              <RichText text={p} />
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* 4. Primary development services --------------------------------------- */
+function ServiceCard({ card }: { card: Card }) {
+  return (
+    <li className="flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-7 transition-colors hover:border-pink-strong/60">
+      <ServiceIcon href={card.href} />
+      <h3 className="mt-5 font-display text-xl font-bold text-ink">
+        {card.title}
+      </h3>
+      <p className="mt-3 flex-1 leading-relaxed text-ink/70">{card.text}</p>
+      <Link
+        href={card.href}
+        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-pink-strong hover:underline"
+      >
+        Explore {card.title}
+        <ArrowRight aria-hidden="true" className="size-4" />
+      </Link>
+    </li>
+  );
+}
 
 export function CoreServices() {
-  const services = pagesIn("services");
-  const core = coreServiceSlugs
-    .map((slug) => services.find((page) => page.slug === slug))
-    .filter((page) => page !== undefined);
   return (
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-cream py-24"
+      className="border-t border-ink/10 bg-cream pb-24"
     >
-      <div className={wrap}>
+      <div className={`${wrap} pt-24`}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
             <Kicker>Services</Kicker>
-            <h2
-              id="services-heading"
-              className="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-            >
-              Mobile app development services, end to end
+            <h2 id="services-heading" className={`${h2} text-ink`}>
+              Mobile App Development Services
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-ink/70">
-              One team for product design, the app itself, the backend and
-              integrations behind it, testing, store release and the maintenance
-              that keeps it working after launch.
+              Whether you need a native app for one platform or a single product
+              for both, our mobile application development services cover the
+              full build: product planning, design, engineering, testing and
+              launch. Start with the approach that fits your users, features and
+              budget.
             </p>
           </div>
           <Link
             href="/services"
             className="inline-flex items-center gap-2 font-semibold text-ink hover:text-pink-strong"
           >
-            All mobile app development services
+            View all mobile app development services
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {core.map((page) => (
-            <li key={page.slug}>
-              <Link
-                href={pagePath(page)}
-                className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-6 transition-colors hover:border-pink-strong/60"
-              >
-                <ServiceIcon href={pagePath(page)} />
-                <span className="mt-4 flex items-start justify-between gap-2 font-display text-lg font-bold text-ink">
-                  {page.navLabel}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="mt-1 size-4 shrink-0 text-ink/35 group-hover:text-pink-strong"
-                  />
-                </span>
-                <span className="mt-2 text-sm leading-relaxed text-ink/65">
-                  {page.navBlurb}
-                </span>
-              </Link>
-            </li>
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {primaryServices.map((card) => (
+            <ServiceCard key={card.href} card={card} />
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/* 4. iOS, Android & cross-platform -------------------------------------- */
-const platforms = [
-  {
-    name: "iOS",
-    href: "/services/ios-app-development",
-    lead: "Native iPhone and iPad apps in Swift and SwiftUI.",
-    points: [
-      "HealthKit, Apple Pay, widgets, Live Activities",
-      "TestFlight builds from early sprints",
-      "App Store review prepared with the binary",
-    ],
-  },
-  {
-    name: "Android",
-    href: "/services/android-app-development",
-    lead: "Native Android apps in Kotlin and Jetpack Compose.",
-    points: [
-      "Device range chosen up front",
-      "Play tracks: internal, closed, production",
-      "Target SDK kept current",
-    ],
-  },
-  {
-    name: "Cross-platform",
-    href: "/services/cross-platform-app-development",
-    lead: "One codebase for both stores with Flutter or React Native.",
-    points: [
-      "Shared UI and business logic",
-      "Native modules only where needed",
-      "Two store releases still planned",
-    ],
-  },
-];
-
-export function Platforms() {
-  return (
-    <section
-      aria-labelledby="platforms-heading"
-      className="bg-ink py-24 text-cream"
-    >
-      <div className={wrap}>
-        <div className="max-w-3xl">
-          <Kicker dark>Platforms</Kicker>
-          <h2
-            id="platforms-heading"
-            className="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight md:text-5xl"
-          >
-            iOS, Android and cross-platform app development
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-cream/70">
-            We recommend the platform approach after we understand your users,
-            the device features you need and your launch plan, not before.
-          </p>
-        </div>
-        <ul className="mt-12 grid gap-5 lg:grid-cols-3">
-          {platforms.map((p) => (
-            <li
-              key={p.name}
-              className="flex flex-col rounded-3xl border border-cream/10 bg-white/[0.03] p-8"
-            >
-              <h3 className="font-display text-2xl font-extrabold">{p.name}</h3>
-              <p className="mt-3 text-cream/75">{p.lead}</p>
-              <ul className="mt-6 flex-1 space-y-2.5 text-sm text-cream/70">
-                {p.points.map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <Check
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-hot-pink"
-                    />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={p.href}
-                className="mt-8 inline-flex items-center gap-2 font-semibold text-hot-pink hover:underline"
-              >
-                {labelFor(p.href)}
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-cream/70">
-          Comparing options? Read{" "}
-          <Link
-            href="/resources/ios-vs-android"
-            className="font-semibold text-cream underline underline-offset-4 hover:text-hot-pink"
-          >
-            iOS vs Android development
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/resources/flutter-vs-react-native"
-            className="font-semibold text-cream underline underline-offset-4 hover:text-hot-pink"
-          >
-            Flutter vs React Native
-          </Link>
-          , or see our{" "}
-          <Link
-            href="/services/flutter-app-development"
-            className="font-semibold text-cream underline underline-offset-4 hover:text-hot-pink"
-          >
-            Flutter
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/services/react-native-app-development"
-            className="font-semibold text-cream underline underline-offset-4 hover:text-hot-pink"
-          >
-            React Native
-          </Link>{" "}
-          development services.
+        <p className="mt-10 text-ink/70">
+          <RichText text="Comparing platforms? Read [iOS vs Android development](/resources/ios-vs-android) and [Flutter vs React Native](/resources/flutter-vs-react-native) before you decide." />
         </p>
       </div>
     </section>
   );
 }
 
-/* 5. Industries ---------------------------------------------------------- */
+/* 5. Specialist capabilities -------------------------------------------- */
+export function Capabilities() {
+  return (
+    <section
+      aria-labelledby="capabilities-heading"
+      className="bg-ink py-24 text-cream"
+    >
+      <div className={wrap}>
+        <div className="max-w-3xl">
+          <Kicker dark>Capabilities</Kicker>
+          <h2 id="capabilities-heading" className={h2}>
+            Complete Mobile App Development Capabilities
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-cream/70">
+            An app is more than its screens. These specialist services cover the
+            design, backend, integrations, quality and long-term care that a
+            successful product depends on, delivered by the same team or on
+            their own.
+          </p>
+        </div>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {capabilities.map((c) => (
+            <li key={c.href}>
+              <Link
+                href={c.href}
+                className="group flex h-full flex-col rounded-2xl border border-cream/10 bg-white/[0.03] p-6 transition-colors hover:border-hot-pink/60"
+              >
+                <ServiceIcon href={c.href} />
+                <h3 className="mt-4 flex items-start justify-between gap-2 font-display text-lg font-bold">
+                  {c.title}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="mt-1 size-4 shrink-0 text-cream/35 group-hover:text-hot-pink"
+                  />
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/70">
+                  {c.text}
+                </p>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/services"
+              className="flex h-full flex-col justify-center rounded-2xl bg-gradient-to-br from-pink-strong to-hot-pink p-6 font-display text-lg font-bold text-white"
+            >
+              Explore our complete development capabilities
+              <ArrowRight aria-hidden="true" className="mt-3 size-5" />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* 6. Solutions ----------------------------------------------------------- */
+export function SolutionsGrid() {
+  return (
+    <section
+      id="solutions"
+      aria-labelledby="solutions-heading"
+      className="bg-white py-24"
+    >
+      <div className={wrap}>
+        <div className="max-w-3xl">
+          <Kicker>Solutions</Kicker>
+          <h2 id="solutions-heading" className={`${h2} text-ink`}>
+            Mobile App Development Solutions for Different Business Needs
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/70">
+            Services describe how we build; solutions describe what you&apos;re
+            building. A marketplace, an on-demand service and an internal field
+            app each need different architecture, workflows, integrations and
+            user experiences, so each starts from a different first release.
+          </p>
+        </div>
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {solutions.map((s) => (
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="group flex h-full flex-col rounded-2xl bg-cream p-7 transition-colors hover:bg-ink hover:text-cream"
+              >
+                <ServiceIcon href={s.href} />
+                <h3 className="mt-4 font-display text-xl font-bold">
+                  {s.title}
+                </h3>
+                <span className="mt-3 flex-1 text-sm leading-relaxed opacity-75">
+                  {s.text}
+                </span>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-pink-strong group-hover:text-hot-pink">
+                  Learn more<span className="sr-only">: {s.title}</span>
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </span>
+              </Link>
+            </li>
+          ))}
+          <li className="flex flex-col justify-between rounded-2xl border-2 border-dashed border-ink/15 p-7">
+            <p className="leading-relaxed text-ink/70">
+              <RichText text={solutionsNote} />
+            </p>
+            <Link
+              href="/solutions"
+              className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-cream hover:bg-pink-strong"
+            >
+              Explore All Solutions
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* 7. Industries ---------------------------------------------------------- */
 export function IndustriesGrid() {
-  const industries = pagesIn("industries");
   return (
     <section
       id="industries"
@@ -279,157 +300,82 @@ export function IndustriesGrid() {
       <div className={wrap}>
         <div className="max-w-3xl">
           <Kicker>Industries</Kicker>
-          <h2
-            id="industries-heading"
-            className="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-          >
-            Industry expertise built into the scope
+          <h2 id="industries-heading" className={`${h2} text-ink`}>
+            Mobile App Development for Industry-Specific Business Needs
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/70">
-            Healthcare, fintech, e-commerce and logistics apps succeed or fail
-            on the systems and rules behind them. We plan around those first.
+            A healthcare app, a payments app and a delivery app face very
+            different regulations, integrations and user expectations. We plan
+            around those requirements from the first scoping conversation, so
+            they shape the design instead of surprising you late in the build.
           </p>
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((page) => {
-            const rel = `/assets/industries/${page.slug}.webp`;
+          {industries.map((ind) => {
+            const rel = `/assets/industries/${ind.slug}.webp`;
             const image = fs.existsSync(path.join(process.cwd(), "public", rel))
               ? rel
               : undefined;
             return (
-              <li key={page.slug}>
+              <li key={ind.slug}>
                 <Link
-                  href={pagePath(page)}
+                  href={ind.href}
                   className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white transition-all hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
                 >
                   <IndustryArt
-                    slug={page.slug}
-                    label={page.navLabel}
+                    slug={ind.slug}
+                    label={ind.title}
                     image={image}
                     className="aspect-[16/10] w-full"
                   />
-                  <span className="flex flex-1 flex-col p-5">
-                    <span className="flex items-center justify-between gap-2 font-display text-lg font-bold text-ink">
-                      {page.navLabel}
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="flex items-center justify-between gap-2 font-display text-lg font-bold text-ink">
+                      {ind.title}
                       <ArrowRight
                         aria-hidden="true"
                         className="size-4 shrink-0 text-ink/35 transition-transform group-hover:translate-x-0.5 group-hover:text-pink-strong"
                       />
+                    </h3>
+                    <span className="mt-1.5 text-sm leading-relaxed text-ink/65">
+                      {ind.text}
                     </span>
-                    <span className="mt-1.5 text-sm leading-relaxed text-ink/60">
-                      {page.navBlurb}
-                    </span>
-                  </span>
+                  </div>
                 </Link>
               </li>
             );
           })}
         </ul>
-        <Link
-          href="/industries"
-          className="mt-8 inline-flex items-center gap-2 font-semibold text-ink hover:text-pink-strong"
-        >
-          All industries we serve
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-/* 6. Solutions ----------------------------------------------------------- */
-export function SolutionsGrid() {
-  const solutions = pagesIn("solutions");
-  return (
-    <section
-      aria-labelledby="solutions-heading"
-      className="border-t border-ink/10 bg-white py-24"
-    >
-      <div className={wrap}>
-        <div className="max-w-3xl">
-          <Kicker>Solutions</Kicker>
-          <h2
-            id="solutions-heading"
-            className="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-          >
-            Custom app development solutions
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink/70">
-            From a startup MVP that tests one idea to an enterprise app rolled
-            out through device management, each product type has its own
-            first-release shape.
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+          <p className="text-ink/70">
+            <RichText text={moreIndustries} />
           </p>
+          <Link
+            href="/industries"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-3 font-semibold text-ink hover:bg-ink hover:text-cream"
+          >
+            Explore Industry-Specific Solutions
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
         </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {solutions.map((page) => (
-            <li key={page.slug}>
-              <Link
-                href={pagePath(page)}
-                className="group flex h-full flex-col rounded-2xl bg-cream p-7 transition-colors hover:bg-ink hover:text-cream"
-              >
-                <ServiceIcon href={pagePath(page)} />
-                <span className="mt-4 font-display text-xl font-bold">
-                  {page.navLabel}
-                </span>
-                <span className="mt-3 flex-1 text-sm leading-relaxed opacity-70">
-                  {page.navBlurb}
-                </span>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-pink-strong group-hover:text-hot-pink">
-                  Learn more<span className="sr-only">: {page.navLabel}</span>
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
 }
 
 /* 10. Why choose ClickMasters ------------------------------------------- */
-const reasons = [
-  {
-    title: "Scope before estimates",
-    body: "We list the flows, integrations and assumptions before quoting, so the number you get describes a real first release instead of a guess.",
-  },
-  {
-    title: "The right stack, not a house favorite",
-    body: "We build native and cross-platform, so the recommendation follows your product: device features, audience and timeline.",
-  },
-  {
-    title: "Installable builds early",
-    body: "A working build on a real phone early in the project proves signing, push and the core flow long before launch week.",
-  },
-  {
-    title: "Release work is part of the plan",
-    body: "Store listings, privacy answers, review notes and demo accounts are scheduled with the code, not left for the end.",
-  },
-  {
-    title: "Backend and integrations included",
-    body: "APIs, admin tools and connections to payments, CRMs or industry systems are planned with the app, by the same team.",
-  },
-  {
-    title: "Support after launch",
-    body: "OS releases, SDK deprecations and store policy changes keep coming. Maintenance plans keep the app current and stable.",
-  },
-];
-
 export function WhyChoose() {
   return (
     <section aria-labelledby="why-heading" className="bg-cream py-24">
       <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.6fr]`}>
         <div>
           <Kicker>Why ClickMasters</Kicker>
-          <h2
-            id="why-heading"
-            className="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl"
-          >
-            Why US businesses choose ClickMasters
+          <h2 id="why-heading" className={`${h2} text-ink`}>
+            Why Choose ClickMasters for Mobile App Development?
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/70">
-            A remote-first mobile team that plans honestly, builds in the open
-            and stays after launch.
+            A remote-first mobile app development team that plans honestly,
+            builds in the open and stays involved after launch. You own the code
+            and the infrastructure from day one.
           </p>
           <Link
             href="/about"
@@ -454,6 +400,44 @@ export function WhyChoose() {
   );
 }
 
+/* 11. Projects and case studies ----------------------------------------- */
+// No verified, client-approved case studies exist yet (/case-studies is
+// retired and returns 410), so this stays a short, honest introduction.
+export function Projects() {
+  return (
+    <section
+      aria-labelledby="projects-heading"
+      className="border-t border-ink/10 bg-white py-24"
+    >
+      <div
+        className={`${wrap} grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end`}
+      >
+        <div className="max-w-3xl">
+          <Kicker>Our work</Kicker>
+          <h2 id="projects-heading" className={`${h2} text-ink`}>
+            Mobile App Development Projects and Case Studies
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/70">
+            Case studies will be published here once the businesses involved
+            have approved them, with real screenshots and documented outcomes.
+            We don&apos;t show mock projects, stock screenshots or invented
+            results. If you&apos;d like to see work relevant to your app, ask
+            during your consultation and we&apos;ll share what client
+            confidentiality allows.
+          </p>
+        </div>
+        <Link
+          href="/contact"
+          className="inline-flex w-fit items-center gap-2 rounded-full bg-pink-strong px-7 py-4 font-semibold text-white hover:bg-ink"
+        >
+          Discuss your project requirements
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 /* 12. Cost & engagement models ----------------------------------------- */
 export function Engagement() {
   const models = [
@@ -472,7 +456,7 @@ export function Engagement() {
     {
       name: "Maintenance & support",
       body: "Monthly plans for OS updates, SDK and policy changes, monitoring, fixes and small improvements.",
-      href: "/services/app-maintenance",
+      href: "/services/app-lifecycle/app-maintenance",
       cta: "App maintenance",
     },
     ...(hireSectionLive

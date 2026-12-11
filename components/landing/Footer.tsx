@@ -21,11 +21,26 @@ const columns: Column[] = [
   {
     heading: "Services",
     links: [
-      ["/services/ios-app-development", "iOS Development"],
-      ["/services/android-app-development", "Android Development"],
-      ["/services/flutter-app-development", "Flutter Development"],
-      ["/services/react-native-app-development", "React Native Development"],
-      ["/services/custom-app-development", "Custom App Development"],
+      [
+        "/services/mobile-app-development/ios-app-development",
+        "iOS Development",
+      ],
+      [
+        "/services/mobile-app-development/android-app-development",
+        "Android Development",
+      ],
+      [
+        "/services/mobile-app-development/flutter-app-development",
+        "Flutter Development",
+      ],
+      [
+        "/services/mobile-app-development/react-native-app-development",
+        "React Native Development",
+      ],
+      [
+        "/services/mobile-app-development/custom-app-development",
+        "Custom App Development",
+      ],
       ["/services", "All Services"],
     ],
   },

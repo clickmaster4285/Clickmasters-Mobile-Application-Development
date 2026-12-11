@@ -24,19 +24,19 @@ import {
  * stay informational, the service/industry page owns the commercial term).
  */
 const serviceForHub: Record<string, string> = {
-  "/ios-development": "/services/ios-app-development",
-  "/android-development": "/services/android-app-development",
-  "/cross-platform-flutter-rn": "/services/cross-platform-app-development",
+  "/ios-development": "/services/mobile-app-development/ios-app-development",
+  "/android-development": "/services/mobile-app-development/android-app-development",
+  "/cross-platform-flutter-rn": "/services/mobile-app-development/cross-platform-app-development",
   "/cost-pricing": "/services/mobile-app-development",
   "/how-to-build-an-app": "/solutions/mvp-development",
 };
 const serviceForGuide: Record<string, string> = {
   "/cross-platform-flutter-rn/kotlin-multiplatform":
-    "/services/cross-platform-app-development",
+    "/services/mobile-app-development/cross-platform-app-development",
   "/how-to-build-an-app/build-an-app-for-my-business":
     "/solutions/business-app-development",
   "/how-to-build-an-app/hybrid-app-development":
-    "/services/cross-platform-app-development",
+    "/services/mobile-app-development/cross-platform-app-development",
   "/industry-ecommerce/grocery-delivery-app":
     "/industries/ecommerce-app-development",
   "/industry-ecommerce/delivery-app": "/industries/logistics-app-development",

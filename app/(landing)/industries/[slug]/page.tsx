@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { LandingTemplate } from "@/components/pages/LandingTemplate";
+import { LongformTemplate } from "@/components/pages/LongformTemplate";
+import { getLongform } from "@/content/pages/longform-pages";
 import type { LandingPage } from "@/content/pages";
 import {
   requirePage,
@@ -24,5 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const page = requirePage(SECTION, (await params).slug) as LandingPage;
+  // Industry pages rebuilt as long-form content use the block template.
+  const longform = getLongform(`/${SECTION}/${page.slug}`);
+  if (longform) return <LongformTemplate page={page} content={longform} />;
   return <LandingTemplate page={page} />;
 }

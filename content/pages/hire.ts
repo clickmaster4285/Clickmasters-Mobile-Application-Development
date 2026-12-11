@@ -189,7 +189,7 @@ export const hirePages: LandingPage[] = [
         {
           title: "Stabilizing an existing app",
           body: "A developer focuses on crash reports, dependency upgrades, and OS compatibility so your core team can keep building features.",
-          href: "/services/app-maintenance",
+          href: "/services/app-lifecycle/app-maintenance",
         },
       ],
     },
@@ -397,7 +397,7 @@ export const hirePages: LandingPage[] = [
         {
           title: "Incremental SwiftUI migration",
           body: "New screens are built in SwiftUI and hosted inside the existing UIKit navigation, without a risky full rewrite.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Subscriptions and payments",
@@ -437,7 +437,7 @@ export const hirePages: LandingPage[] = [
       body: "Share your app and your next release goals. We will propose iOS developers matched to your codebase and quote the engagement.",
     },
     related: [
-      "/services/ios-app-development",
+      "/services/mobile-app-development/ios-app-development",
       "/hire-developers/android-developers",
       "/hire-developers/mobile-app-developers",
       "/hire-developers/staff-augmentation",
@@ -612,7 +612,7 @@ export const hirePages: LandingPage[] = [
         {
           title: "Compose migration",
           body: "Screens move from XML layouts to Compose one at a time, with interoperability so releases never stop.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Field and logistics apps",
@@ -653,7 +653,7 @@ export const hirePages: LandingPage[] = [
       body: "Tell us about your Android app and where it is falling short. We will propose engineers and quote the engagement.",
     },
     related: [
-      "/services/android-app-development",
+      "/services/mobile-app-development/android-app-development",
       "/hire-developers/ios-developers",
       "/hire-developers/mobile-app-developers",
       "/hire-developers/flutter-developers",
@@ -826,12 +826,12 @@ export const hirePages: LandingPage[] = [
         {
           title: "Taking over a vendor-built app",
           body: "A developer audits the code, stabilizes it, and becomes your long-term owner of the Flutter codebase.",
-          href: "/services/app-maintenance",
+          href: "/services/app-lifecycle/app-maintenance",
         },
         {
           title: "Version and package upgrades",
           body: "Bringing an outdated app to a current Flutter release, replacing abandoned packages along the way.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Commerce and delivery apps",
@@ -867,10 +867,10 @@ export const hirePages: LandingPage[] = [
       body: "Describe your Flutter codebase and roadmap. We will propose candidates and quote the engagement.",
     },
     related: [
-      "/services/flutter-app-development",
+      "/services/mobile-app-development/flutter-app-development",
       "/hire-developers/react-native-developers",
       "/hire-developers/mobile-app-developers",
-      "/services/cross-platform-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
     ],
     guides: [
       "/resources/flutter-vs-react-native",
@@ -1041,7 +1041,7 @@ export const hirePages: LandingPage[] = [
         {
           title: "Version upgrade and cleanup",
           body: "Moving an app to a current React Native release and the new architecture, replacing abandoned libraries.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Marketplace and commerce apps",
@@ -1082,10 +1082,10 @@ export const hirePages: LandingPage[] = [
       body: "Tell us about your app and your current team. We will propose React Native developers and quote the engagement.",
     },
     related: [
-      "/services/react-native-app-development",
+      "/services/mobile-app-development/react-native-app-development",
       "/hire-developers/flutter-developers",
       "/hire-developers/mobile-app-developers",
-      "/services/cross-platform-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
     ],
     guides: [
       "/resources/flutter-vs-react-native",
@@ -1324,8 +1324,8 @@ export const hirePages: LandingPage[] = [
       "/hire-developers/staff-augmentation",
       "/hire-developers/mobile-app-developers",
       "/services/mobile-app-development",
-      "/services/mobile-app-design",
-      "/services/mobile-app-testing",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/quality-testing/mobile-app-testing",
     ],
     guides: [
       "/resources/app-development-process",
@@ -1486,7 +1486,7 @@ export const hirePages: LandingPage[] = [
         {
           title: "Strengthening QA before a major release",
           body: "Test engineers add automated coverage and regression testing during a busy release cycle.",
-          href: "/services/mobile-app-testing",
+          href: "/services/quality-testing/mobile-app-testing",
         },
         {
           title: "Backfilling a departing engineer",

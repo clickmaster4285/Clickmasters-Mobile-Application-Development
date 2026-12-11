@@ -164,7 +164,7 @@ export const industriesB: LandingPage[] = [
         {
           title: "Brokerage search app",
           body: "A branded property search app for a brokerage or team, with saved searches, alerts, and agent contact on every listing.",
-          href: "/services/custom-app-development",
+          href: "/services/mobile-app-development/custom-app-development",
         },
         {
           title: "Property management app",
@@ -214,9 +214,9 @@ export const industriesB: LandingPage[] = [
       body: "Tell us which MLSs you work with and what your agents or tenants need. We will map the data, the workflows, and a realistic first release.",
     },
     related: [
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/api-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/app-design-engineering/api-development",
       "/solutions/marketplace-app-development",
       "/industries/fintech-app-development",
     ],
@@ -449,7 +449,7 @@ export const industriesB: LandingPage[] = [
       "/industries/ecommerce-app-development",
       "/industries/logistics-app-development",
       "/solutions/marketplace-app-development",
-      "/services/backend-development",
+      "/services/app-design-engineering/backend-development",
     ],
     guides: [
       "/industry-ecommerce/delivery-app",
@@ -621,7 +621,7 @@ export const industriesB: LandingPage[] = [
         {
           title: "Agency booking app",
           body: "A mobile booking app for a travel agency or consolidator, connected to its existing GDS or aggregator accounts.",
-          href: "/services/api-development",
+          href: "/services/app-design-engineering/api-development",
         },
         {
           title: "Hotel guest app",
@@ -631,7 +631,7 @@ export const industriesB: LandingPage[] = [
         {
           title: "Tour operator app",
           body: "Trip details, offline maps, guide messaging, and day-by-day schedules for group and self-guided tours.",
-          href: "/services/custom-app-development",
+          href: "/services/mobile-app-development/custom-app-development",
         },
         {
           title: "Travel experiences marketplace",
@@ -671,11 +671,11 @@ export const industriesB: LandingPage[] = [
       body: "Tell us where your inventory comes from and what travelers need on the road. We will outline the integrations and the first release.",
     },
     related: [
-      "/services/api-development",
-      "/services/cross-platform-app-development",
+      "/services/app-design-engineering/api-development",
+      "/services/mobile-app-development/cross-platform-app-development",
       "/solutions/marketplace-app-development",
       "/industries/ecommerce-app-development",
-      "/services/backend-development",
+      "/services/app-design-engineering/backend-development",
     ],
     guides: [
       "/cost-pricing",
@@ -907,9 +907,9 @@ export const industriesB: LandingPage[] = [
     },
     related: [
       "/solutions/mvp-development",
-      "/services/backend-development",
+      "/services/app-design-engineering/backend-development",
       "/solutions/ai-mobile-app-development",
-      "/services/mobile-app-testing",
+      "/services/quality-testing/mobile-app-testing",
       "/industries/education-app-development",
     ],
     guides: [
@@ -1098,7 +1098,7 @@ export const industriesB: LandingPage[] = [
         {
           title: "Workout content subscription",
           body: "A video-first subscription app with programs, downloads, and a watch companion.",
-          href: "/services/ios-app-development",
+          href: "/services/mobile-app-development/ios-app-development",
         },
         {
           title: "Wellness program for employers",
@@ -1143,10 +1143,10 @@ export const industriesB: LandingPage[] = [
     },
     related: [
       "/industries/healthcare-app-development",
-      "/services/ios-app-development",
-      "/services/android-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
       "/solutions/saas-app-development",
-      "/services/mobile-app-design",
+      "/services/app-design-engineering/mobile-app-design",
     ],
     guides: [
       "/cost-pricing",

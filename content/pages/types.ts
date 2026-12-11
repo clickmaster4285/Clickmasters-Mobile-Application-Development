@@ -24,6 +24,12 @@ export type Item = { title: string; body: string };
 export type LandingPage = {
   section: Exclude<PageSection, "resources">;
   slug: string;
+  /**
+   * Slug of a parent page in the same section. The URL becomes
+   * /<section>/<parentSlug>/<slug>, e.g. the development services under the
+   * /services/mobile-app-development pillar.
+   */
+  parentSlug?: string;
   /** Short menu label, e.g. "iOS App Development". */
   navLabel: string;
   /** One-line menu description, <= 60 characters. */
@@ -32,6 +38,12 @@ export type LandingPage = {
   title: string;
   /** Meta description, 130-155 characters. */
   description: string;
+  /** Open Graph title/description when they should differ from title/description. */
+  og?: {
+    title: string;
+    description: string;
+    image?: { url: string; width: number; height: number; alt: string };
+  };
   h1: string;
   /** Short line above the H1, e.g. "iOS development services". */
   eyebrow: string;

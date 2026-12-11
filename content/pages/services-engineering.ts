@@ -1,3 +1,10 @@
+import { stripLinks } from "./longform";
+import { apiLongform } from "./longform-api-development";
+import { backendLongform } from "./longform-backend-development";
+import { designLongform } from "./longform-mobile-app-design";
+import { testingLongform } from "./longform-mobile-app-testing";
+import { maintenanceLongform } from "./longform-app-maintenance";
+import { modernizationLongform } from "./longform-app-modernization";
 import type { LandingPage } from "./types";
 
 export const servicesEngineering: LandingPage[] = [
@@ -5,25 +12,43 @@ export const servicesEngineering: LandingPage[] = [
   {
     section: "services",
     slug: "mobile-app-design",
+    parentSlug: "app-design-engineering",
     navLabel: "Mobile App UI/UX Design",
     navBlurb: "Flows, prototypes, and design systems engineers can build",
-    title: "Mobile App Design Services | ClickMasters",
+    title: "Mobile App UI/UX Design Services for iOS & Android | ClickMasters",
     description:
-      "Mobile app design services for iOS and Android: user flows, Figma prototypes, design systems, and a handoff your engineers can build from without guessing.",
-    h1: "Mobile app design services that hold up in code",
+      "Mobile app design services for US businesses: UX research, wireframes, Figma prototypes, UI design, design systems and accessible, developer-ready handoff.",
+    og: {
+      title: "Mobile App UI/UX Design Services | ClickMasters",
+      description:
+        "User research, flows, prototypes and a design system your developers can build, for iOS and Android apps people find easy to use.",
+      image: {
+        url: "/assets/services/design/mobile-app-design-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Person holding a smartphone showing a travel app design in front of a laptop displaying app screens",
+      },
+    },
+    h1: "Mobile App UI/UX Design Services for Better User Experiences",
     eyebrow: "Mobile app UI/UX design",
     primaryKeyword: "mobile app design services",
     secondaryKeywords: [
-      "mobile ui ux design",
-      "app ui design company",
-      "figma app prototype",
-      "mobile design system",
-      "ios and android app design",
+      "mobile app ui ux design",
+      "mobile app design company",
+      "mobile app design agency",
+      "mobile application design services",
+      "ui ux design for mobile apps",
+      "custom mobile app design",
+      "mobile app interface design",
+      "mobile ux design services",
+      "mobile ui design services",
+      "ios app design",
+      "android app design",
     ],
     serviceType: "Mobile app UI/UX design",
     intro: [
-      "A mobile screen has to work under a thumb, in bright sun, on a slow connection, with the font size turned up. ClickMasters provides mobile app design services that start from those conditions rather than from a mood board. We map the task a user came to finish, design the path to it, and test that path on a real phone before it reaches an engineer.",
-      "The output is not a folder of pretty screens. It is a Figma file with flows, components, states, and annotations that a developer can turn into SwiftUI, Jetpack Compose, Flutter, or React Native without inventing the missing parts. Design and engineering sit on the same team here, so the handoff is a conversation, not a throw over the wall.",
+      "People decide quickly whether an app is worth their time. If they can't find what they need, understand what to tap or finish a task, they leave. ClickMasters provides mobile app design services for US startups, small businesses, SaaS companies and enterprises. We design iOS and Android apps that are intuitive and accessible, and that can be built as designed.",
+      "We design new products before the first line of code. We also redesign apps that already ship, and build design systems that keep large apps consistent. Our designers work alongside our engineers, so what you approve in Figma is what users get on their phones.",
     ],
     overview: {
       heading: "What UI/UX design covers on a mobile project",
@@ -177,7 +202,7 @@ export const servicesEngineering: LandingPage[] = [
         {
           title: "A redesign of an app that already ships",
           body: "We audit the live app, identify where users drop off, and redesign the flows that matter most without breaking what already works.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Internal tools for field and office staff",
@@ -191,49 +216,17 @@ export const servicesEngineering: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can you design the app if another team will build it?",
-        a: "Yes. We deliver a Figma file with components, states, annotations, and exported assets, and we hold a handoff session with your engineers. We can also stay on for design review during the build so implemented screens match the intent.",
-      },
-      {
-        q: "Should iOS and Android look identical?",
-        a: "Usually not exactly. The brand, content, and most layouts can be shared, but navigation patterns, back behavior, system controls, and some typography should follow each platform. Users notice when an Android app behaves like an iPhone app, and the reverse.",
-      },
-      {
-        q: "Do you test designs with real users?",
-        a: "We recommend it for any flow that carries revenue or onboarding. Even a few sessions with target users on a phone prototype tend to surface problems that internal reviews miss. The size of the test depends on your audience and how much risk sits in the flow.",
-      },
-      {
-        q: "What do we own at the end?",
-        a: "You own the design files, components, tokens, and assets. They live in your Figma organization or are transferred to it, so you are not dependent on us to make the next change.",
-      },
-      {
-        q: "How do you handle accessibility?",
-        a: "It is part of the design from the first wireframe: contrast, touch target size, focus order, screen reader labels, and layouts that survive large text. We check against WCAG 2.2 and the platform accessibility guidance, and we flag anything the engineers need to label in code.",
-      },
-      {
-        q: "How is design priced?",
-        a: "It depends on the number of flows, how much research is needed, and whether a design system already exists. We scope it after a discovery call. Our cost guide explains the factors that move the number.",
-      },
-      {
-        q: "Which mobile development firms offer UI/UX research and app prototyping?",
-        a: "These firms offer user research, competitor analysis, wireframing, interactive prototypes, usability testing, and interface design. Research and prototyping help validate concepts, identify usability issues, and improve the product before full development.",
-      },
-      {
-        q: "How can I find mobile app creators focused on accessibility standards compliance?",
-        a: "Review developers' experience with WCAG, relevant ADA accessibility considerations, Apple accessibility features, and Android accessibility services. Ask about accessibility audits, screen reader testing, inclusive design, and documented remediation.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-mobile-app-design.ts.
+    faqs: designLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Get a design your engineers can build",
       body: "Tell us about the app, the users, and where you are today. We will suggest a design scope that fits the build you plan to ship.",
     },
     related: [
       "/services/mobile-app-development",
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/cross-platform-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
       "/solutions/mvp-development",
     ],
     guides: [
@@ -247,25 +240,41 @@ export const servicesEngineering: LandingPage[] = [
   {
     section: "services",
     slug: "backend-development",
+    parentSlug: "app-design-engineering",
     navLabel: "Mobile Backend Development",
     navBlurb: "APIs, auth, data, push, and admin tools for your app",
-    title: "Mobile App Backend Development | ClickMasters",
+    title: "Mobile Backend Development Services for Apps | ClickMasters",
     description:
-      "Mobile app backend development: APIs, authentication, databases, push notifications, file storage, and admin tools built for real traffic and real phones.",
-    h1: "Mobile app backend development",
+      "Mobile backend development services for US businesses: APIs, databases, authentication, cloud infrastructure and integrations, in a cloud account you own.",
+    og: {
+      title: "Mobile Backend Development Services | ClickMasters",
+      description:
+        "APIs, databases, sign-in, push and integrations for iOS and Android apps, built to keep working as your user base grows.",
+      image: {
+        url: "/assets/services/backend/mobile-backend-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Developer writing code on a laptop at a bright workspace",
+      },
+    },
+    h1: "Mobile Backend Development Services for Scalable Applications",
     eyebrow: "Backend for mobile apps",
-    primaryKeyword: "mobile app backend development",
+    primaryKeyword: "mobile backend development services",
     secondaryKeywords: [
-      "backend for mobile apps",
-      "mobile backend as a service",
-      "node.js backend for app",
-      "push notification server",
-      "app admin panel development",
+      "mobile app backend development",
+      "mobile backend development company",
+      "backend development for mobile apps",
+      "mobile app backend development services",
+      "custom backend development",
+      "mobile application backend development",
+      "mobile app backend developers",
+      "scalable mobile app backend",
+      "enterprise mobile backend development",
     ],
     serviceType: "Mobile app backend development",
     intro: [
-      "Most of what makes an app useful happens on a server the user never sees: accounts, data, payments, notifications, and the rules that decide who can do what. ClickMasters handles mobile app backend development for teams that need that server built properly, whether it starts on Firebase or Supabase or needs a custom service on AWS or Google Cloud from day one.",
-      "A backend for a phone has different pressures than one for a website. Connections drop. Old app versions stay installed for months. Push tokens expire. Clients retry. We design for those realities so the app stays fast and the data stays correct when the network does not cooperate.",
+      "Most of what a mobile app does happens on the server. Sign-in, payments, orders, bookings, messages, notifications and reports all depend on a backend that stores data, applies your business rules and talks to the other systems you use. ClickMasters provides mobile backend development services for US startups, small businesses, SaaS companies and enterprises.",
+      "We design and build APIs, databases, authentication, real-time features, push notifications and integrations for iOS, Android, Flutter and React Native apps. We also build the admin tools your team needs to run the product. The backend runs in your own cloud account, so you own the infrastructure and the data.",
     ],
     overview: {
       heading: "What a mobile backend actually has to do",
@@ -437,52 +446,20 @@ export const servicesEngineering: LandingPage[] = [
         {
           title: "Apps with heavy integrations",
           body: "When the backend mostly brokers data between your app and payment, CRM, or ERP systems, integration design becomes the core of the work.",
-          href: "/services/api-development",
+          href: "/services/app-design-engineering/api-development",
         },
       ],
     },
-    faqs: [
-      {
-        q: "Should we use Firebase or a custom backend?",
-        a: "Firebase or Supabase is a reasonable start when your data model is straightforward and you want to move quickly. A custom service is better when you have complex business rules, relational reporting, strict data residency or compliance requirements, or heavy integration work. We can also start managed and plan a migration path if the product grows into it.",
-      },
-      {
-        q: "Can you build the backend if we already have the mobile app?",
-        a: "Yes. We start by reviewing what the app expects from the server, then design an API that fits it, or adjust both sides where the current contract is causing problems.",
-      },
-      {
-        q: "How do you keep old app versions working?",
-        a: "We version the API, avoid breaking field changes, and add a minimum supported version check so the app can prompt users to update when a change is truly unavoidable. Deprecations are tracked so old versions can be retired on a schedule you control.",
-      },
-      {
-        q: "Who hosts the backend?",
-        a: "It runs in your cloud account, on AWS, Google Cloud, or a managed platform, so you own the infrastructure and the data. We set up access, environments, and billing alerts with you.",
-      },
-      {
-        q: "Do you build admin dashboards too?",
-        a: "Yes. Most products need a web admin for support and operations. We build it against the same API with role-based access and an audit log, so staff actions are traceable.",
-      },
-      {
-        q: "What does a backend cost?",
-        a: "It depends on the number of roles, integrations, real-time features, and compliance needs. We estimate after reviewing your scope. The cost guide covers how backend work affects the overall budget.",
-      },
-      {
-        q: "Which software vendors build cloud-connected mobile applications?",
-        a: "Cloud-connected app vendors use cloud platforms, secure APIs, real-time databases, and scalable backend infrastructure to support synchronization, remote access, backups, and enterprise integrations. Relevant experience may include AWS, Microsoft Azure, and Google Cloud.",
-      },
-      {
-        q: "How do mobile app developers plan for high traffic and rapid business growth?",
-        a: "Developers plan for growth with scalable architecture, cloud infrastructure, load balancing, database optimization, caching, monitoring, and load testing. These practices help applications handle increasing users and transactions while maintaining performance.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-backend-development.ts.
+    faqs: backendLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Plan the backend before it becomes the bottleneck",
       body: "Share what your app needs to store, sync, and send. We will propose an architecture and an API contract your mobile team can build against.",
     },
     related: [
-      "/services/api-development",
+      "/services/app-design-engineering/api-development",
       "/services/mobile-app-development",
-      "/services/custom-app-development",
+      "/services/mobile-app-development/custom-app-development",
       "/solutions/saas-app-development",
       "/solutions/enterprise-app-development",
     ],
@@ -497,25 +474,43 @@ export const servicesEngineering: LandingPage[] = [
   {
     section: "services",
     slug: "api-development",
+    parentSlug: "app-design-engineering",
     navLabel: "API Development & Integration",
     navBlurb: "Connect your app to payments, CRMs, ERPs, and more",
-    title: "API Development & Integration Services | ClickMasters",
+    title: "API Development & Integration Services for Apps | ClickMasters",
     description:
-      "API development and integration services: well-designed APIs plus reliable connections to payment, CRM, ERP, EHR, and mapping systems your app depends on.",
-    h1: "API development and integration services",
+      "API development and integration services for US businesses: custom REST and GraphQL APIs, payment, CRM, ERP and healthcare integrations, secure and documented.",
+    og: {
+      title: "API Development & Integration Services | ClickMasters",
+      description:
+        "Custom APIs and reliable integrations that connect your app to payments, CRM, ERP, maps and the systems you already run.",
+      image: {
+        url: "/assets/services/api/api-development-integration-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Two developers working on code at desktop monitors in a bright office",
+      },
+    },
+    h1: "API Development and Integration Services for Connected Applications",
     eyebrow: "APIs and third-party integrations",
     primaryKeyword: "api development and integration services",
     secondaryKeywords: [
-      "third party api integration",
-      "payment gateway integration",
-      "crm integration mobile app",
-      "erp integration services",
-      "ehr integration fhir",
+      "api development services",
+      "api integration services",
+      "api development company",
+      "api integration company",
+      "custom api development",
+      "api development agency",
+      "rest api development",
+      "graphql api development",
+      "third-party api integration",
+      "mobile app api integration",
+      "custom api integration services",
     ],
     serviceType: "API development and integration",
     intro: [
-      "Few apps stand alone. A booking app needs payments and a calendar. A field service app needs the ERP. A patient app needs the EHR. ClickMasters offers API development and integration services for the seams between systems: designing clean APIs of your own, and connecting your app to the third-party platforms your business already runs on.",
-      "Integration work fails in quiet ways. A webhook is missed, a token expires overnight, a vendor changes a field, and records drift out of sync for weeks before anyone notices. We build integrations that expect those failures, log them, retry them safely, and tell someone when a human needs to look.",
+      "Your app is only as useful as the systems behind it. Orders need to reach your inventory, payments need to reach your bank, customer details need to reach your CRM, and all of it has to happen reliably, securely and without your team copying data by hand. ClickMasters provides API development and integration services for US startups, SaaS companies, small businesses and enterprises.",
+      "We do two related jobs. We design and build APIs that your apps and partners use, and we integrate other platforms (payments, CRM, ERP, maps, healthcare records and more) into your product. Both are handled by the same team that builds the backend, so the contracts, security and monitoring fit together.",
     ],
     overview: {
       heading: "Two jobs: designing APIs and integrating other people's",
@@ -687,43 +682,15 @@ export const servicesEngineering: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "How is this different from your backend development service?",
-        a: "Backend development covers the whole server for an app: accounts, data, push, and admin tools. API development and integration focuses on contracts and connections, either designing an API that others will rely on or wiring your app into payment, CRM, ERP, EHR, and other external systems. Many projects need both, and the same team handles them.",
-      },
-      {
-        q: "Can the app call third-party APIs directly?",
-        a: "Sometimes, for public data such as maps tiles or when the vendor provides a mobile SDK designed for it. Anything involving secrets, money, or sensitive records should go through your server. That keeps keys out of the binary and lets you change vendors without an app release.",
-      },
-      {
-        q: "Do you work with legacy systems that have no modern API?",
-        a: "Yes. Older ERPs and line-of-business systems often expose SOAP services, database views, file drops, or batch exports. We build an adapter that turns those into a clean API your app can use, and we document the limits honestly.",
-      },
-      {
-        q: "Can you integrate with Epic or other EHRs?",
-        a: "We build against FHIR and SMART on FHIR, which is how most US EHR vendors expose data to third-party apps. Access usually requires registration or approval through the vendor's developer program, and the health system has to grant production access. We help you through that process; the approval itself is controlled by the vendor and the provider organization.",
-      },
-      {
-        q: "What happens when a vendor changes their API?",
-        a: "Each integration has contract tests and monitoring, so breaking changes surface quickly. Because the logic is isolated in an adapter on the server, the fix is usually a backend deploy rather than an app update. Ongoing upkeep can be covered by a maintenance arrangement.",
-      },
-      {
-        q: "Which mobile app developers have experience integrating apps with Salesforce or other business software?",
-        a: "Look for developers experienced with Salesforce, CRM and ERP platforms, payment systems, and business APIs. They should understand secure integration, data synchronization, authentication, and enterprise architecture.",
-      },
-      {
-        q: "How can I find a mobile app developer experienced in integrating payment gateways and digital wallets?",
-        a: "Review experience with payment gateways and wallets such as Stripe, PayPal, Apple Pay, and Google Pay. Developers should understand secure payment flows, transaction verification, tokenization, error handling, and applicable payment security requirements.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-api-development.ts.
+    faqs: apiLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Connect your app to the systems you already run",
       body: "List the platforms your app needs to talk to. We will map the data, flag the risks, and propose an integration plan.",
     },
     related: [
-      "/services/backend-development",
-      "/services/custom-app-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/mobile-app-development/custom-app-development",
       "/solutions/enterprise-app-development",
       "/industries/fintech-app-development",
       "/industries/healthcare-app-development",
@@ -739,25 +706,46 @@ export const servicesEngineering: LandingPage[] = [
   {
     section: "services",
     slug: "mobile-app-testing",
+    parentSlug: "quality-testing",
     navLabel: "Mobile App Testing & QA",
     navBlurb: "Manual, automated, and device testing before release",
-    title: "Mobile App Testing Services | ClickMasters",
+    title: "Mobile App Testing Services | Mobile App QA Company",
     description:
-      "Mobile app testing services for iOS and Android: test plans, real-device runs, UI automation with XCTest, Espresso, and Maestro, and release gates in CI.",
-    h1: "Mobile app testing services",
-    eyebrow: "Testing and QA",
+      "Explore professional mobile app testing services for iOS and Android. Improve application quality, performance, compatibility and reliability.",
+    og: {
+      title: "Mobile App Testing & QA Services | ClickMasters",
+      description:
+        "Manual and automated testing for iOS, Android, Flutter and React Native apps. Find crashes, slow screens and broken flows before your users do.",
+      image: {
+        url: "/assets/services/testing/mobile-app-testing-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Laptop showing code next to a smartphone on a stand, set up for mobile app testing",
+      },
+    },
+    h1: "Mobile App Testing and QA Services for Reliable Applications",
+    eyebrow: "Mobile app testing and QA",
     primaryKeyword: "mobile app testing services",
     secondaryKeywords: [
-      "mobile qa services",
+      "mobile app testing company",
+      "mobile app testing agency",
+      "mobile application testing services",
+      "mobile app qa services",
+      "mobile app quality assurance",
+      "mobile software testing",
       "ios app testing",
       "android app testing",
-      "mobile test automation",
-      "real device testing",
+      "automated mobile app testing",
+      "manual mobile app testing",
+      "mobile app test automation",
+      "mobile app performance testing",
+      "mobile app compatibility testing",
+      "mobile app regression testing",
     ],
     serviceType: "Mobile app testing and QA",
     intro: [
-      "Users do not file bug reports. They leave a one-star review or uninstall. ClickMasters provides mobile app testing services that catch the failures users would otherwise find for you: the crash on an older Android device, the checkout that breaks when the network drops, the screen that becomes unreadable at large text sizes.",
-      "We test apps we build and apps built by other teams. The work combines exploratory testing by people who know how mobile apps break, automated suites that run on every pull request, and a clear release checklist so that shipping to the App Store or Google Play is a decision based on evidence.",
+      "Users do not file bug reports. They close the app, leave a one-star review or quietly uninstall. ClickMasters provides mobile app testing services that find crashes, slow screens, broken sign-ins and failed payments before your customers do.",
+      "Our QA team plans and runs manual and automated testing for iOS, Android, Flutter and React Native apps, whether we built the app or another team did. You get a clear test plan, reproducible bug reports and a release checklist, so every launch and update goes out with evidence that it works.",
     ],
     overview: {
       heading: "What good mobile QA looks like",
@@ -919,51 +907,27 @@ export const servicesEngineering: LandingPage[] = [
         {
           title: "Cross-platform codebases",
           body: "Flutter and React Native apps still behave differently per platform. Testing confirms the shared code holds on both.",
-          href: "/services/cross-platform-app-development",
+          href: "/services/mobile-app-development/cross-platform-app-development",
         },
         {
           title: "Ongoing release support",
           body: "Regression testing folded into a maintenance plan so every OS update and feature release is checked the same way.",
-          href: "/services/app-maintenance",
+          href: "/services/app-lifecycle/app-maintenance",
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can you test an app another company built?",
-        a: "Yes. We need a build, test accounts, and access to any staging backend. If you want automation, read access to the source code helps us add stable test identifiers and wire tests into your CI, but manual and exploratory testing can start without it.",
-      },
-      {
-        q: "Should we automate everything?",
-        a: "No. Automate the paths that are stable and run often, such as sign-in, the core task, and checkout. Keep exploratory and usability testing manual. A small suite that is reliable is worth far more than a large one that fails randomly.",
-      },
-      {
-        q: "How many devices do we need to test on?",
-        a: "Enough to represent your real users. We start from your analytics or target market and choose a matrix across screen sizes, OS versions, and manufacturers, then use device clouds to widen coverage without buying every phone.",
-      },
-      {
-        q: "Which automation framework should we use?",
-        a: "It depends on the stack. XCUITest and Espresso give the most control for native apps. Maestro is quick to write and readable for cross-platform flows. Detox suits React Native, and Flutter has its own integration_test package. Appium fits when one suite must cover both platforms and several app types.",
-      },
-      {
-        q: "Do you help with App Store and Google Play rejections?",
-        a: "Yes. We review rejection notices, fix or document the issue, and add the check to the release checklist. Before submission we review privacy labels, data safety forms, demo credentials, and guideline-sensitive features to reduce the chance of rejection.",
-      },
-      {
-        q: "Which mobile app development companies provide accessibility testing for apps?",
-        a: "Look for companies that test screen readers, keyboard navigation, color contrast, text resizing, and assistive technology compatibility. Experience with WCAG guidance and iOS and Android accessibility features is valuable.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-mobile-app-testing.ts.
+    faqs: testingLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Find the bugs before your users do",
       body: "Send us your app and your biggest quality worry. We will recommend a testing plan sized to your release schedule and risk.",
     },
     related: [
-      "/services/app-maintenance",
+      "/services/app-lifecycle/app-maintenance",
       "/services/mobile-app-development",
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/cross-platform-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
     ],
     guides: [
       "/resources/app-development-process",
@@ -976,25 +940,45 @@ export const servicesEngineering: LandingPage[] = [
   {
     section: "services",
     slug: "app-maintenance",
+    parentSlug: "app-lifecycle",
     navLabel: "App Maintenance & Support",
     navBlurb: "OS updates, crash fixes, monitoring, and SDK upkeep",
-    title: "App Maintenance and Support Services | ClickMasters",
+    title: "Mobile App Maintenance Services | App Support Company",
     description:
-      "App maintenance and support services: OS and SDK updates, store policy changes, crash triage, monitoring, and security patches that keep your app shipping.",
-    h1: "App maintenance and support services",
-    eyebrow: "Maintenance and support",
-    primaryKeyword: "app maintenance and support services",
+      "Keep your mobile application reliable with professional maintenance and support services. Get help with bug fixes, updates, compatibility and performance.",
+    og: {
+      title: "Mobile App Maintenance & Support Services | ClickMasters",
+      description:
+        "Bug fixes, OS and SDK updates, performance tuning and ongoing technical support for iOS, Android, Flutter and React Native apps.",
+      image: {
+        url: "/assets/services/maintenance/mobile-app-maintenance-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Developer typing on a laptop with code open in an editor, maintaining a mobile app",
+      },
+    },
+    h1: "Mobile App Maintenance and Support Services for Long-Term Performance",
+    eyebrow: "Mobile app maintenance and support",
+    primaryKeyword: "mobile app maintenance services",
     secondaryKeywords: [
-      "mobile app maintenance",
-      "app support services",
-      "ios update support",
-      "android target sdk update",
-      "app crash monitoring",
+      "app maintenance and support services",
+      "application maintenance and support",
+      "mobile app maintenance company",
+      "mobile application maintenance services",
+      "app maintenance solutions",
+      "mobile app support services",
+      "ongoing mobile app support",
+      "mobile app technical support",
+      "app bug fixing services",
+      "mobile app updates and maintenance",
+      "ios app maintenance",
+      "android app maintenance",
+      "mobile app performance optimization",
     ],
-    serviceType: "Mobile app maintenance and support",
+    serviceType: "Mobile application maintenance and technical support",
     intro: [
-      "An app that nobody touches does not stay working. Apple and Google release major OS versions every year, raise the minimum SDK requirements for store submissions, and change privacy and payment rules. Third-party SDKs deprecate old versions. ClickMasters offers app maintenance and support services that keep up with that churn so your app stays installable, stable, and accepted by the stores.",
-      "Maintenance is also how you learn what is going wrong. We watch crash reports, error rates, and store reviews, triage what we find, and fix the issues that affect the most users first. You get a predictable rhythm of small, safe releases rather than an emergency every time something outside your control changes.",
+      "Launch day is the start of an app's life, not the end of the work. Apple and Google release major OS versions every year, Google Play raises its target API requirement on a yearly deadline, third-party SDKs change, and users expect each update to work better than the last. ClickMasters provides mobile app maintenance services that keep your app stable, compatible and secure long after launch.",
+      "We fix bugs and crashes, ship OS and SDK updates, improve performance and keep your integrations and backend working, for iOS, Android, Flutter and React Native apps. That includes apps another team built.",
     ],
     overview: {
       heading: "Why apps need ongoing maintenance",
@@ -1143,7 +1127,7 @@ export const servicesEngineering: LandingPage[] = [
         {
           title: "Apps that have fallen behind",
           body: "When the gap is too large for routine updates, a modernization project closes it and maintenance keeps it closed.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
         {
           title: "Enterprise and internal apps",
@@ -1152,54 +1136,18 @@ export const servicesEngineering: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can you maintain an app you did not build?",
-        a: "Yes, and that is common. We start with an audit of the code, build process, and dependencies, then document what we find. If something needs to be fixed before routine maintenance is practical, such as a broken build or an outdated framework, we tell you up front.",
-      },
-      {
-        q: "What do we need to give you?",
-        a: "Access to the source repository, the App Store Connect and Google Play Console accounts with appropriate roles, signing credentials or the ability to set them up, crash reporting, and any backend environments. We help you grant access in a way that keeps you in control.",
-      },
-      {
-        q: "How do you handle urgent issues?",
-        a: "We agree severity levels and response expectations at the start. A crash affecting a core flow is handled differently from a cosmetic bug. Fixes for critical issues go out as soon as they are tested, using expedited review when the situation warrants it.",
-      },
-      {
-        q: "Does maintenance include new features?",
-        a: "Small enhancements fit within a maintenance arrangement. Larger features are scoped separately so they get proper design and testing without crowding out the upkeep work.",
-      },
-      {
-        q: "How is app maintenance priced?",
-        a: "It depends on the size of the app, the number of platforms, backend involvement, and how quickly you need responses. We recommend a scope after the onboarding audit. Our cost guide explains how ongoing costs fit into the total cost of owning an app.",
-      },
-      {
-        q: "Can a mobile development company maintain and update an existing app?",
-        a: "Yes. Services can include bug fixing, security updates, performance optimization, operating system compatibility, UI/UX improvements, API integrations, and new feature development. Regular maintenance helps keep applications secure, functional, and up to date.",
-      },
-      {
-        q: "What ongoing support should I expect after an app launches?",
-        a: "Post-launch support can include bug fixes, security updates, performance monitoring, operating system compatibility, feature enhancements, and troubleshooting. Agree on maintenance coverage, response times, costs, and support arrangements before launch.",
-      },
-      {
-        q: "How do I find app development partners that offer post-launch maintenance agreements?",
-        a: "Look for maintenance agreements covering bug fixes, security updates, performance monitoring, OS compatibility, and feature enhancements. Review response times, service levels, costs, support coverage, and exclusions before signing.",
-      },
-      {
-        q: "What app analytics and crash-reporting tools can a development team integrate?",
-        a: "Teams can integrate tools such as Firebase Analytics, Firebase Crashlytics, Sentry, and Mixpanel. These help monitor user engagement, crashes, performance, and usage patterns so businesses can identify issues and make informed improvements.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-app-maintenance.ts.
+    faqs: maintenanceLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Keep your app current and stable",
       body: "Tell us about your app and when it was last updated. We will review it and outline what it needs to stay healthy.",
     },
     related: [
-      "/services/mobile-app-testing",
-      "/services/app-modernization",
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/backend-development",
+      "/services/quality-testing/mobile-app-testing",
+      "/services/app-lifecycle/app-modernization",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/app-design-engineering/backend-development",
     ],
     guides: [
       "/cost-pricing/cost-to-develop-an-app",
@@ -1212,25 +1160,44 @@ export const servicesEngineering: LandingPage[] = [
   {
     section: "services",
     slug: "app-modernization",
+    parentSlug: "app-lifecycle",
     navLabel: "App Modernization",
     navBlurb: "Migrate legacy apps to modern native or cross-platform",
-    title: "App Modernization Services | ClickMasters",
+    title: "Mobile App Modernization Services | Legacy App Upgrades",
     description:
-      "App modernization services for legacy apps: incremental migration or rewrite, Objective-C to Swift, Java to Kotlin, and Cordova to native or Flutter.",
-    h1: "App modernization services for legacy mobile apps",
-    eyebrow: "Legacy app modernization",
-    primaryKeyword: "app modernization services",
+      "Modernize legacy mobile applications with architecture upgrades, technology migration, UI/UX improvements and performance-focused solutions.",
+    og: {
+      title: "Mobile App Modernization Services | ClickMasters",
+      description:
+        "Upgrade legacy iOS, Android and hybrid apps: Swift and Kotlin migrations, modern architecture, refreshed UI and safe data cutover.",
+      image: {
+        url: "/assets/services/modernization/mobile-app-modernization-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Two developers reviewing code on multiple monitors while planning an app modernization",
+      },
+    },
+    h1: "Mobile App Modernization Services for Scalable and Future-Ready Applications",
+    eyebrow: "Mobile app modernization",
+    primaryKeyword: "mobile app modernization services",
     secondaryKeywords: [
       "legacy app modernization",
-      "objective-c to swift migration",
-      "java to kotlin migration",
-      "cordova to flutter migration",
-      "convert website to mobile app",
+      "legacy mobile application modernization",
+      "mobile application modernization",
+      "application modernization services",
+      "mobile app modernization company",
+      "mobile application migration",
+      "mobile app technology upgrade",
+      "mobile app architecture modernization",
+      "mobile app reengineering",
+      "enterprise app modernization",
+      "mobile application transformation",
     ],
-    serviceType: "Mobile app modernization",
+    serviceType:
+      "Legacy mobile application modernization and technology migration",
     intro: [
-      "Every older app reaches a point where changes take too long, crashes are hard to trace, and nobody wants to touch certain files. ClickMasters provides app modernization services that move a legacy mobile app onto a current stack without stopping the business that depends on it. That might mean migrating Objective-C to Swift, Java to Kotlin, a Cordova or Ionic app to native or Flutter, or turning a mobile website into a real app.",
-      "The first decision is not which framework to use. It is whether to rewrite or to migrate in place. We make that call from the code, your roadmap, and the risk you can tolerate, and we write down the reasoning so you can check it.",
+      "An app that took years to build still holds real value: its users, its data, its business logic. But outdated frameworks, tangled code and old interfaces can make every new feature slow and every OS update risky. ClickMasters provides mobile app modernization services that upgrade what you already have instead of throwing it away.",
+      "We modernize architecture, migrate aging technology (Objective-C to Swift, Java to Kotlin, hybrid frameworks to native or modern cross-platform), refresh the UI and UX, and fix performance problems. Wherever possible, we do it in planned stages while your app keeps serving users.",
     ],
     overview: {
       heading: "Rewrite or incremental migration",
@@ -1373,22 +1340,22 @@ export const servicesEngineering: LandingPage[] = [
         {
           title: "An aging native iOS app",
           body: "An Objective-C app with UIKit screens moves to Swift and SwiftUI over several releases without a feature freeze.",
-          href: "/services/ios-app-development",
+          href: "/services/mobile-app-development/ios-app-development",
         },
         {
           title: "An Android app on old patterns",
           body: "Java, AsyncTask, and XML layouts migrate to Kotlin, coroutines, and Compose, with targeted refactoring of the riskiest modules.",
-          href: "/services/android-app-development",
+          href: "/services/mobile-app-development/android-app-development",
         },
         {
           title: "A hybrid app moving to Flutter",
           body: "A Cordova or Ionic app is rebuilt in Flutter to get one codebase with native-quality performance on both platforms.",
-          href: "/services/flutter-app-development",
+          href: "/services/mobile-app-development/flutter-app-development",
         },
         {
           title: "Two native apps consolidated",
           body: "Separate iOS and Android codebases merged into React Native, starting with shared screens embedded in the existing apps.",
-          href: "/services/react-native-app-development",
+          href: "/services/mobile-app-development/react-native-app-development",
         },
         {
           title: "Enterprise apps tied to old systems",
@@ -1397,51 +1364,22 @@ export const servicesEngineering: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Should we rewrite our app or migrate it gradually?",
-        a: "Gradual migration is usually safer because the app keeps shipping and each step is small. A rewrite makes sense when the architecture or technology cannot support where the product is going, or when the codebase is small enough that rebuilding is simpler than untangling it. We recommend a path after reviewing the code and your plans, and we explain the tradeoffs in writing.",
-      },
-      {
-        q: "Will users lose their data or have to log in again?",
-        a: "They should not. We plan migration of local storage, keychain or keystore entries, and session tokens as part of the work, and we test the upgrade path from older app versions, not just fresh installs.",
-      },
-      {
-        q: "Can we keep releasing features during modernization?",
-        a: "With an incremental approach, yes. New features are written in the new stack while old code is migrated around them. During a full rewrite, we usually agree a short list of essential fixes for the old app and hold larger features for the new one.",
-      },
-      {
-        q: "Should we move to Flutter, React Native, or native?",
-        a: "It depends on your team, your performance needs, and how much platform-specific functionality the app uses. Native gives the closest fit to each platform. Flutter and React Native reduce duplicated work across iOS and Android. Our Flutter vs React Native and iOS vs Android resources walk through the factors.",
-      },
-      {
-        q: "Can you turn our website into a mobile app?",
-        a: "Yes. We avoid simply wrapping the site in a WebView, since Apple may reject apps that add little beyond the website and users notice the difference. Instead we build native or cross-platform screens for the core tasks, reuse your existing APIs, and add push, offline support, and device features.",
-      },
-      {
-        q: "What does modernization cost?",
-        a: "It depends on the size and condition of the codebase, the target stack, and whether you choose a rewrite or a migration. We estimate after an assessment. The cost guide explains the factors behind app budgets.",
-      },
-      {
-        q: "Which firms offer mobile app modernization services for enterprise systems?",
-        a: "Modernization firms upgrade legacy apps through code and architecture improvements, modern UI/UX, cloud integration, API development, and database modernization. Look for enterprise system experience and a migration plan that protects data and minimizes disruption.",
-      },
-      {
-        q: "Can a mobile app development company help migrate an app to a new technology stack?",
-        a: "Yes. An experienced company can assess existing code, plan architecture changes, migrate databases, rebuild APIs, transfer data, and test the new app. A structured migration plan helps reduce downtime and protect existing information.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-app-modernization.ts.
+    faqs: modernizationLongform.faqs.map((f) => ({
+      q: f.q,
+      a: stripLinks(f.a),
+    })),
     cta: {
       heading: "Get a clear modernization plan",
       body: "Share your app and what is slowing you down. We will assess the code and recommend a path, rewrite or migrate, with the reasons spelled out.",
     },
     related: [
-      "/services/app-maintenance",
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/flutter-app-development",
-      "/services/react-native-app-development",
-      "/services/cross-platform-app-development",
+      "/services/app-lifecycle/app-maintenance",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/mobile-app-development/react-native-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
     ],
     guides: [
       "/resources/flutter-vs-react-native",

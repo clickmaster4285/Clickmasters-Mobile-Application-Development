@@ -10,7 +10,7 @@ export const androidGuides: Guide[] = [
     title: "Android App Development Guide | ClickMasters",
     description:
       "How native Android apps are built with Kotlin, how Play review works, and what to decide about devices, screens, and background work.",
-    h1: "Android app development",
+    h1: "Android App Development Guide: Planning a Kotlin App",
     serviceType: "Android app development",
     body: [
       "Native Android development means the app is written for Android, today almost always in Kotlin, and distributed through Google Play or a managed enterprise store. The interface is Jetpack Compose, XML views, or a mix. Android is not one phone. It is a range of screens, manufacturers, and Android versions. A layout that ignores that range will look finished on the developer's Pixel and broken on a common mid-range device.",
@@ -20,7 +20,7 @@ export const androidGuides: Guide[] = [
       "Background work is where Android apps get into trouble. Work that must finish needs WorkManager or a foreground service with a notification the user can understand. Work that polls forever gets killed, and on recent versions it can also draw a policy warning. Design the sync around moments that matter: the user opened the app, the user submitted a form, or a push arrived. Do not design it around a timer that hopes the process stays alive.",
       "Google Play review checks the policy declarations you make: ads, data safety, permissions, target audience, and whether the app is a copy of another product. A data safety form that disagrees with the SDKs in the binary is a common rejection. So is a permission the app requests and never uses. Read the form against the dependency list before you submit, not after the email arrives.",
       "Public planning ranges for a small Android MVP often sit in a wide band similar to a single-platform iOS build, and they climb when you add payments, offline storage, or device-specific behavior. Those ranges are industry conversation, not a test this studio performed and not a quote. Device labs, accessibility, and a second language each add real time.",
-      "Signing, Play App Signing, internal testing tracks, and a closed test with a few real accounts should happen before you call the app feature-complete. Screenshots, a short description, and a privacy policy URL are release tasks. Listing quality is covered on the app store optimisation guide, which applies to Play as well as Apple.",
+      "Signing, Play App Signing, internal testing tracks, and a closed test with a few real accounts should happen before you call the app feature-complete. Screenshots, a short description, and a privacy policy URL are release tasks. Listing quality is covered on the app store optimization guide, which applies to Play as well as Apple.",
       "ClickMasters builds native Android apps in Kotlin and can pair them with an iOS or cross-platform client. This hub explains the work. It does not present a benchmark, a star rating, or a client metric. Bring the user flows and the Android versions you must support if you want a scoped plan.",
       "Accessibility on Android includes content descriptions, touch target size, and font scale. A custom control with no content description is invisible to TalkBack. Treat that as part of done for the screen, together with the offline message and the empty state.",
     ],

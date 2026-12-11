@@ -11,15 +11,28 @@ import {
   SectionHeading,
 } from "@/components/pages/blocks";
 import {
+  getPageByPath,
   isLivePath,
   pagePath,
   sections,
   type LandingPage,
 } from "@/content/pages";
+import { getServiceCategoryPage } from "@/content/pages/service-category-pages";
 import { site } from "@/lib/site";
 import { IndustryArt } from "@/components/landing/IndustryArt";
 import fs from "node:fs";
 import nodePath from "node:path";
+
+/** Breadcrumb level for a nested page's parent (pillar or category page). */
+function parentCrumb(page: LandingPage) {
+  if (!page.parentSlug) return [];
+  const path = `/${page.section}/${page.parentSlug}`;
+  const name =
+    getPageByPath(path)?.navLabel ??
+    getServiceCategoryPage(path)?.content.breadcrumbName;
+  if (!name) throw new Error(`${pagePath(page)}: no parent page at ${path}`);
+  return [{ name, path }];
+}
 
 /** Real photo for an industry page, if public/assets/industries/<slug>.webp exists. */
 function industryPhoto(slug: string) {
@@ -80,6 +93,7 @@ export function LandingTemplate({ page }: { page: LandingPage }) {
               <Breadcrumbs
                 trail={[
                   { name: hub.label, path: hub.path },
+                  ...parentCrumb(page),
                   { name: page.navLabel, path },
                 ]}
               />

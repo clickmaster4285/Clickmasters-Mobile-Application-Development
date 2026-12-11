@@ -5,6 +5,7 @@ import { industriesA } from "./industries-a";
 import { industriesB } from "./industries-b";
 import { plannedPages, validPaths } from "./paths";
 import { resourcePages } from "./resources";
+import { serviceCategoryPages } from "./service-category-pages";
 import { servicesCore } from "./services-core";
 import { servicesEngineering } from "./services-engineering";
 import { solutionPages } from "./solutions";
@@ -73,8 +74,13 @@ const allLanding: LandingPage[] = [
   ...hirePages,
 ];
 
-export function pagePath(page: { section: string; slug: string }) {
-  return `/${page.section}/${page.slug}`;
+export function pagePath(page: {
+  section: string;
+  slug: string;
+  parentSlug?: string;
+}) {
+  const parent = page.parentSlug ? `${page.parentSlug}/` : "";
+  return `/${page.section}/${parent}${page.slug}`;
 }
 
 /** Published = routed, linked, and listed in the sitemap. */
@@ -105,6 +111,11 @@ export function getPage(section: PageSection, slug: string) {
   return byPath.get(`/${section}/${slug}`);
 }
 
+/** Page at a full path, including nested child pages. */
+export function getPageByPath(path: string) {
+  return byPath.get(path);
+}
+
 const hubPaths = new Set(Object.values(sections).map((s) => s.path));
 
 /**
@@ -118,6 +129,7 @@ export function isLivePath(path: string) {
   return (
     byPath.has(path) ||
     hubPaths.has(path) ||
+    serviceCategoryPages.some((page) => page.path === path) ||
     Boolean(getGuide(path)) ||
     ["/", "/about", "/contact", "/blog", "/privacy", "/terms"].includes(path)
   );

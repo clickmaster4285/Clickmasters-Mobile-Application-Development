@@ -1,3 +1,11 @@
+import { pillarFaqs } from "./pillar-mobile-app-development";
+import { stripLinks } from "./longform";
+import { androidLongform } from "./longform-android-app-development";
+import { crossPlatformLongform } from "./longform-cross-platform-app-development";
+import { flutterLongform } from "./longform-flutter-app-development";
+import { customLongform } from "./longform-custom-app-development";
+import { iosLongform } from "./longform-ios-app-development";
+import { reactNativeLongform } from "./longform-react-native-app-development";
 import type { LandingPage } from "./types";
 
 export const servicesCore: LandingPage[] = [
@@ -7,23 +15,30 @@ export const servicesCore: LandingPage[] = [
     slug: "mobile-app-development",
     navLabel: "Mobile App Development",
     navBlurb: "End-to-end iOS, Android, and cross-platform builds",
-    title: "Mobile App Development Services | ClickMasters",
+    title: "Mobile App Development Services for iOS & Android | ClickMasters",
     description:
-      "Mobile app development services for iOS, Android, Flutter, and React Native: discovery, design, engineering, QA, store release, and long-term support.",
-    h1: "Mobile app development services, from first sketch to store release",
+      "Custom mobile app development services for US startups and businesses: iOS, Android, Flutter and React Native apps, backend, testing and long-term support.",
+    og: {
+      title: "Mobile App Development Services | ClickMasters",
+      description:
+        "From idea to App Store and Google Play: design, native and cross-platform development, backend, QA and post-launch support for US businesses.",
+    },
+    h1: "Mobile App Development Services for Businesses & Startups",
     eyebrow: "Mobile app development services",
     primaryKeyword: "mobile app development services",
     secondaryKeywords: [
+      "mobile app development company",
+      "mobile app development agency",
+      "custom mobile app development",
+      "mobile application development services",
+      "business mobile app development",
+      "cross-platform app development",
       "mobile app developers",
-      "iphone and android app development",
-      "end-to-end app development",
-      "app development services for business",
-      "mobile application developers usa",
+      "mobile app development services for startups",
     ],
     serviceType: "Mobile application development",
     intro: [
-      "ClickMasters provides mobile app development services for US businesses that need a working product on iPhone, Android, or both. We take an idea or an existing roadmap through discovery, product design, engineering, testing, and App Store and Google Play release, then stay on to support what shipped.",
-      "We are a remote-first team, so the work runs on written plans, shared repositories, and frequent builds you can install on your own phone. You judge progress by using the app on TestFlight and the Play internal track, not by reading status slides.",
+      "Custom mobile app development for US startups and businesses: iOS, Android, Flutter and React Native apps, the backend behind them, testing, App Store and Google Play release, and long-term support from one team.",
     ],
     overview: {
       heading: "One team for the whole mobile lifecycle",
@@ -173,79 +188,43 @@ export const servicesCore: LandingPage[] = [
         {
           title: "Mobile app design",
           body: "Research, flows, and interface design as a standalone engagement or as the first phase of a build.",
-          href: "/services/mobile-app-design",
+          href: "/services/app-design-engineering/mobile-app-design",
         },
         {
           title: "Backend development",
           body: "APIs, databases, and cloud infrastructure designed for the way mobile clients actually behave.",
-          href: "/services/backend-development",
+          href: "/services/app-design-engineering/backend-development",
         },
         {
           title: "Mobile app testing",
           body: "Test strategy, automation, and device coverage for an app we build or one your team already ships.",
-          href: "/services/mobile-app-testing",
+          href: "/services/quality-testing/mobile-app-testing",
         },
         {
           title: "App maintenance",
           body: "Ongoing OS compatibility, dependency upgrades, monitoring, and small feature work after launch.",
-          href: "/services/app-maintenance",
+          href: "/services/app-lifecycle/app-maintenance",
         },
         {
           title: "App modernization",
           body: "Incremental upgrades for aging codebases, from Objective-C and Java to Swift, Kotlin, or a shared stack.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
       ],
     },
-    faqs: [
-      {
-        q: "What is included in your mobile app development services?",
-        a: "A full engagement covers discovery, UX and UI design, client and backend engineering, testing, store submission, and post-launch support. You can also engage us for a single phase, such as design or a technical audit, and bring the rest in-house.",
-      },
-      {
-        q: "Should we build native apps or one cross-platform app?",
-        a: "It depends on what the app does. If it leans heavily on platform features like HealthKit, background location, or custom hardware, native usually wins. If both phones perform the same job with a shared design, Flutter or React Native can save real effort, and we will put that recommendation in writing during discovery.",
-      },
-      {
-        q: "How much does it cost to develop a mobile app?",
-        a: "Cost follows scope: the number of flows, user roles, integrations, and platforms, plus how complete the design is when engineering starts. We give a written estimate after discovery, and our cost guide explains the main drivers so you can compare quotes on equal terms.",
-      },
-      {
-        q: "How long does a typical app project take?",
-        a: "Timelines depend on scope and on how quickly decisions and integrations become available. We plan around milestones rather than a single deadline: a working slice first, then the remaining first-release flows, then store submission with a buffer for review feedback.",
-      },
-      {
-        q: "Do we own the source code and store accounts?",
-        a: "Yes. Code lives in a repository under your organization, and we recommend that your company enrolls in the Apple Developer Program and Google Play Console so the listings and signing keys belong to you. Our team is added as members with the access the work requires.",
-      },
-      {
-        q: "Can you work alongside our existing developers?",
-        a: "Yes. We often own the mobile client while an internal team owns the backend, or the reverse. We agree on API contracts, branching, and review rules early so the two teams are not stepping on each other.",
-      },
-      {
-        q: "How can I find full-service digital agencies that handle UI/UX design and coding?",
-        a: "Look for agencies providing business analysis, UI/UX design, wireframing, prototyping, mobile development, backend integration, testing, and deployment. One coordinated team can improve project communication, design consistency, and delivery efficiency.",
-      },
-      {
-        q: "What is the typical timeline for an app development project managed by a professional studio?",
-        a: "A basic app may take about 2–3 months, a medium-complexity app 3–6 months, and an advanced enterprise app 6–12 months or longer. Timelines depend on requirements, integrations, design, testing, approvals, and team availability.",
-      },
-      {
-        q: "What App Store submission services do mobile development companies provide?",
-        a: "Services may include app packaging, code signing, metadata, screenshots, privacy disclosures, testing, and submission to the Apple App Store and Google Play. Providers may also help respond to review feedback, resolve publishing issues, and manage updates.",
-      },
-    ],
+    // Rendered by components/pages/MobileAppDevelopmentPillar.tsx.
+    faqs: pillarFaqs,
     cta: {
       heading: "Plan your app with a team that ships it",
       body: "Tell us who the app is for, what it must do first, and which systems it has to talk to. We will reply with questions, a suggested approach, and the next step toward an estimate.",
     },
     related: [
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/cross-platform-app-development",
-      "/services/flutter-app-development",
-      "/services/react-native-app-development",
-      "/services/custom-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/mobile-app-development/react-native-app-development",
+      "/services/mobile-app-development/custom-app-development",
     ],
     guides: [
       "/resources/app-development-process",
@@ -259,25 +238,40 @@ export const servicesCore: LandingPage[] = [
   {
     section: "services",
     slug: "ios-app-development",
+    parentSlug: "mobile-app-development",
     navLabel: "iOS App Development",
     navBlurb: "Native Swift and SwiftUI apps for Apple devices",
-    title: "iOS App Development Company | ClickMasters",
+    title: "iOS App Development Services for iPhone & iPad | ClickMasters",
     description:
-      "ClickMasters is an iOS app development company building native Swift and SwiftUI apps for iPhone, iPad, and Apple Watch, from design to App Store launch.",
-    h1: "iOS app development company for native iPhone and iPad apps",
+      "Native iOS app development services for US businesses: custom iPhone and iPad apps in Swift and SwiftUI, backend, App Store release and long-term support.",
+    og: {
+      title: "iOS App Development Services | ClickMasters",
+      description:
+        "Custom iPhone and iPad apps built natively in Swift, designed to Apple's guidelines, and taken through App Store review for US businesses and startups.",
+      image: {
+        url: "/assets/services/ios/ios-app-development-services-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "iPhone and iPad on a desk showing a native iOS app",
+      },
+    },
+    h1: "Professional iOS App Development Services for Businesses",
     eyebrow: "iOS development services",
-    primaryKeyword: "ios app development company",
+    primaryKeyword: "ios app development services",
     secondaryKeywords: [
+      "ios app development company",
+      "ios app development agency",
+      "custom ios app development",
       "iphone app development",
-      "swiftui development",
-      "ipad app development",
-      "apple watch app development",
+      "ios application development",
+      "native ios app development",
+      "ios software development",
       "ios app developers",
+      "enterprise ios app development",
     ],
     serviceType: "iOS app development",
     intro: [
-      "ClickMasters is an iOS app development company that builds native apps for iPhone, iPad, and Apple Watch in Swift. We design to Apple's Human Interface Guidelines, build with SwiftUI and UIKit, and handle the App Store Connect work that turns a finished binary into a live listing.",
-      "A native iOS build makes sense when the product leans on Apple frameworks, when most of your customers carry iPhones, or when the experience has to feel as considered as Apple's own apps. If Android must launch in the same season, we will tell you plainly whether a shared codebase would serve you better.",
+      "Native iOS app development services for iPhone and iPad: Swift and SwiftUI engineering, design to Apple's guidelines, backend integration, App Store release and long-term support for US businesses and startups.",
     ],
     overview: {
       heading: "Native iOS work, built the way Apple expects",
@@ -435,42 +429,18 @@ export const servicesCore: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Why hire an iOS app development company instead of going cross-platform?",
-        a: "Native Swift gives you same-day access to new Apple APIs, the most predictable behavior with system features, and the smallest gap between your app and Apple's design language. If the product does not depend on those advantages and must launch on Android too, we will recommend a shared codebase instead.",
-      },
-      {
-        q: "Do you build with SwiftUI or UIKit?",
-        a: "SwiftUI is our default for new screens. We still use UIKit where a mature control, complex text input, or a third-party SDK needs it, and we are comfortable maintaining mixed apps. We rewrite a working UIKit screen only when its behavior is changing.",
-      },
-      {
-        q: "Can you help us get through App Store review?",
-        a: "Yes. We prepare the metadata, screenshots, privacy nutrition label, privacy manifest, and reviewer notes with a working demo account. If Apple sends a build back, we address the guideline cited and resubmit.",
-      },
-      {
-        q: "Do you build iPad and Apple Watch apps as well?",
-        a: "Yes, when they serve users. iPad apps get adaptive layouts designed for the larger canvas, and watchOS companions focus on glanceable information and quick actions rather than shrinking the phone app.",
-      },
-      {
-        q: "Who should own the Apple Developer account?",
-        a: "Your company should. Enrolling as an organization keeps the listing, the signing certificates, and the revenue under your legal entity. We join as team members with the roles the work requires.",
-      },
-      {
-        q: "Can you take over an existing iOS app?",
-        a: "Yes. We start with a code and build audit covering dependencies, crash data, test coverage, and how releases are produced, then propose a stabilization plan before adding new features.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-ios-app-development.ts.
+    faqs: iosLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Talk to our iOS team",
       body: "Share the flows your app needs, the Apple frameworks you expect to use, and the date you want a TestFlight build in hand. We will come back with questions and a proposed plan.",
     },
     related: [
-      "/services/android-app-development",
-      "/services/cross-platform-app-development",
-      "/services/mobile-app-design",
-      "/services/mobile-app-testing",
-      "/services/app-modernization",
+      "/services/mobile-app-development/android-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/quality-testing/mobile-app-testing",
+      "/services/app-lifecycle/app-modernization",
       "/services/mobile-app-development",
     ],
     guides: [
@@ -485,24 +455,40 @@ export const servicesCore: LandingPage[] = [
   {
     section: "services",
     slug: "android-app-development",
+    parentSlug: "mobile-app-development",
     navLabel: "Android App Development",
     navBlurb: "Native Kotlin and Jetpack Compose apps",
-    title: "Android App Development Company | ClickMasters",
+    title: "Android App Development Services for Business | ClickMasters",
     description:
-      "ClickMasters is an Android app development company building native Kotlin and Jetpack Compose apps for phones, tablets, foldables, and Google Play.",
-    h1: "Android app development company for Kotlin and Jetpack Compose apps",
+      "Native Android app development services for US businesses: custom Kotlin and Jetpack Compose apps for phones, tablets and enterprise devices, on Google Play.",
+    og: {
+      title: "Android App Development Services | ClickMasters",
+      description:
+        "Kotlin and Jetpack Compose apps built for real Android devices, from mid-range phones to rugged enterprise handhelds, and released on Google Play.",
+      image: {
+        url: "/assets/services/android/android-app-development-services-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Business professional using a custom Android app on a smartphone",
+      },
+    },
+    h1: "Professional Android App Development Services for Businesses",
     eyebrow: "Android development services",
-    primaryKeyword: "android app development company",
+    primaryKeyword: "android app development services",
     secondaryKeywords: [
-      "jetpack compose development",
+      "android app development company",
+      "android app development agency",
+      "custom android app development",
+      "android application development",
+      "native android app development",
       "android app developers",
-      "google play app development",
-      "android tablet app development",
+      "enterprise android app development",
+      "custom android application development",
+      "android mobile app development",
     ],
     serviceType: "Android app development",
     intro: [
-      "ClickMasters is an Android app development company that builds native apps in Kotlin with Jetpack Compose. We design for Material 3, engineer for the wide range of devices your customers actually own, and manage the Google Play Console work from internal testing to staged production rollout.",
-      "Android is the right first platform when your audience skews toward it, when the app needs deep system integration such as reliable background work or managed enterprise devices, or when you need hardware that only Android supports well, like rugged scanners and kiosks.",
+      "Native Android app development services for phones, tablets and enterprise devices: Kotlin and Jetpack Compose engineering, Material Design, backend integration, Google Play release and long-term support for US businesses and startups.",
     ],
     overview: {
       heading: "Engineering for the Android ecosystem as it really is",
@@ -666,42 +652,18 @@ export const servicesCore: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Why choose a dedicated Android app development company over a cross-platform build?",
-        a: "Native Kotlin gives you direct access to background execution, system integrations, and device hardware, and it avoids waiting on a plugin when Google changes an API. If your app does not need that depth and must ship on iOS too, we will discuss Flutter or React Native openly.",
-      },
-      {
-        q: "Do you use Jetpack Compose or XML layouts?",
-        a: "Compose is our default for new UI. Existing XML screens can stay in place because the two interoperate, and we convert a screen when its behavior is changing rather than rewriting everything at once.",
-      },
-      {
-        q: "How do you keep up with Google Play target SDK requirements?",
-        a: "We track Google's published schedule and plan the upgrade work ahead of the deadline, including behavior changes in the new SDK level. Missing it can block updates, so we treat it as scheduled maintenance, not an emergency.",
-      },
-      {
-        q: "How do you test across so many Android devices?",
-        a: "We combine automated tests in CI, runs on Firebase Test Lab, and manual checks on physical phones at different price points. After launch, Android vitals and crash reporting show which specific models need fixes.",
-      },
-      {
-        q: "Can you build for tablets, foldables, Wear OS, or Android TV?",
-        a: "Yes. Compose supports adaptive layouts for large and folding screens, and we build Wear OS and Android TV apps with the input and navigation patterns those devices require.",
-      },
-      {
-        q: "Can you take over an older Java Android app?",
-        a: "Yes. We audit the build, dependencies, and crash data first, bring the project up to a supported target SDK, and then migrate to Kotlin and Compose incrementally while keeping releases flowing.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-android-app-development.ts.
+    faqs: androidLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Start your Android app",
       body: "Send us your target users, the devices they carry, and the features that matter most. We will reply with questions and a suggested plan for a first Play Store release.",
     },
     related: [
-      "/services/ios-app-development",
-      "/services/cross-platform-app-development",
-      "/services/backend-development",
-      "/services/mobile-app-testing",
-      "/services/app-maintenance",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/quality-testing/mobile-app-testing",
+      "/services/app-lifecycle/app-maintenance",
       "/services/mobile-app-development",
     ],
     guides: [
@@ -716,25 +678,40 @@ export const servicesCore: LandingPage[] = [
   {
     section: "services",
     slug: "cross-platform-app-development",
+    parentSlug: "mobile-app-development",
     navLabel: "Cross-Platform Development",
     navBlurb: "Flutter, React Native, or Kotlin Multiplatform",
     title: "Cross-Platform App Development Services | ClickMasters",
     description:
-      "Cross-platform app development with Flutter, React Native, or Kotlin Multiplatform, starting with an honest call on whether shared code fits your app.",
-    h1: "Cross-platform app development, chosen for the right reasons",
+      "Cross-platform app development for iOS and Android. Flutter, React Native and Kotlin Multiplatform apps with native features where needed, for US businesses.",
+    og: {
+      title: "Cross-Platform App Development Services | ClickMasters",
+      description:
+        "One shared codebase for iPhone and Android, with native modules where your app needs them. Planned around your features, not a framework headline.",
+      image: {
+        url: "/assets/services/cross-platform/cross-platform-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Two smartphones side by side running the same cross-platform app",
+      },
+    },
+    h1: "Cross-Platform App Development Services for Modern Businesses",
     eyebrow: "Cross-platform development services",
     primaryKeyword: "cross platform app development",
     secondaryKeywords: [
+      "cross platform app development services",
+      "cross platform app development company",
       "cross platform mobile app development",
-      "multiplatform app development",
-      "one codebase ios and android",
-      "kotlin multiplatform development",
+      "cross platform application development",
+      "custom cross platform app development",
+      "multi platform app development",
       "cross platform app developers",
+      "ios and android app development",
+      "cross platform software development",
     ],
     serviceType: "Cross-platform app development",
     intro: [
-      "Cross platform app development lets one team ship a single product to iOS and Android from a shared codebase. ClickMasters builds with Flutter, React Native, and Kotlin Multiplatform, and every engagement starts with the same question: how much of this app can honestly be shared?",
-      "The answer is different for every product. A booking app with standard screens might share nearly everything. An app built around Bluetooth hardware or background location might share business logic and very little UI. We help you decide before the architecture locks in, because changing course later is expensive.",
+      "Cross-platform app development for iPhone and Android from one shared codebase, using Flutter, React Native and Kotlin Multiplatform, with native Swift and Kotlin modules where your app needs them.",
     ],
     overview: {
       heading: "Three ways to share code, and what each one shares",
@@ -900,49 +877,20 @@ export const servicesCore: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Is cross platform app development cheaper than building two native apps?",
-        a: "Often, for apps whose features are mostly standard screens and shared logic, because those parts are implemented once. It saves much less when the product is mostly platform integration, and store and release work does not shrink at all. Our cost guide covers the drivers, and we break an estimate into shared and native modules so you can see where the savings come from.",
-      },
-      {
-        q: "Should we choose Flutter or React Native?",
-        a: "Flutter suits products with a distinctive custom design and teams happy to work in Dart. React Native suits teams that already write React and TypeScript and want native platform views. Our Flutter vs React Native comparison goes deeper, and we will make a specific recommendation once we see your feature list.",
-      },
-      {
-        q: "When is Kotlin Multiplatform the better choice?",
-        a: "When you want fully native interfaces on both platforms but one source of truth for business logic, networking, and data rules. It fits teams with existing Swift and Kotlin skills. It is not a way to avoid building two UIs.",
-      },
-      {
-        q: "Will a cross-platform app feel native to users?",
-        a: "It can, if the design respects each platform's navigation, gestures, and system controls and the team tests on real devices. Users notice poor list performance and broken back behavior far more than they notice which framework is underneath.",
-      },
-      {
-        q: "Can we add shared code to our existing native apps?",
-        a: "Yes. Flutter add-to-app and React Native brownfield integration let you build new features once and embed them in existing iOS and Android apps. Kotlin Multiplatform can be introduced one shared rule at a time.",
-      },
-      {
-        q: "Do we still need iOS and Android expertise?",
-        a: "Yes. Every cross-platform app contains real Xcode and Gradle projects, and someone has to own signing, permissions, native modules, and OS upgrades. Our team includes that native depth so the shared codebase is not left stranded at the edges.",
-      },
-      {
-        q: "What is the difference between native and cross-platform app development?",
-        a: "Native development builds separate applications for iOS and Android using platform-specific technologies, while cross-platform development uses frameworks such as Flutter and React Native to share code across platforms. Native development offers platform-specific optimization, while cross-platform development can reduce duplicated work, time, and cost.",
-      },
-      {
-        q: "What mobile development companies can build apps using Flutter or React Native?",
-        a: "Cross-platform development companies use Flutter or React Native to build iOS and Android apps with shared code. Flutter uses Dart, while React Native commonly uses JavaScript or TypeScript. Review framework experience, performance optimization, UI quality, and API integration skills.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-cross-platform-app-development.ts.
+    faqs: crossPlatformLongform.faqs.map((f) => ({
+      q: f.q,
+      a: stripLinks(f.a),
+    })),
     cta: {
       heading: "Find out how much of your app can be shared",
       body: "Send us your feature list and target launch window. We will mark what can be shared, what should stay native, and which framework we would recommend, and explain why.",
     },
     related: [
-      "/services/flutter-app-development",
-      "/services/react-native-app-development",
-      "/services/ios-app-development",
-      "/services/android-app-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/mobile-app-development/react-native-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
       "/solutions/mvp-development",
       "/services/mobile-app-development",
     ],
@@ -958,25 +906,41 @@ export const servicesCore: LandingPage[] = [
   {
     section: "services",
     slug: "flutter-app-development",
+    parentSlug: "mobile-app-development",
     navLabel: "Flutter App Development",
     navBlurb: "One Dart codebase for iOS and Android",
-    title: "Flutter App Development Company | ClickMasters",
+    title: "Flutter App Development Services for iOS & Android | ClickMasters",
     description:
-      "ClickMasters is a Flutter app development company building iOS and Android apps from one Dart codebase, with native code where the product needs it.",
-    h1: "Flutter app development company for one codebase on iOS and Android",
+      "Flutter app development services for US businesses: custom iOS and Android apps from one Dart codebase, with native integrations, testing and store releases.",
+    og: {
+      title: "Flutter App Development Services | ClickMasters",
+      description:
+        "One Dart codebase for iPhone and Android, built with a clear architecture, native integrations where needed, and a tested path to both app stores.",
+      image: {
+        url: "/assets/services/flutter/flutter-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Hand holding a smartphone showing a colorful mobile app interface",
+      },
+    },
+    h1: "Flutter App Development Services for Modern Businesses",
     eyebrow: "Flutter development services",
-    primaryKeyword: "flutter app development company",
+    primaryKeyword: "flutter app development services",
     secondaryKeywords: [
-      "flutter app development services",
+      "flutter app development company",
+      "flutter app development agency",
+      "custom flutter app development",
       "flutter mobile app development",
-      "flutter developers",
-      "dart app development",
-      "flutter ios and android app",
+      "flutter app developers",
+      "flutter application development",
+      "enterprise flutter app development",
+      "flutter development services",
+      "flutter app development solutions",
     ],
     serviceType: "Flutter app development",
     intro: [
-      "ClickMasters is a Flutter app development company for products where one design should land on both phones. We write the interface and business logic once in Dart, then do the native work Flutter cannot do for you: permissions, entitlements, platform channels, signing, and store submission.",
-      "Flutter is a strong fit when your brand has a distinctive visual style, when both apps do the same job, and when you would rather maintain one application team than two. We will also tell you when it is not the right fit, such as when the product is mostly deep platform integration.",
+      "Flutter lets you build one app and release it on both iPhone and Android, with a polished interface that looks the same on every device. ClickMasters provides Flutter app development services for US startups, growing businesses and enterprise teams that want a single, well-built codebase instead of two separate apps.",
+      "We help with new products, MVPs, customer-facing apps, internal business tools, and existing apps that need to move to Flutter. Every project starts with a fit check, because Flutter is an excellent choice for many apps but not for all of them.",
     ],
     overview: {
       heading: "How a production Flutter app is put together",
@@ -1137,42 +1101,18 @@ export const servicesCore: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Is Flutter ready for production apps?",
-        a: "Yes. Flutter compiles to native ARM code and ships through the App Store and Google Play like any other app. Production readiness depends more on engineering discipline, such as pinned versions, vetted packages, and real device testing, than on the framework itself.",
-      },
-      {
-        q: "Will a Flutter app look and feel native?",
-        a: "Flutter draws its own widgets, so it looks the same on both platforms unless you choose otherwise. We use Cupertino and Material components where platform feel matters, such as navigation and pickers, and keep custom styling for brand surfaces.",
-      },
-      {
-        q: "What if the plugin we need does not exist or is not maintained?",
-        a: "We write a platform channel in Swift and Kotlin with a small Dart API, or fork a package if it is close to what we need. Either way, it becomes code your team owns, so we decide that early rather than in the week of submission.",
-      },
-      {
-        q: "How do you handle Flutter upgrades?",
-        a: "We pin the Flutter version in CI and upgrade deliberately, reading release notes and running the full test suite. Upgrades can change files in the native folders, so they are treated as reviewed work, not a background refresh.",
-      },
-      {
-        q: "Do Flutter apps pass App Store and Google Play review?",
-        a: "Yes, because reviewers see a normal native binary. The same rules still apply: complete privacy declarations listing every SDK, clear permission explanations, and a working demo account for the reviewer.",
-      },
-      {
-        q: "Can you add Flutter to our existing native app?",
-        a: "Yes, using Flutter's add-to-app support. New features are built once as a Flutter module and embedded in both apps, which lets you adopt shared code gradually.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-flutter-app-development.ts.
+    faqs: flutterLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Build your app once for both stores",
       body: "Tell us about your product, your design ambitions, and any hardware or platform features it relies on. We will confirm whether Flutter fits and propose a plan for a first release.",
     },
     related: [
-      "/services/cross-platform-app-development",
-      "/services/react-native-app-development",
-      "/services/mobile-app-design",
-      "/services/backend-development",
-      "/services/mobile-app-testing",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/mobile-app-development/react-native-app-development",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/app-design-engineering/backend-development",
+      "/services/quality-testing/mobile-app-testing",
       "/solutions/mvp-development",
     ],
     guides: [
@@ -1187,25 +1127,41 @@ export const servicesCore: LandingPage[] = [
   {
     section: "services",
     slug: "react-native-app-development",
+    parentSlug: "mobile-app-development",
     navLabel: "React Native App Development",
     navBlurb: "TypeScript and React apps for iOS and Android",
-    title: "React Native App Development Company | ClickMasters",
+    title: "React Native App Development Services | ClickMasters",
     description:
-      "ClickMasters is a React Native app development company building TypeScript apps with Expo, the New Architecture, and native modules where needed.",
-    h1: "React Native app development company for teams that think in React",
+      "React Native app development services for US businesses: iOS and Android apps in TypeScript, with native modules, testing, store releases and maintenance.",
+    og: {
+      title: "React Native App Development Services | ClickMasters",
+      description:
+        "Ship one React Native app to iPhone and Android, built in TypeScript with real native components, native modules where needed, and a tested release process.",
+      image: {
+        url: "/assets/services/react-native/react-native-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Smartphone on a stand showing an app interface next to a monitor with code",
+      },
+    },
+    h1: "React Native App Development Services for Growing Businesses",
     eyebrow: "React Native development services",
-    primaryKeyword: "react native app development company",
+    primaryKeyword: "react native app development services",
     secondaryKeywords: [
-      "react native app development services",
-      "react native developers",
+      "react native app development company",
+      "react native app development agency",
+      "custom react native app development",
+      "react native mobile app development",
+      "react native app developers",
+      "react native application development",
+      "react native development services",
+      "enterprise react native app development",
       "expo app development",
-      "react native apps",
-      "typescript mobile app development",
     ],
     serviceType: "React Native development",
     intro: [
-      "ClickMasters is a React Native app development company that builds iOS and Android apps in TypeScript, plus the native Swift and Kotlin code those apps inevitably need. We work with Expo or the bare workflow, on the New Architecture, with release pipelines that produce both store builds from the same commit.",
-      "React Native is a natural choice when your company already ships React on the web, when the app should use real platform views, and when shared types and validation between web and mobile would save your team time. It is a weak choice if nobody is willing to open Xcode when a dependency breaks, which is why native skills are part of every React Native team we staff.",
+      "React Native lets your business build one mobile app for both iPhone and Android, written in the same React and TypeScript that many web teams already use. ClickMasters provides React Native app development services for US startups, growing companies and enterprise teams. We build customer apps, MVPs, SaaS companion apps, marketplaces and internal tools that need to ship on both app stores.",
+      "We start by checking whether React Native fits your product. Then we plan the architecture, write native code where the app needs it, and set up a release process you can rely on after launch.",
     ],
     overview: {
       heading: "What a React Native app really is",
@@ -1377,43 +1333,19 @@ export const servicesCore: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Why choose React Native if we already have a React web team?",
-        a: "Your developers already know the component model, hooks, and TypeScript, and you can share types, validation, and API clients between web and mobile. You will still need native expertise for builds, signing, and modules, which is where an experienced React Native app development company adds the most value.",
-      },
-      {
-        q: "Should we use Expo?",
-        a: "For most new apps, yes. Expo development builds and config plugins support custom native code, and EAS handles builds and updates. We choose the bare workflow when the app embeds unusual native SDKs or is being added to an existing native project.",
-      },
-      {
-        q: "What is the New Architecture and do we need it?",
-        a: "It is React Native's current rendering and native module system, built on Fabric and TurboModules, and recent releases are designed around it. New apps should use it from the start, and older apps should plan a migration because libraries are moving away from the legacy bridge.",
-      },
-      {
-        q: "Can over-the-air updates replace store releases?",
-        a: "Only for JavaScript and asset changes. Native code, new permissions, and new entitlements still require a store build, and updates should stay within Apple and Google policies. We version the native shell so an update never loads on a binary that cannot run it.",
-      },
-      {
-        q: "Is React Native fast enough for our app?",
-        a: "For most business and consumer apps, yes, provided lists, images, and animations are built carefully and tested on mid-range Android devices. Apps centered on heavy real-time graphics may be better served by native code for those screens.",
-      },
-      {
-        q: "Can you upgrade an old React Native app?",
-        a: "Yes. We audit dependencies, plan the upgrade in steps, review native file changes at each step, and replace libraries that will not support the New Architecture.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-react-native-app-development.ts.
+    faqs: reactNativeLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Put your React skills on both app stores",
       body: "Tell us about your web stack, the app you want to build, and any native features it depends on. We will recommend Expo or bare, flag risky libraries, and outline a first release.",
     },
     related: [
-      "/services/cross-platform-app-development",
-      "/services/flutter-app-development",
-      "/services/ios-app-development",
-      "/services/android-app-development",
-      "/services/app-modernization",
-      "/services/api-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
+      "/services/app-lifecycle/app-modernization",
+      "/services/app-design-engineering/api-development",
     ],
     guides: [
       "/cross-platform-flutter-rn",
@@ -1427,25 +1359,41 @@ export const servicesCore: LandingPage[] = [
   {
     section: "services",
     slug: "custom-app-development",
+    parentSlug: "mobile-app-development",
     navLabel: "Custom App Development",
     navBlurb: "Bespoke apps built around your workflows",
-    title: "Custom App Development Company | ClickMasters",
+    title: "Custom Mobile App Development Services | ClickMasters",
     description:
-      "ClickMasters is a custom app development company building bespoke mobile apps around your workflows, data, and integrations, with full code ownership.",
-    h1: "Custom app development company for products that do not fit a template",
+      "Custom mobile app development for US businesses: iOS and Android apps built around your workflows and systems, with secure backends and full code ownership.",
+    og: {
+      title: "Custom Mobile App Development Services | ClickMasters",
+      description:
+        "Mobile apps built around how your business actually works: your workflows, your systems, your data, and code you fully own.",
+      image: {
+        url: "/assets/services/custom/custom-mobile-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Business professional reviewing data charts in a mobile app on a tablet",
+      },
+    },
+    h1: "Custom Mobile App Development Services for Your Business",
     eyebrow: "Custom app development",
-    primaryKeyword: "custom app development company",
+    primaryKeyword: "custom mobile app development",
     secondaryKeywords: [
-      "custom mobile app development",
-      "bespoke app development",
-      "custom software app development",
-      "custom app developers",
-      "tailor-made mobile apps",
+      "custom mobile app development services",
+      "custom mobile app development company",
+      "custom app development company",
+      "custom mobile app development agency",
+      "custom mobile application development",
+      "bespoke mobile app development",
+      "business mobile app development",
+      "enterprise mobile app development",
+      "tailored mobile app solutions",
     ],
     serviceType: "Custom mobile application development",
     intro: [
-      "ClickMasters is a custom app development company for organizations whose needs have outgrown off-the-shelf software, no-code builders, and white-label templates. We design and build mobile apps around your workflows, your data model, and the systems you already run, and you own every line of the result.",
-      "Custom does not mean starting from zero on everything. We use proven frameworks, managed cloud services, and well-maintained libraries for the commodity parts, and spend the engineering effort where your process is genuinely different from everyone else's.",
+      "When off-the-shelf software forces your team to work around it, a custom mobile app can work the way your business does. ClickMasters provides custom mobile app development for US startups, growing companies and enterprises, with tailored mobile app solutions built around your specific workflows, customers and existing systems.",
+      "Every project starts by checking whether custom development is the right investment. You own the code, the infrastructure and the store listings.",
     ],
     overview: {
       heading: "When custom is the right call, and when it is not",
@@ -1607,40 +1555,8 @@ export const servicesCore: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "When does it make sense to hire a custom app development company instead of buying software?",
-        a: "When your process, data, or integrations do not fit what existing products assume, or when the app is itself the product you offer customers. If an off-the-shelf tool covers most of your needs, buying it is usually the better decision, and we will tell you so during the assessment.",
-      },
-      {
-        q: "Who owns the code and intellectual property?",
-        a: "You do. Our agreements assign the source code and related IP to your organization, and the repository, cloud accounts, and store listings are set up under your ownership from the start.",
-      },
-      {
-        q: "Can a custom app integrate with our existing systems?",
-        a: "Yes. Most custom projects exist precisely to connect a mobile experience to a CRM, ERP, payment provider, or internal database. We review the available APIs early, because integration access and data quality often shape the plan more than the screens do.",
-      },
-      {
-        q: "How do you handle HIPAA or PCI requirements?",
-        a: "We design the app and backend to support your compliance program, with encryption, access controls, audit logging, and careful choices about which data reaches the device. Compliance responsibilities ultimately sit with your organization, so we work alongside your compliance or legal advisors on the specific controls required.",
-      },
-      {
-        q: "How is a custom app priced?",
-        a: "Pricing depends on the number of workflows, user roles, integrations, and platforms involved. We provide a written estimate after discovery, and our cost guide explains the factors that move the number most.",
-      },
-      {
-        q: "Can we start small and expand later?",
-        a: "Yes, and we usually recommend it. Shipping one high-value workflow first proves the integrations and gets real feedback, and the architecture is designed so later modules can be added without rework.",
-      },
-      {
-        q: "How do I find top software companies building custom mobile applications?",
-        a: "Evaluate software companies' portfolios, technology stacks, industry experience, and client reviews. Prioritize companies offering tailored iOS, Android, Flutter, and React Native solutions with scalable architecture and reliable technical support.",
-      },
-      {
-        q: "How can I find a company to develop a custom mobile app for my business?",
-        a: "Review portfolios, technical expertise, client testimonials, and industry experience. Choose a provider offering iOS and Android development, UI/UX design, backend integration, and maintenance. The partner should understand your requirements and build a secure, scalable application.",
-      },
-    ],
+    // Rendered by LongformTemplate from longform-custom-app-development.ts.
+    faqs: customLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Find out if a custom app is worth it",
       body: "Walk us through the workflow you want to improve and the systems involved. We will give you an honest view on build versus buy and, if custom fits, a plan for the first release.",
@@ -1648,8 +1564,8 @@ export const servicesCore: LandingPage[] = [
     related: [
       "/solutions/business-app-development",
       "/solutions/enterprise-app-development",
-      "/services/api-development",
-      "/services/backend-development",
+      "/services/app-design-engineering/api-development",
+      "/services/app-design-engineering/backend-development",
       "/solutions/mvp-development",
       "/services/mobile-app-development",
     ],

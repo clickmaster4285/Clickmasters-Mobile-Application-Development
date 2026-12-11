@@ -1,3 +1,11 @@
+import { stripLinks } from "./longform";
+import { mvpLongform } from "./longform-startup-mvp-development";
+import { onDemandLongform } from "./longform-on-demand-app-development";
+import { marketplaceLongform } from "./longform-marketplace-app-development";
+import { enterpriseLongform } from "./longform-enterprise-app-development";
+import { aiLongform } from "./longform-ai-mobile-app-development";
+import { businessLongform } from "./longform-business-app-development";
+import { modernizationSolutionsLongform } from "./longform-app-modernization-solutions";
 import type { LandingPage } from "./types";
 
 export const solutionPages: LandingPage[] = [
@@ -7,22 +15,37 @@ export const solutionPages: LandingPage[] = [
     slug: "mvp-development",
     navLabel: "MVP Development",
     navBlurb: "Ship a focused first release and learn fast",
-    title: "MVP App Development for Startups | ClickMasters",
+    title: "Startup MVP Development Services | ClickMasters",
     description:
-      "MVP app development for startups: a narrow first release on iOS, Android or cross-platform, built to test one risky assumption and grow without a rewrite.",
-    h1: "MVP app development for startups that need real answers",
+      "Turn your startup idea into a focused mobile app MVP with ClickMasters. Plan, design, and develop a minimum viable product around your business goals.",
+    og: {
+      title: "Startup MVP Development Services | ClickMasters",
+      description:
+        "Product discovery, feature prioritization, design, iOS and Android development and testing for a focused first release your users can try.",
+      image: {
+        url: "/assets/solutions/mvp/startup-mvp-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Startup founders talking through a product idea in a busy shared workspace",
+      },
+    },
+    h1: "Startup MVP Development Services to Turn Ideas Into Mobile Products",
     eyebrow: "Startup MVP development",
-    primaryKeyword: "mvp app development",
+    primaryKeyword: "startup mvp development",
     secondaryKeywords: [
-      "startup mvp development",
-      "minimum viable product app",
-      "mvp mobile app",
-      "mvp development company",
+      "mvp app development",
+      "minimum viable product development",
+      "mvp development services",
+      "mobile app development for startups",
+      "startup app development",
+      "mvp software development",
+      "custom mvp development",
+      "startup mobile app development",
     ],
-    serviceType: "MVP app development",
+    serviceType: "Startup MVP development",
     intro: [
-      "An MVP is not a smaller version of the full product. It is the least software that can answer the question your company is betting on: will people sign up, pay, come back, or switch from what they use today? ClickMasters does MVP app development for founders who want that answer from real users in the App Store and Google Play, not from a slide.",
-      "We help you cut scope down to the one loop that matters, build it properly on iOS, Android, Flutter or React Native, and instrument it so the first cohort of users tells you something you can act on. The code is written to be kept, because the most common MVP failure is not a bad idea. It is a prototype that has to be thrown away the week it starts working.",
+      "A good startup idea still has to prove itself with real users. ClickMasters helps founders turn an early-stage concept into a focused mobile app MVP: a first release built around the features people need to complete the core journey, and nothing that gets in the way of learning from them.",
+      "Our startup MVP development work covers product discovery and planning, MVP feature prioritization, UI/UX design, iOS and Android development, the backend and APIs behind the app, and the testing and iteration that follow launch. Every stage is shaped by one question: what does this first version need to prove?",
     ],
     overview: {
       heading: "What a good MVP build actually delivers",
@@ -173,56 +196,15 @@ export const solutionPages: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "How do you decide what goes into the MVP?",
-        a: "We start from the assumption you need to test and keep only the features required for a new user to complete that loop. Everything else goes on a written cut list. Login, analytics and crash reporting stay in; most settings, secondary roles and nice-to-have integrations wait until users ask for them.",
-      },
-      {
-        q: "Should my MVP be native or cross-platform?",
-        a: "For most startups, a single Flutter or React Native codebase is the faster way to reach both stores and iterate. Native is worth it when the core value depends on platform-specific capabilities such as advanced camera work, Bluetooth hardware or heavy background processing. We make the recommendation after the scope workshop, not before.",
-      },
-      {
-        q: "Will we have to rebuild the app after the MVP?",
-        a: "That is what we try to prevent. We use mainstream frameworks, a clear data model and tests on the critical paths, so the MVP becomes version one of the product rather than a throwaway. Some parts may be replaced as you scale, such as moving off a managed backend, but the app itself should carry forward.",
-      },
-      {
-        q: "How long does MVP app development take?",
-        a: "It depends on the number of user roles, integrations, payments and how finished the design is when we start. We give you a scoped plan with milestones after the discovery workshop. Cutting scope is almost always the most effective lever on timeline.",
-      },
-      {
-        q: "What does an MVP cost?",
-        a: "Cost follows the same drivers as timeline: platforms, roles, payments, integrations and design readiness. Our cost guide explains how those decisions add up, and we provide a scoped estimate once the brief is written.",
-      },
-      {
-        q: "Who owns the code and accounts?",
-        a: "You do. The repository, App Store Connect and Google Play Console accounts, and cloud projects are set up under your organization from the start, and we work inside them.",
-      },
-      {
-        q: "How do I choose the best mobile app development company for my startup?",
-        a: "Choose a mobile app development company with proven experience, a strong portfolio, positive client reviews, and expertise in iOS, Android, and cross-platform development. Look for transparent pricing, effective communication, scalable solutions, and ongoing technical support to ensure your startup receives a reliable mobile application.",
-      },
-      {
-        q: "How can I find a reliable mobile app development partner for my startup?",
-        a: "Review the company's portfolio, technical expertise, client feedback, development process, and pricing transparency. Choose a partner that understands your startup's goals and can deliver scalable, user-friendly applications with ongoing development and post-launch support.",
-      },
-      {
-        q: "Which mobile engineering consultants are best for Series A startups?",
-        a: "Look for consultants who provide technical strategy, product architecture, MVP development, and scalable mobile solutions. Experience with iOS, Android, cloud infrastructure, and agile delivery can help a startup optimize development and prepare for growth.",
-      },
-      {
-        q: "How can I request a consultation with a mobile app product discovery workshop provider?",
-        a: "Share your idea, target audience, goals, and initial feature requirements. A discovery workshop may cover product strategy, user research, competitor analysis, feature prioritization, technical feasibility, and MVP planning to create a development roadmap.",
-      },
-    ],
+    faqs: mvpLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Tell us the assumption you need to test",
       body: "Send a short description of your idea, your target user and what success would look like. We will reply with how we would scope the first release.",
     },
     related: [
-      "/services/cross-platform-app-development",
-      "/services/mobile-app-design",
-      "/services/backend-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/app-design-engineering/mobile-app-design",
+      "/services/app-design-engineering/backend-development",
       "/solutions/saas-app-development",
       "/solutions/marketplace-app-development",
     ],
@@ -239,22 +221,35 @@ export const solutionPages: LandingPage[] = [
     slug: "enterprise-app-development",
     navLabel: "Enterprise App Development",
     navBlurb: "Secure, managed apps for large organizations",
-    title: "Enterprise Mobile App Development | ClickMasters",
+    title: "Enterprise App Development Services | ClickMasters",
     description:
-      "Enterprise mobile app development with SSO, MDM, role-based access and integrations into SAP, Salesforce or ServiceNow, built for security review.",
-    h1: "Enterprise mobile app development built for IT, security and the people in the field",
-    eyebrow: "Enterprise mobile solutions",
-    primaryKeyword: "enterprise mobile app development",
+      "Build custom enterprise mobile apps to streamline workflows, connect business systems, and improve operations. Explore enterprise app development.",
+    og: {
+      title: "Enterprise App Development Services | ClickMasters",
+      description:
+        "Custom enterprise mobile applications with workflow automation, ERP and CRM integration, single sign-on, role-based access and offline support.",
+      image: {
+        url: "/assets/solutions/enterprise/enterprise-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Employees working at rows of computer workstations in a large open-plan corporate office",
+      },
+    },
+    h1: "Custom Enterprise App Development Solutions for Modern Businesses",
+    eyebrow: "Enterprise app development",
+    primaryKeyword: "enterprise app development",
     secondaryKeywords: [
-      "enterprise app development company",
-      "mdm app development",
-      "sso mobile app",
+      "enterprise mobile app development",
+      "custom enterprise applications",
+      "enterprise application development services",
+      "business mobile applications",
+      "enterprise software solutions",
       "internal enterprise apps",
     ],
-    serviceType: "Enterprise mobile app development",
+    serviceType: "Enterprise app development",
     intro: [
-      "Enterprise apps are judged by two audiences at once. Employees want an app that is fast and obvious on a phone in a warehouse, a hospital corridor or a client site. IT and security want single sign-on, device management, least-privilege access and an audit trail. Most projects that stall do so because one of those audiences was treated as an afterthought.",
-      "ClickMasters provides enterprise mobile app development for organizations that need both. We build iOS, Android and cross-platform apps that sign in through your identity provider, deploy through your MDM, respect your role model and talk to the systems of record you already run, then we document them so your security team can review and approve them.",
+      "Large organizations run on processes, approvals and systems that off-the-shelf apps rarely fit. ClickMasters develops custom enterprise mobile applications aligned with your internal processes, workforce needs and business objectives, so employees can complete real work from their phones and tablets.",
+      "Our enterprise app development covers workflow management, employee and team collaboration, business process automation, integration with your enterprise systems, centralized data access, role-based experiences for each user group, secure authentication and access control, and scalable architecture that can grow with your organization.",
     ],
     overview: {
       heading: "What makes enterprise mobile different",
@@ -427,54 +422,21 @@ export const solutionPages: LandingPage[] = [
         {
           title: "Replacing aging internal apps",
           body: "Moving legacy Xamarin, Cordova or web-wrapper apps to a maintainable modern stack.",
-          href: "/services/app-modernization",
+          href: "/services/app-lifecycle/app-modernization",
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can the app use our existing single sign-on?",
-        a: "Yes. We implement sign-in through your identity provider using OpenID Connect with PKCE, or SAML through a broker when that is what your environment supports. Sessions use the system browser so existing SSO policies, MFA and conditional access apply, and tokens are stored in the platform's secure storage.",
-      },
-      {
-        q: "Do you support Intune and other MDM platforms?",
-        a: "Yes. We build apps that accept managed app configuration from Intune, Jamf or Workspace ONE, and we can integrate the Intune App SDK when you need app protection policies such as restricting copy, paste or saving to personal storage. We test against your actual policies during the pilot.",
-      },
-      {
-        q: "How do you handle security review?",
-        a: "We document the architecture, data flows, storage, authentication and third-party dependencies, and align controls with OWASP MASVS. We answer your security questionnaire, support penetration testing by your team or vendor, and remediate findings before rollout. We do not claim certifications on your behalf; we provide the evidence your reviewers need.",
-      },
-      {
-        q: "How are internal apps distributed?",
-        a: "On iOS, typically as custom apps through Apple Business Manager, assigned by your MDM. On Android, as private apps in managed Google Play under Android Enterprise. Both approaches keep the app out of public store listings and let IT control who has it.",
-      },
-      {
-        q: "Can you integrate with SAP, Salesforce or ServiceNow?",
-        a: "Yes. We usually place a backend layer between the app and those systems to shape data for mobile, cache what is safe to cache, enforce permissions and protect upstream APIs from mobile traffic patterns. The exact approach depends on which APIs, middleware and network access your environment allows.",
-      },
-      {
-        q: "Who maintains the app after launch?",
-        a: "That is agreed up front. We can provide ongoing maintenance for OS releases, dependency updates and feature work, or hand over to your internal team with documentation and a transition period.",
-      },
-      {
-        q: "How do mobile development companies handle app security and privacy?",
-        a: "Professional teams use measures such as data encryption, secure authentication, API protection, role-based access control, and vulnerability testing. They should also follow relevant privacy requirements and security best practices to protect sensitive user information.",
-      },
-      {
-        q: "Which software development firms specialize in offline-first mobile architecture?",
-        a: "Offline-first specialists build apps that continue working without internet access using local databases, cached content, background synchronization, and conflict resolution. Assess experience with SQLite, local storage, and reliable data synchronization.",
-      },
-    ],
+    faqs: enterpriseLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Plan an enterprise app your security team can approve",
       body: "Share the workflow, the systems involved and your identity and MDM setup. We will outline an architecture and a pilot plan.",
     },
     related: [
-      "/services/api-development",
-      "/services/backend-development",
-      "/services/mobile-app-testing",
-      "/services/app-modernization",
-      "/services/app-maintenance",
+      "/services/app-design-engineering/api-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/quality-testing/mobile-app-testing",
+      "/services/app-lifecycle/app-modernization",
+      "/services/app-lifecycle/app-maintenance",
       "/solutions/business-app-development",
     ],
     guides: [
@@ -490,22 +452,35 @@ export const solutionPages: LandingPage[] = [
     slug: "business-app-development",
     navLabel: "Business App Development",
     navBlurb: "Apps that run field work, operations and sales",
-    title: "Custom Business App Development | ClickMasters",
+    title: "Custom Business App Development Solutions | ClickMasters",
     description:
-      "Custom business app development for SMBs: field service, internal operations and customer apps that replace paperwork and spreadsheets with one workflow.",
-    h1: "Custom business app development for companies that run on spreadsheets today",
-    eyebrow: "Business mobile apps",
-    primaryKeyword: "custom business app development",
+      "Build custom business applications tailored to your workflows, operations, and goals. Explore mobile app development solutions for modern businesses.",
+    og: {
+      title: "Custom Business App Development Solutions | ClickMasters",
+      description:
+        "Custom mobile apps built around your workflows: tasks, approvals, field work, inventory, employee tools, dashboards and integrations with your systems.",
+      image: {
+        url: "/assets/solutions/business/business-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Staff walking along a bright warehouse aisle lined with storage racks",
+      },
+    },
+    h1: "Custom Business Applications Built Around Your Unique Workflows",
+    eyebrow: "Custom business applications",
+    primaryKeyword: "custom business applications",
     secondaryKeywords: [
-      "business app development",
-      "small business app development",
-      "field service app development",
-      "internal operations app",
+      "custom business app development",
+      "business mobile app development",
+      "custom business mobile applications",
+      "business application development services",
+      "tailored business software solutions",
+      "internal business apps",
     ],
     serviceType: "Custom business app development",
     intro: [
-      "Most growing companies already have a workflow. It just lives in paper forms, group texts, shared spreadsheets and the memory of one operations manager. A business app turns that workflow into something consistent: the same steps, the same data, captured once, visible to the people who need it.",
-      "ClickMasters provides custom business app development for small and mid-sized US companies. We start with the job your team does every day, figure out where time and accuracy are lost, and build an iOS, Android or cross-platform app that fits the way your crews, staff and customers actually work, then connect it to the accounting, CRM and scheduling tools you already pay for.",
+      "Generic software asks your business to adapt to it. ClickMasters plans and builds custom business applications the other way around: mobile apps designed around your workflows, your operational requirements and the people who use them every day.",
+      "We build internal business applications for custom workflows, employee and team management, business process automation, data and document management, custom dashboards and reporting, with third-party system integrations and mobile access for staff in the office, in the field and on the move.",
     ],
     overview: {
       heading: "Start with the business case, not the feature list",
@@ -658,46 +633,17 @@ export const solutionPages: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Why not just use an off-the-shelf app?",
-        a: "Often you should, and we will say so when an existing tool fits. Custom business app development makes sense when your workflow is a competitive advantage, when per-seat SaaS fees grow with your team, or when you are stitching three tools together and still re-typing data between them.",
-      },
-      {
-        q: "How do we know if the app is worth the investment?",
-        a: "We help you identify measurable outcomes, such as time spent on data entry, days to invoice or error rates, and record the baseline before launch. The app includes reporting so you can compare after rollout. We do not promise specific returns because they depend on your operations.",
-      },
-      {
-        q: "Can the app work without cell service?",
-        a: "Yes. We store forms, photos and job data locally and sync when the device reconnects, with rules for what happens if two people edit the same record.",
-      },
-      {
-        q: "Will it connect to QuickBooks or our CRM?",
-        a: "In most cases, yes. QuickBooks Online, Xero, HubSpot, Salesforce and many scheduling tools have APIs we can integrate with. We confirm the specific API capabilities and limits during discovery.",
-      },
-      {
-        q: "Do our employees need to download it from the App Store?",
-        a: "Not necessarily. Internal apps can be distributed privately, for example as unlisted or custom apps, so only your staff can install them. Customer-facing apps usually go on the public stores.",
-      },
-      {
-        q: "What will it cost?",
-        a: "It depends on the number of workflows, roles, integrations and whether you need a customer-facing app as well as an internal one. Our cost guide explains the drivers, and we provide a scoped estimate after discovery.",
-      },
-      {
-        q: "How can I find an agency to build a mobile app with offline functionality?",
-        a: "Choose an agency experienced in local databases, cached content, offline data entry, background synchronization, and conflict handling. Ask how the app behaves without connectivity and how it reconciles changes when the device reconnects.",
-      },
-    ],
+    faqs: businessLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Show us the workflow you want to fix",
       body: "Describe how a job or order moves through your business today and where it breaks down. We will suggest what an app should handle first.",
     },
     related: [
-      "/services/custom-app-development",
-      "/services/cross-platform-app-development",
-      "/services/api-development",
+      "/services/mobile-app-development/custom-app-development",
+      "/services/mobile-app-development/cross-platform-app-development",
+      "/services/app-design-engineering/api-development",
       "/solutions/enterprise-app-development",
-      "/services/app-maintenance",
+      "/services/app-lifecycle/app-maintenance",
     ],
     guides: [
       "/how-to-build-an-app/build-an-app-for-my-business",
@@ -712,22 +658,36 @@ export const solutionPages: LandingPage[] = [
     slug: "on-demand-app-development",
     navLabel: "On-Demand App Development",
     navBlurb: "Customer, provider and admin apps for services",
-    title: "On-Demand App Development Company | ClickMasters",
+    title: "On-Demand App Development Services | ClickMasters",
     description:
-      "On-demand app development for service businesses: customer and provider apps, admin panel, dispatch, real-time tracking, payments and provider payouts.",
-    h1: "On-demand app development for service businesses",
-    eyebrow: "On-demand service apps",
+      "Build custom on-demand mobile apps for delivery, bookings, home services, transportation, and more. Explore scalable app solutions with ClickMasters.",
+    og: {
+      title: "On-Demand App Development Services | ClickMasters",
+      description:
+        "Customer apps, provider apps and admin panels with booking, real-time tracking, payments and notifications for on-demand service businesses.",
+      image: {
+        url: "/assets/solutions/on-demand/on-demand-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Delivery courier riding a red scooter with an insulated delivery box through a city at night",
+      },
+    },
+    h1: "On-Demand App Development Solutions for Modern Service Businesses",
+    eyebrow: "On-demand app development",
     primaryKeyword: "on-demand app development",
     secondaryKeywords: [
+      "on-demand mobile app development",
+      "custom on-demand applications",
+      "on-demand app development services",
       "on-demand service app development",
-      "uber-like app development",
-      "home services app",
+      "on-demand delivery app development",
       "dispatch app development",
+      "home services app development",
     ],
-    serviceType: "On-demand service app development",
+    serviceType: "On-demand app development",
     intro: [
-      "An on-demand product is really three products that have to agree with each other in real time: a customer app that books and tracks, a provider app that accepts and completes jobs, and an admin console that keeps the whole thing running. When any one of them lags, the customer sees a spinning map and the provider misses a job.",
-      "ClickMasters handles on-demand app development for home services, mobile repair, cleaning, pet care, moving, beauty, courier and similar businesses. We build the customer and provider apps on iOS and Android, the dispatch and pricing logic on the server, and the payment flows that collect from customers and pay out to providers.",
+      "Customers expect to book a cleaner, order dinner or request a ride in a few taps, and see exactly when it will arrive. ClickMasters builds custom on-demand apps that make that possible: platforms that connect your customers with your service providers and give your team the tools to run the operation behind every request.",
+      "Our on-demand app development covers real-time service discovery, booking and order placement, service provider management, scheduling and availability, secure payment integration, booking and order tracking, and communication between customers and providers. The result is fewer phone calls and manual handoffs, and a clear, current status for everyone involved.",
     ],
     overview: {
       heading: "The moving parts of an on-demand service app",
@@ -895,44 +855,15 @@ export const solutionPages: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Do I need separate apps for customers and providers?",
-        a: "Usually yes. The two audiences need very different screens, permissions and background behavior, and providers often need location access that customers should never be asked for. They can share a codebase and design system, but shipping them as separate store listings keeps each experience focused and simplifies review.",
-      },
-      {
-        q: "Can I use in-app purchase for bookings?",
-        a: "Generally no. Apple and Google require their billing for digital goods and services consumed in the app, but services performed in the physical world, such as cleaning or delivery, typically use a standard payment processor. We review the current store guidelines for your specific model during scoping.",
-      },
-      {
-        q: "How do providers get paid?",
-        a: "We typically use a platform such as Stripe Connect, which handles provider onboarding, identity verification and payouts to bank accounts. Your platform collects from the customer, keeps its fee and transfers the remainder on the schedule you define.",
-      },
-      {
-        q: "How accurate is real-time tracking?",
-        a: "Accuracy depends on the device, the environment and how often location is sampled. We tune update frequency against battery use, smooth the provider's position on the customer map, and handle background restrictions on both iOS and Android so tracking continues when the screen is off.",
-      },
-      {
-        q: "Should I launch everywhere at once?",
-        a: "We recommend starting in one area. On-demand businesses depend on having enough providers close enough to customers, and a single zone lets you tune pricing and dispatch with real data before you expand.",
-      },
-      {
-        q: "What does an on-demand app cost to build?",
-        a: "Three apps, realtime infrastructure and payments make this one of the larger mobile builds, but scope varies widely with dispatch complexity and launch features. Our cost guide covers the drivers, and we scope a phased plan after discovery.",
-      },
-      {
-        q: "What agencies can build a mobile app that connects customers with local service providers?",
-        a: "Marketplace app agencies can build customer-provider platforms with profiles, service listings, location search, booking, payments, ratings, and notifications. Look for experience in marketplace workflows, scheduling, and scalable backend systems.",
-      },
-    ],
+    faqs: onDemandLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Plan your on-demand service app",
       body: "Tell us the service, how jobs are assigned today and how providers are paid. We will outline the three apps and a phased launch plan.",
     },
     related: [
       "/solutions/marketplace-app-development",
-      "/services/backend-development",
-      "/services/api-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/api-development",
       "/industries/food-delivery-app-development",
       "/industries/logistics-app-development",
     ],
@@ -1159,9 +1090,9 @@ export const solutionPages: LandingPage[] = [
       body: "Share your product, your auth and billing setup and what customers are asking for on mobile. We will recommend a scope and approach.",
     },
     related: [
-      "/services/react-native-app-development",
-      "/services/flutter-app-development",
-      "/services/api-development",
+      "/services/mobile-app-development/react-native-app-development",
+      "/services/mobile-app-development/flutter-app-development",
+      "/services/app-design-engineering/api-development",
       "/solutions/enterprise-app-development",
       "/solutions/mvp-development",
     ],
@@ -1178,22 +1109,35 @@ export const solutionPages: LandingPage[] = [
     slug: "marketplace-app-development",
     navLabel: "Marketplace App Development",
     navBlurb: "Two-sided marketplaces with payments and trust",
-    title: "Marketplace App Development Company | ClickMasters",
+    title: "Marketplace App Development Services | ClickMasters",
     description:
-      "Marketplace app development for two-sided platforms: listings, search, trust and safety, split payments via Stripe Connect, reviews and moderation tools.",
-    h1: "Marketplace app development for two-sided platforms",
-    eyebrow: "Marketplace solutions",
+      "Build custom marketplace apps with buyer, seller, vendor, and admin features. Explore scalable marketplace app development solutions with ClickMasters.",
+    og: {
+      title: "Marketplace App Development Services | ClickMasters",
+      description:
+        "Multi-vendor marketplace apps with buyer and seller experiences, vendor onboarding, commissions and payouts, reviews and a central admin panel.",
+      image: {
+        url: "/assets/solutions/marketplace/marketplace-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Aerial view of a busy outdoor market with rows of colorful vendor stalls",
+      },
+    },
+    h1: "Custom Marketplace App Development Solutions for Growing Businesses",
+    eyebrow: "Marketplace app development",
     primaryKeyword: "marketplace app development",
     secondaryKeywords: [
+      "marketplace mobile app development",
+      "custom marketplace app development",
+      "multi-vendor marketplace development",
+      "marketplace app development services",
       "two-sided marketplace app",
-      "peer-to-peer marketplace app",
       "marketplace platform development",
-      "stripe connect marketplace",
     ],
     serviceType: "Marketplace app development",
     intro: [
-      "A marketplace only works when both sides trust it enough to transact. Buyers need to find the right listing quickly and believe it is real. Sellers need to list easily, get paid reliably and feel protected from bad actors. The software has to earn that trust on every screen, and it has to do it before the network effect exists to carry it.",
-      "ClickMasters provides marketplace app development for founders and operators building rental, resale, services, B2B sourcing and peer-to-peer platforms. We build the buyer and seller experiences on iOS and Android, the search and payment infrastructure behind them, and the moderation tools your team needs to keep the marketplace healthy.",
+      "A marketplace only works when buyers can find what they want and sellers find it worth their time to list. ClickMasters helps businesses and entrepreneurs plan and build mobile marketplace platforms that connect buyers with independent sellers, service providers or vendors, and give your team the control to run the platform behind them.",
+      "Our marketplace app development covers multi-vendor functionality, buyer and seller account experiences, product and service discovery, vendor onboarding and management, order and booking workflows, payments with commissions and payouts, ratings and reviews, and a central admin panel that ties it all together.",
     ],
     overview: {
       heading: "What a marketplace app actually has to do",
@@ -1353,32 +1297,7 @@ export const solutionPages: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "How do marketplace payments work?",
-        a: "Typically the buyer pays the platform, the platform keeps its fee and the rest is paid out to the seller, often after the transaction is confirmed. Platforms such as Stripe Connect handle seller onboarding, identity verification, payouts and tax forms. We design the timing, refund rules and dispute handling to fit your model.",
-      },
-      {
-        q: "Can marketplaces use in-app purchase?",
-        a: "Marketplaces for physical goods and real-world services generally use standard payment processors, not Apple or Google billing. Digital goods sold in the app are different and usually require store billing. We review current store guidelines for your exact model before building.",
-      },
-      {
-        q: "How do you prevent fraud?",
-        a: "We combine identity verification, payment risk signals from the processor, rate limits on account creation and listings, reporting tools and admin review queues. No system stops all fraud, but layered controls and fast moderation keep it manageable.",
-      },
-      {
-        q: "Should we launch on mobile, web or both?",
-        a: "Many marketplaces benefit from web listing pages for search engine discovery and sharing, with mobile apps for engaged buyers and active sellers. We help decide based on how your users find and use the product.",
-      },
-      {
-        q: "How do you keep reviews trustworthy?",
-        a: "Reviews are tied to completed transactions, can be reported, and go through moderation rules you define. Double-blind reviews, where neither side sees the other's review until both submit, reduce retaliation.",
-      },
-      {
-        q: "What does marketplace app development cost?",
-        a: "Marketplaces involve two user experiences, payments, search and moderation, so they are larger than single-sided apps. A narrow first version helps. Our cost guide explains the drivers, and we provide a scoped estimate after discovery.",
-      },
-    ],
+    faqs: marketplaceLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Design a marketplace both sides trust",
       body: "Tell us what is being exchanged, who your buyers and sellers are and how money should move. We will outline the first release.",
@@ -1387,8 +1306,8 @@ export const solutionPages: LandingPage[] = [
       "/solutions/on-demand-app-development",
       "/solutions/mvp-development",
       "/industries/ecommerce-app-development",
-      "/services/backend-development",
-      "/services/mobile-app-design",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/mobile-app-design",
     ],
     guides: [
       "/cost-pricing/cost-to-develop-an-app",
@@ -1403,22 +1322,35 @@ export const solutionPages: LandingPage[] = [
     slug: "ai-mobile-app-development",
     navLabel: "AI Mobile App Development",
     navBlurb: "On-device ML and LLM features that hold up",
-    title: "AI Mobile App Development | ClickMasters",
+    title: "AI-Powered Mobile App Development Solutions | ClickMasters",
     description:
-      "AI mobile app development with on-device ML, LLM features via APIs and RAG, built with privacy, cost controls and evaluation so the features stay useful.",
-    h1: "AI mobile app development grounded in what users need",
-    eyebrow: "AI-powered mobile apps",
-    primaryKeyword: "ai mobile app development",
+      "Build AI-powered mobile applications with intelligent automation, machine learning, conversational AI, and personalized features. Explore AI app solutions.",
+    og: {
+      title: "AI-Powered Mobile App Development Solutions | ClickMasters",
+      description:
+        "Mobile apps with AI chat assistants, recommendations, document processing, vision and voice features, built with output checks, privacy and monitoring.",
+      image: {
+        url: "/assets/solutions/ai/ai-mobile-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Person sitting on outdoor stone steps using a smartphone",
+      },
+    },
+    h1: "AI-Powered Mobile Applications for Smarter Business Experiences",
+    eyebrow: "AI-powered mobile applications",
+    primaryKeyword: "ai-powered mobile applications",
     secondaryKeywords: [
-      "ai app development",
-      "on-device machine learning",
-      "llm mobile app",
-      "core ml development",
+      "ai mobile app development",
+      "ai-powered app development",
+      "artificial intelligence mobile applications",
+      "custom ai app development",
+      "ai integration in mobile applications",
+      "ai chatbot app development",
     ],
     serviceType: "AI mobile app development",
     intro: [
-      "Adding AI to a mobile app is easy to demo and harder to ship. A prototype that answers ten hand-picked questions well can still give wrong answers to real users, leak data you did not intend to share, or run up model bills that grow faster than revenue. The work is in the parts around the model.",
-      "ClickMasters offers AI mobile app development for teams that want features users rely on: on-device models for vision, text and audio, LLM-powered features through hosted APIs, and retrieval over your own content. We decide with you where each model should run, how its output is checked, and what it costs per user before it reaches production.",
+      "ClickMasters helps businesses plan and build AI-powered mobile applications with features that fit their users, workflows and business requirements, and that are tested against real use before customers rely on them.",
+      "We build AI chatbots and virtual assistants, intelligent search and recommendations, personalized user experiences, predictive analytics, intelligent automation of document and business workflows, and machine learning integration for image and voice features, connected securely to your data and systems.",
     ],
     overview: {
       heading: "On device, in the cloud, or both",
@@ -1575,56 +1507,174 @@ export const solutionPages: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Should our AI run on the device or in the cloud?",
-        a: "It depends on the task. On-device ML suits vision, text recognition and other well-defined tasks where privacy, offline use or zero per-request cost matter. Cloud models suit open-ended generation and reasoning. Many apps combine both, using the device to process raw input and the cloud for heavier language tasks.",
-      },
-      {
-        q: "How do you keep AI costs under control?",
-        a: "We route requests through your backend, set per-user and per-feature quotas, cache repeated results, keep prompts lean and send simpler requests to smaller models. We estimate cost per active user during prototyping so pricing decisions are informed.",
-      },
-      {
-        q: "What about user privacy?",
-        a: "We classify the data each feature touches, minimize what is sent to third-party models, review provider data retention terms and keep on-device processing where it is practical. App store privacy disclosures are updated to reflect any data shared with model providers.",
-      },
-      {
-        q: "How do you know the AI feature is good enough?",
-        a: "We build an evaluation set of realistic inputs before tuning, score outputs automatically where possible and with human review where needed, and rerun the set whenever prompts, models or retrieval change. Launch criteria are agreed in advance.",
-      },
-      {
-        q: "What is retrieval-augmented generation and do we need it?",
-        a: "RAG retrieves relevant passages from your own content and gives them to the model along with the question, so answers reflect your material and can cite sources. It is useful for support, documentation and knowledge features. It is unnecessary for tasks that do not depend on your private data.",
-      },
-      {
-        q: "Can you add AI to our existing app?",
-        a: "Yes. Most AI features can be added to an existing iOS, Android, Flutter or React Native app with a backend gateway. If the codebase is outdated, we may recommend modernization work first.",
-      },
-      {
-        q: "Which mobile app development companies have expertise in building apps with AI features?",
-        a: "AI-capable developers build apps with chatbots, recommendation engines, predictive analytics, image recognition, voice assistants, and automated workflows. Evaluate experience with machine learning, AI APIs, data integration, and secure, scalable implementation.",
-      },
-      {
-        q: "Where can I find mobile engineering teams specializing in artificial intelligence features?",
-        a: "Look for teams experienced in machine learning, natural language processing, predictive analytics, computer vision, and AI API integrations. Review previous AI projects and their ability to integrate practical features into secure iOS and Android apps.",
-      },
-    ],
+    faqs: aiLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
       heading: "Scope an AI feature that holds up in production",
       body: "Describe the task you want AI to handle, the data involved and who will use it. We will recommend an approach and how to evaluate it.",
     },
     related: [
-      "/services/backend-development",
-      "/services/api-development",
+      "/services/app-design-engineering/backend-development",
+      "/services/app-design-engineering/api-development",
       "/solutions/saas-app-development",
-      "/services/app-modernization",
-      "/services/ios-app-development",
-      "/services/android-app-development",
+      "/services/app-lifecycle/app-modernization",
+      "/services/mobile-app-development/ios-app-development",
+      "/services/mobile-app-development/android-app-development",
     ],
     guides: [
       "/resources/mobile-app-trends",
       "/cost-pricing",
       "/ios-development/swift-app-development",
+    ],
+  },
+  // App Modernization Solutions: business-level modernization decisions.
+  // Implementation detail lives on /services/app-lifecycle/app-modernization.
+  {
+    section: "solutions",
+    slug: "app-modernization",
+    navLabel: "App Modernization Solutions",
+    navBlurb: "Assess, plan and modernize legacy mobile apps",
+    title: "App Modernization Solutions for Legacy Apps | ClickMasters",
+    description:
+      "Modernize outdated mobile apps and legacy platforms. Explore app modernization solutions for better usability, architecture, integrations and maintainability.",
+    og: {
+      title: "App Modernization Solutions for Legacy Apps | ClickMasters",
+      description:
+        "Decide whether to maintain, modernize or rebuild your app, then plan updates to its interface, architecture, backend, integrations and data.",
+      image: {
+        url: "/assets/solutions/modernization/app-modernization-solutions-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Developer at a desk checking a smartphone next to an open laptop",
+      },
+    },
+    h1: "App Modernization Solutions for Legacy Mobile Applications",
+    eyebrow: "App modernization solutions",
+    primaryKeyword: "app modernization solutions",
+    secondaryKeywords: [
+      "application modernization",
+      "legacy application modernization",
+      "legacy app transformation",
+      "app modernization strategy",
+      "software modernization solutions",
+      "legacy system modernization",
+    ],
+    serviceType: "Application modernization",
+    intro: [
+      "Applications that served your business well can become outdated: dated interfaces, aging technology, slow updates, integrations that no longer fit and requirements the original design never anticipated. ClickMasters helps businesses evaluate existing applications and modernize them in a planned, practical way.",
+      "Our app modernization solutions cover modernizing outdated mobile applications, improving application architecture, updating user interfaces and experiences, reworking legacy integrations and APIs, and improving maintainability and technical flexibility so the application keeps pace with evolving business needs.",
+    ],
+    overview: {
+      heading: "Modernize what works, rethink what does not",
+      paragraphs: [
+        "Application modernization updates an existing app's interface, code, architecture, backend, integrations and data so it can keep supporting the business, instead of replacing it outright.",
+        "Every project starts with an assessment that decides, area by area, whether to maintain, modernize or rebuild.",
+      ],
+    },
+    problems: {
+      heading: "Common signs your application needs modernization",
+      items: [
+        {
+          title: "Outdated user interface",
+          body: "Old patterns and confusing navigation make the app harder to use.",
+        },
+        {
+          title: "Legacy technology stack",
+          body: "Unsupported frameworks and libraries slow every change.",
+        },
+        {
+          title: "Integration limitations",
+          body: "The app struggles to connect with modern APIs and business systems.",
+        },
+        {
+          title: "Maintenance challenges",
+          body: "Technical debt makes small updates slow and risky.",
+        },
+      ],
+    },
+    features: {
+      heading: "Our app modernization solutions",
+      items: [
+        {
+          title: "UI/UX modernization",
+          body: "Updated navigation, layouts and accessibility.",
+        },
+        {
+          title: "Architecture modernization",
+          body: "Clearer, testable structure that is easier to extend.",
+        },
+        {
+          title: "Backend and API modernization",
+          body: "Updated services and integrations.",
+        },
+        {
+          title: "Technology stack modernization",
+          body: "Supported frameworks and tools, adopted when they add value.",
+        },
+        {
+          title: "Data layer modernization",
+          body: "Planned and validated data migration.",
+        },
+      ],
+    },
+    process: {
+      heading: "Our app modernization process",
+      steps: [
+        {
+          title: "Assess",
+          body: "Review the existing application, code and goals.",
+        },
+        { title: "Plan", body: "Build a phased modernization roadmap." },
+        { title: "Modernize", body: "Update the app in controlled stages." },
+        {
+          title: "Test and release",
+          body: "Regression and compatibility testing, then phased releases.",
+        },
+      ],
+    },
+    technologies: {
+      heading: "Technologies and modernization considerations",
+      groups: [
+        {
+          label: "Mobile",
+          items: [
+            "Swift",
+            "SwiftUI",
+            "Kotlin",
+            "Jetpack Compose",
+            "Flutter",
+            "React Native",
+          ],
+        },
+        {
+          label: "Backend and data",
+          items: [
+            "Node.js",
+            "Python",
+            "PostgreSQL",
+            "MySQL",
+            "MongoDB",
+            "Firebase",
+          ],
+        },
+      ],
+    },
+    faqs: modernizationSolutionsLongform.faqs.map((f) => ({
+      q: f.q,
+      a: stripLinks(f.a),
+    })),
+    cta: {
+      heading: "Ready to Modernize Your Existing Mobile Application?",
+      body: "Tell us about your existing application, its challenges and your goals, and we will help you plan the right modernization approach.",
+    },
+    related: [
+      "/services/app-lifecycle/app-modernization",
+      "/services/app-lifecycle/app-maintenance",
+      "/solutions/enterprise-app-development",
+      "/solutions/business-app-development",
+    ],
+    guides: [
+      "/resources/app-development-process",
+      "/resources/flutter-vs-react-native",
     ],
   },
 ];

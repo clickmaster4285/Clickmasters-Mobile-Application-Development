@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mail, Phone, MessageCircle } from "lucide-react";
+import { ArrowRight, Mail, Phone, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
 import { MagneticLink, MouseParallax } from "./interactive";
 import { RevealText } from "./scroll-effects";
@@ -90,9 +90,9 @@ export function FinalCTA() {
 
         <RevealText
           as="h2"
-          className="mt-6 font-display font-extrabold text-5xl md:text-8xl tracking-tight leading-[0.95]"
+          className="mt-6 font-display font-extrabold text-4xl sm:text-5xl md:text-7xl tracking-tight leading-[0.98] text-balance"
         >
-          LET'S WORK TOGETHER
+          Ready to Build Your Next Mobile Application?
         </RevealText>
 
         <p
@@ -100,9 +100,30 @@ export function FinalCTA() {
           style={revealDelay(300)}
           className="mt-6 text-ink/70 text-lg max-w-xl mx-auto"
         >
-          Tell us your idea. We'll come back within 24 hours with a clear plan,
-          timeline, and pricing.
+          Tell us about your idea. ClickMasters can take it from a first concept
+          to a planned, designed and developed app on the App Store and Google
+          Play. We reply within 24 hours.
         </p>
+
+        <div
+          data-reveal
+          style={revealDelay(400)}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <MagneticLink
+            href="/contact"
+            className="group inline-flex items-center gap-2 rounded-full bg-pink-strong text-white px-7 py-4 font-semibold shadow-[0_18px_50px_-18px_color-mix(in_oklab,var(--color-hot-pink)_70%,transparent)] transition-transform duration-300"
+          >
+            Discuss Your App Project
+            <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
+          </MagneticLink>
+          <MagneticLink
+            href="/services"
+            className="rounded-full border-2 border-ink text-ink px-7 py-4 font-semibold bg-white/70 backdrop-blur-sm transition-colors hover:bg-ink hover:text-cream"
+          >
+            Explore Our Development Services
+          </MagneticLink>
+        </div>
 
         <div
           data-reveal

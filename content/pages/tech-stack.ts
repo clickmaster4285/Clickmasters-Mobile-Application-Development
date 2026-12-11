@@ -44,7 +44,7 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Dart",
-        href: "/services/flutter-app-development",
+        href: "/services/mobile-app-development/flutter-app-development",
         blurb:
           "The language behind Flutter, used for one shared codebase that ships to iOS and Android.",
       },
@@ -76,13 +76,13 @@ export const techStack: TechCategory[] = [
     items: [
       {
         name: "Flutter",
-        href: "/services/flutter-app-development",
+        href: "/services/mobile-app-development/flutter-app-development",
         blurb:
           "Google's UI toolkit for a single Dart codebase with its own rendering engine on iOS and Android.",
       },
       {
         name: "React Native",
-        href: "/services/react-native-app-development",
+        href: "/services/mobile-app-development/react-native-app-development",
         blurb:
           "Native apps written in React and TypeScript, often with Expo, sharing skills with a web team.",
       },
@@ -100,13 +100,13 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Native iOS",
-        href: "/services/ios-app-development",
+        href: "/services/mobile-app-development/ios-app-development",
         blurb:
           "Swift and SwiftUI apps with full access to HealthKit, Apple Pay, widgets and Live Activities.",
       },
       {
         name: "Native Android",
-        href: "/services/android-app-development",
+        href: "/services/mobile-app-development/android-app-development",
         blurb:
           "Kotlin and Jetpack Compose apps published through Google Play's testing tracks.",
       },
