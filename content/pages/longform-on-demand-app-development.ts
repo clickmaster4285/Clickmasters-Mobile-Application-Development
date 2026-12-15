@@ -2,16 +2,20 @@ import { checkLongformLinks, type LongformPage } from "./longform";
 
 /**
  * /solutions/on-demand-app-development: On-Demand App Development solution
- * page. Content from the On-Demand App Development SEO package (December 11,
+ * page. Rewritten from the On-Demand App Development SEO brief (December 15,
  * 2026). Title, description, OG, H1 and intro live on the LandingPage entry
  * in solutions.ts.
  *
+ * This is a Solutions page: it explains the on-demand business and
+ * application model and links to industry pages for sector detail rather
+ * than duplicating them.
+ *
  * Images: public/assets/solutions/on-demand (see ../CREDITS.md). Named
- * technologies come from the previous version of this page. App categories
- * describe what can be built, not past projects. No prices, timelines,
- * client names, statistics, compliance claims or store-approval promises.
- * There is no e-commerce solution page, so e-commerce links to the industry
- * page.
+ * providers and tools are integration options, not partnerships. No prices,
+ * timelines, client names, statistics, compliance claims or approval
+ * promises. Payment, worker and privacy notes are general information, not
+ * legal advice. There is no e-commerce solution page (it redirects), so it is
+ * not linked.
  */
 const img = (name: string, alt: string, width = 1376, height = 768) => ({
   src: `/assets/solutions/on-demand/${name}.webp`,
@@ -25,6 +29,7 @@ const DESIGN = "/services/app-design-engineering/mobile-app-design";
 const BACKEND = "/services/app-design-engineering/backend-development";
 const API = "/services/app-design-engineering/api-development";
 const TESTING = "/services/quality-testing/mobile-app-testing";
+const MAINTENANCE = "/services/app-lifecycle/app-maintenance";
 
 export const onDemandLongform: LongformPage = {
   path: "/solutions/on-demand-app-development",
@@ -47,37 +52,90 @@ export const onDemandLongform: LongformPage = {
   },
   sections: [
     {
-      id: "what-is-on-demand",
+      id: "build-custom-on-demand-apps",
       kicker: "Overview",
-      heading: "What Is On-Demand App Development?",
+      heading: "Build Custom On-Demand Applications for Modern Businesses",
       tone: "cream",
       blocks: [
         {
           type: "p",
           lead: true,
-          text: "On-demand app development is the design and engineering of mobile platforms that let customers request a service or order at the moment they need it, and let a business route that request to someone who can fulfill it. Behind a simple tap on the customer's phone sits a coordinated system of apps, rules and data.",
+          text: "On-demand app development is building the customer app, provider app and operations dashboard that let a business take a request, match it to an available provider, track it to completion and get everyone paid, whether the service is a delivery, a ride, a repair or an appointment.",
         },
         {
-          type: "cards",
-          columns: 3,
+          type: "p",
+          text: "Businesses invest in custom on-demand applications when phone calls, spreadsheets and third-party marketplaces stop keeping up: bookings are missed, providers sit idle, customers cannot see when help will arrive and the marketplace takes a cut while owning the customer relationship. A platform of your own lets you set the rules for pricing, assignment, quality and payouts.",
+        },
+        {
+          type: "list",
+          columns: 1,
           items: [
             {
-              title: "Customers",
-              body: [
-                "Find a service or product, choose a time or ask for it now, pay, and follow the request until it is complete. What they value most is clear pricing, reliable timing and knowing what is happening without calling anyone.",
-              ],
+              label: "Instant requests.",
+              text: "The customer needs it now: a ride, a courier, an urgent repair. Speed of matching and live status matter most.",
             },
             {
-              title: "Service providers",
-              body: [
-                "Drivers, couriers, cleaners, technicians or stylists receive requests, accept the ones they can take, get to the job and update its status. Their app has to be fast, dependable in the field and clear about what they will earn.",
-              ],
+              label: "Scheduled bookings.",
+              text: "The customer picks a time slot: cleaning, a consultation, a class. Calendars, availability and reminders matter most.",
             },
             {
-              title: "Administrators",
-              body: [
-                "The operations team approves providers, manages services and pricing, monitors bookings, steps in when something goes wrong and reviews performance. They work in a web-based admin panel rather than a phone app.",
-              ],
+              label: "Both.",
+              text: "Many businesses need both, for example same-day jobs alongside recurring appointments. The platform should be designed for the mix your business actually runs.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: `ClickMasters plans and builds these platforms end to end through our [mobile app development services](${DEV}), starting from how your service really operates rather than from a template.`,
+        },
+      ],
+    },
+    {
+      id: "what-is-on-demand",
+      kicker: "Definition",
+      heading: "What Is On-Demand App Development?",
+      tone: "white",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "An on-demand application coordinates a real-world service between people who need it and people who provide it, in real time or on a schedule. It covers:",
+        },
+        {
+          type: "list",
+          columns: 2,
+          items: [
+            {
+              label: "Customer-to-provider interaction.",
+              text: "Two sides with different apps, goals and permissions.",
+            },
+            {
+              label: "Service discovery and selection.",
+              text: "Categories, search, provider profiles and pricing.",
+            },
+            {
+              label: "Instant and scheduled booking.",
+              text: "Requests for now or for a chosen time slot.",
+            },
+            {
+              label: "Provider availability.",
+              text: "Shifts, calendars, service areas and capacity.",
+            },
+            {
+              label: "Assignment and dispatch.",
+              text: "Getting each request to the right provider.",
+            },
+            {
+              label: "Real-time status updates.",
+              text: "Every party sees the same current state.",
+            },
+            {
+              label: "Payments and transactions.",
+              text: "Charging customers and paying providers.",
+            },
+            {
+              label: "Support and feedback.",
+              text: "Ratings, disputes, refunds and help.",
             },
           ],
         },
@@ -90,84 +148,37 @@ export const onDemandLongform: LongformPage = {
             900,
           ),
           caption:
-            "A typical on-demand platform: customer and provider apps share one backend, and an admin panel oversees operations.",
+            "Customer app, provider app and admin panel share one backend, so every booking has a single current status.",
         },
         {
-          type: "p",
-          text: "On-demand mobile app development replaces phone calls, messages and spreadsheets with a single flow. A request is captured with the details the provider needs, matched or offered to available providers, tracked through each status change and paid for without cash changing hands. Businesses use these platforms to serve more customers without adding the same amount of coordination work, and to give customers the convenience they now expect.",
-        },
-        {
-          type: "p",
-          text: "Generic booking tools and marketplace templates can work for a simple schedule, but they tend to force your operation into their workflow. Custom on-demand applications are built around your own rules: how jobs are assigned, how pricing works, what happens on a cancellation or no-show, and how providers are paid. That is the difference between adapting your business to software and building software that fits your business.",
-        },
-      ],
-    },
-    {
-      id: "services",
-      kicker: "Services",
-      heading: "Our On-Demand App Development Services",
-      tone: "white",
-      blocks: [
-        {
-          type: "p",
-          lead: true,
-          text: "Our on-demand app development services cover every part of the platform. Most projects need all of them, but the depth of each depends on your business model.",
-        },
-        {
-          type: "cards",
-          columns: 2,
-          items: [
-            {
-              title: "On-Demand Customer App Development",
-              body: [
-                "The customer app is your storefront. We design the path from opening the app to a confirmed booking or order to be as short as possible: quick registration, service or product discovery with useful filters, address and time selection, saved payment methods, clear confirmations and a booking history that makes repeat orders a single tap.",
-              ],
-              link: `Interfaces are designed by our [mobile app UI/UX design team](${DESIGN}).`,
-            },
-            {
-              title: "Service Provider App Development",
-              body: [
-                "Providers use their app all day, often outdoors and on the move. It covers registration and document upload, profiles and the services each provider offers, availability settings, job offers they can accept or decline, a daily schedule, status updates from the job site and, where relevant, a clear view of earnings and payouts.",
-              ],
-            },
-            {
-              title: "Admin Panel Development",
-              body: [
-                "The admin panel is where your team runs the business. It brings customers, providers, service categories, bookings, payments, disputes and platform settings into one place, with role-based access so support staff, finance and managers each see what they need. Pricing, service areas and categories can change without releasing a new app version.",
-              ],
-            },
-            {
-              title: "Real-Time Tracking Integration",
-              body: [
-                "For deliveries, rides and field visits, customers want to see where their provider is. We implement location tracking and status updates that work when the provider's phone is locked, balance update frequency against battery use, and only request location access from the people who actually need to share it.",
-              ],
-            },
-            {
-              title: "Booking and Scheduling Systems",
-              body: [
-                "Scheduled services depend on accurate availability. We build appointment booking with time-slot selection based on provider calendars, travel time and service duration, plus rescheduling and cancellation workflows with the rules your business sets, such as notice periods and fees.",
-              ],
-            },
-            {
-              title: "Payment Gateway Integration",
-              body: [
-                "Because on-demand services are delivered in the physical world, payments usually run through a payment gateway rather than app store billing. We integrate secure card payments, authorization holds, tips, refunds and cancellation fees, keep transaction records for every booking, and, for multi-provider platforms, handle provider payouts.",
-              ],
-              link: `Payment and other third-party connections are part of our [API development and integration services](${API}).`,
-            },
-            {
-              title: "Push Notifications and Communication",
-              body: [
-                "Notifications keep both sides informed without anyone needing to check the app: booking confirmations, provider assignment, arrival alerts, reminders before scheduled appointments and status changes. In-app chat or masked calling lets customers and providers coordinate without sharing personal phone numbers.",
-              ],
-            },
-            {
-              title: "Backend and API Development",
-              body: [
-                "The backend holds the platform together: the database of users, services, bookings and payments, the matching and dispatch logic, and the APIs the customer app, provider app and admin panel all use. We design it so that every app sees the same current status and the system can grow with more users, providers and locations.",
-              ],
-              link: `Learn more about our [mobile backend development services](${BACKEND}).`,
-            },
+          type: "table",
+          caption: "How an on-demand platform differs from other app types",
+          columns: ["", "Informational app", "E-commerce app", "On-demand app"],
+          rows: [
+            [
+              "What is sold",
+              "Nothing; content and contact",
+              "Products from inventory",
+              "A service performed by a provider",
+            ],
+            [
+              "Who is involved",
+              "Business and visitor",
+              "Store and shopper",
+              "Customer, provider and operations team",
+            ],
+            [
+              "Key constraint",
+              "Content freshness",
+              "Stock and shipping",
+              "Provider availability, location and time",
+            ],
+            [
+              "After the order",
+              "None",
+              "Fulfillment and shipping updates",
+              "Matching, live status, completion and payout",
+            ],
           ],
         },
       ],
@@ -175,323 +186,300 @@ export const onDemandLongform: LongformPage = {
     {
       id: "app-types",
       kicker: "App types",
-      heading: "Types of On-Demand Apps We Can Help Build",
+      heading: "Types of On-Demand Applications We Can Develop",
       tone: "cream",
       blocks: [
         {
           type: "p",
           lead: true,
-          text: "Each on-demand business model has its own workflow, user roles and priorities. These are the categories we can help you plan and build.",
+          text: "The model is shared, but each type has different operational requirements: timing, location, provider qualifications and how money moves.",
         },
         {
           type: "cards",
-          columns: 3,
+          columns: 2,
           items: [
             {
-              title: "On-Demand Food Delivery Apps",
+              title: "On-Demand Service Booking Apps",
               body: [
-                "Customers order from restaurants, restaurants prepare the food and couriers deliver it, with the platform usually earning a commission or delivery fee. The app has to keep three parties in sync while food is time-sensitive.",
+                "Appointment-style services where the key is matching a time slot to a qualified, available provider.",
               ],
               bullets: [
-                {
-                  label: "User roles:",
-                  text: "customers, restaurants, couriers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "restaurant discovery, digital menus, ordering, delivery coordination and live order updates",
-                },
-              ],
-              link: "See [food delivery app development](/industries/food-delivery-app-development).",
-            },
-            {
-              title: "On-Demand Grocery Delivery Apps",
-              body: [
-                "Stores or dark stores sell groceries for delivery or pickup. Larger baskets and changing stock mean substitutions and inventory accuracy matter as much as speed.",
-              ],
-              bullets: [
-                {
-                  label: "User roles:",
-                  text: "customers, store staff or pickers, drivers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "product catalogs, shopping carts, delivery slots, inventory integration and order tracking",
-                },
-              ],
-              link: "See [e-commerce app development](/industries/ecommerce-app-development).",
-            },
-            {
-              title: "On-Demand Home Services Apps",
-              body: [
-                "Customers book cleaning, plumbing, repairs or maintenance at home. Jobs vary in length and skill, so matching depends on qualifications, schedules and travel time, not just distance.",
-              ],
-              bullets: [
-                {
-                  label: "User roles:",
-                  text: "homeowners or tenants, service professionals, dispatchers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "service selection, job details and photos, scheduled booking, quotes, provider arrival updates and payment after completion",
-                },
+                { text: "Home, cleaning, repair and maintenance services" },
+                { text: "Beauty and personal services" },
+                { text: "Professional service bookings" },
               ],
             },
             {
-              title: "On-Demand Taxi and Transportation Apps",
+              title: "On-Demand Delivery Apps",
               body: [
-                "Riders request a trip and nearby drivers receive the request in real time. The model depends on fast matching, accurate location and fair, transparent fares.",
+                "Pickup and drop-off of goods, where speed, batching and proof of delivery drive the operation.",
               ],
               bullets: [
-                {
-                  label: "User roles:",
-                  text: "riders, drivers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "ride requests, driver availability, pickup location, live trip status, fare estimates and in-app payment",
-                },
+                { text: "Local, courier and parcel delivery" },
+                { text: "Grocery, restaurant and retail delivery" },
               ],
             },
             {
-              title: "On-Demand Healthcare Apps",
+              title: "On-Demand Transportation Apps",
               body: [
-                "Patients find providers and book visits, in person or remote. Health information brings privacy and regulatory requirements, such as HIPAA where it applies, which are reviewed with you during planning.",
+                "Moving people, with the strictest real-time demands on location, pickup and trip status.",
               ],
               bullets: [
-                {
-                  label: "User roles:",
-                  text: "patients, clinicians or care providers and practice administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "provider discovery, appointment scheduling, reminders and secure patient communication where appropriate",
-                },
-              ],
-              link: "See [healthcare app development](/industries/healthcare-app-development).",
-            },
-            {
-              title: "On-Demand Beauty and Wellness Apps",
-              body: [
-                "Customers book stylists, therapists or trainers at a salon, studio or at home. Professional profiles and portfolios play a big part in the customer's choice.",
-              ],
-              bullets: [
-                {
-                  label: "User roles:",
-                  text: "customers, beauty and wellness professionals, salon managers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "professional discovery, service menus, appointment booking, deposits and reminders",
-                },
+                { text: "Ride booking and trip scheduling" },
+                { text: "Vehicle and driver availability" },
+                { text: "Passenger and driver communication and trip status" },
               ],
             },
             {
-              title: "On-Demand Laundry Apps",
+              title: "On-Demand Home Service Apps",
               body: [
-                "Customers schedule a pickup, the laundry processes the order and a driver returns it. Each order passes through several stages, so clear status updates prevent support calls.",
+                "Technicians visiting homes, where skills, licensing, job duration and parts make assignment complex.",
               ],
               bullets: [
-                {
-                  label: "User roles:",
-                  text: "customers, laundry operators, pickup and delivery drivers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "pickup scheduling, service and garment selection, order status updates and delivery coordination",
-                },
+                { text: "Plumbing, electrical and home maintenance" },
+                { text: "Cleaning and household assistance" },
+                { text: "Technician scheduling and provider assignment" },
               ],
             },
             {
-              title: "On-Demand Logistics Apps",
+              title: "On-Demand Rental Applications",
               body: [
-                "Businesses or individuals request pickups and deliveries, and dispatchers assign them to drivers. Proof of delivery and accurate status updates are central to the service.",
+                "Short-term access to items or spaces, where inventory availability, deposits, pickup and return are central.",
               ],
               bullets: [
-                {
-                  label: "User roles:",
-                  text: "shippers, drivers, dispatchers and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "delivery requests, dispatch workflows, driver management, shipment status and proof of delivery",
-                },
+                { text: "Vehicle and equipment rentals" },
+                { text: "Property-related booking workflows" },
+                { text: "Availability and reservation management" },
               ],
-              link: "See [logistics app development](/industries/logistics-app-development).",
             },
             {
-              title: "On-Demand Rental Apps",
+              title: "On-Demand Professional Service Apps",
               body: [
-                "Customers rent equipment, vehicles or other items for a set period. Availability calendars, deposits and condition checks at handover and return protect both sides.",
+                "Expertise delivered in person or remotely, where credentials, session length and calendars matter.",
               ],
               bullets: [
-                {
-                  label: "User roles:",
-                  text: "renters, item owners or rental operators and administrators",
-                },
-                {
-                  label: "Features:",
-                  text: "item discovery, availability calendars, reservations, payments and deposits, and booking management",
-                },
+                { text: "Consultation, tutoring and coaching bookings" },
+                { text: "Freelance service marketplaces" },
+                { text: "Appointment-based professional services" },
+              ],
+            },
+            {
+              title: "On-Demand Multi-Vendor Marketplaces",
+              body: [
+                "Many independent providers or businesses on one platform, which adds onboarding, listings and commissions. See our [marketplace app development](/solutions/marketplace-app-development) solution for the marketplace side.",
+              ],
+              bullets: [
+                { text: "Vendor onboarding and service listings" },
+                { text: "Commission management" },
+                { text: "Customer-provider matching" },
+              ],
+            },
+            {
+              title: "On-Demand Healthcare and Wellness Applications",
+              body: [
+                "Booking and coordinating care or wellness services. Healthcare adds privacy and clinical requirements covered on our [healthcare app development](/industries/healthcare-app-development) page.",
+              ],
+              bullets: [
+                { text: "Appointment scheduling and provider discovery" },
+                { text: "Virtual consultation workflows where appropriate" },
+                { text: "Service coordination" },
               ],
             },
           ],
-        },
-        {
-          type: "p",
-          text: "In every category, a custom app supports the workflow you already run, or the one you plan to run, instead of fitting your operation to a template. If customers choose between independent sellers or providers rather than being matched with one, [marketplace app development](/solutions/marketplace-app-development) may suit your model better.",
         },
       ],
     },
     {
       id: "features",
       kicker: "Features",
-      heading: "Essential Features of an On-Demand Mobile App",
+      heading: "Essential Features of an On-Demand Application",
       tone: "white",
-      aside: img(
-        "on-demand-grocery-delivery-order",
-        "Paper grocery bags spilling fresh vegetables onto a table, ready for an on-demand grocery delivery",
-      ),
       blocks: [
         {
           type: "p",
           lead: true,
-          text: "Features are best planned by user role, because each side of the platform does a different job. A typical on-demand platform includes:",
+          text: "An on-demand platform is really three products. Each participant needs different tools.",
         },
         {
           type: "cards",
           columns: 3,
           items: [
             {
-              title: "Customer features",
-              body: [
-                "Everything a customer needs to request, pay and follow up.",
-              ],
+              title: "Customer Application Features",
+              body: ["Request, follow and pay for a service."],
               bullets: [
-                { text: "Account registration and login" },
-                { text: "Profile management" },
-                { text: "Service or product discovery" },
-                { text: "Search and filters" },
-                { text: "Booking and order placement" },
-                { text: "Secure payment options" },
-                { text: "Booking and order history" },
-                { text: "Notifications" },
-                { text: "Ratings and reviews, where appropriate" },
-                { text: "Customer support" },
+                { text: "Registration, secure login and profile" },
+                { text: "Service categories, search and filters" },
+                { text: "Provider profiles" },
+                { text: "Location and saved addresses" },
+                { text: "Instant and scheduled booking" },
+                { text: "Price estimates where supported" },
+                { text: "Booking confirmation and real-time status" },
+                { text: "Live tracking where relevant" },
+                { text: "In-app communication" },
+                { text: "Secure payments and booking history" },
+                { text: "Ratings and reviews" },
+                { text: "Support, cancellation and refund requests" },
+                { text: "Push notifications" },
               ],
             },
             {
-              title: "Service provider features",
-              body: [
-                "Tools that help providers manage their work in the field.",
-              ],
+              title: "Service Provider Application Features",
+              body: ["Get work, do it and get paid."],
               bullets: [
-                { text: "Provider registration" },
-                { text: "Profile and service management" },
-                { text: "Availability settings" },
-                { text: "Booking and request management" },
-                { text: "Job acceptance and rejection" },
-                { text: "Status updates" },
-                { text: "Earnings and transaction history, where relevant" },
-                { text: "Notifications" },
+                { text: "Provider registration and profile" },
+                { text: "Service, availability and service-area settings" },
+                { text: "Identity or document verification where required" },
+                { text: "Incoming requests with accept and reject" },
+                { text: "Job management, schedule and calendar" },
+                { text: "Navigation and location sharing where appropriate" },
+                { text: "Job status updates" },
+                { text: "Customer communication" },
+                { text: "Earnings dashboard and payout history" },
+                { text: "Ratings and performance information" },
               ],
             },
             {
-              title: "Admin features",
-              body: [
-                "Controls that let your team run and improve the platform.",
-              ],
+              title: "Admin and Operations Dashboard Features",
+              body: ["Run and control the marketplace."],
               bullets: [
                 { text: "Customer and provider management" },
-                { text: "Service category management" },
-                { text: "Booking and order monitoring" },
-                { text: "Payment and transaction oversight" },
-                { text: "Commission configuration, where applicable" },
-                { text: "Reports and analytics" },
-                { text: "Content and platform settings" },
-                { text: "Support and dispute management" },
+                { text: "Vendor and provider approval workflows" },
+                { text: "Service and category management" },
+                { text: "Booking monitoring and dispatch controls" },
+                { text: "Provider availability monitoring" },
+                { text: "Pricing and commission configuration" },
+                { text: "Payment, payout, refund and dispute management" },
+                { text: "Promotions and discounts" },
+                { text: "Support management" },
+                { text: "Analytics and reports" },
+                { text: "Role-based access control and audit logs" },
               ],
             },
           ],
         },
         {
           type: "p",
-          text: "The final feature set depends on your business model and operational requirements. A single-business service company may not need provider payouts or commissions, while a multi-provider platform does. If you want to test demand before building every feature, start with a focused first release through [startup MVP development](/solutions/mvp-development).",
+          text: `All three must work through one shared backend. When a provider accepts a job, the customer, the provider and operations must see the same status at the same moment, and the same rules for pricing, permissions and payments must apply everywhere. Separate systems that sync later are where double bookings, lost jobs and payment mismatches come from. That backend is the core of our [mobile backend development](${BACKEND}) work.`,
         },
       ],
     },
     {
-      id: "process",
-      kicker: "Process",
-      heading: "Our On-Demand App Development Process",
-      tone: "dark",
+      id: "how-it-works",
+      kicker: "Lifecycle",
+      heading: "How an On-Demand App Works",
+      tone: "cream",
       blocks: [
         {
           type: "p",
           lead: true,
-          text: "Building three connected applications needs a process that keeps every side in step. These are the stages we follow, adapted to the size of each project.",
+          text: "Every request moves through a defined set of states. Each step below changes that state and notifies the right people.",
         },
         {
           type: "steps",
           items: [
             {
-              title: "Business Discovery and Requirements Analysis",
-              body: "We learn how your service works today, who your customers and providers are, and what the platform must achieve.",
-              output: "Documented business goals and requirements",
+              title: "Customer discovers a service",
+              body: "Browsing categories, searching or reopening a past booking.",
+              output: "Service selected",
             },
             {
-              title: "Business Model and User Journey Planning",
-              body: "We map every status a booking or order moves through, from request to payment, including cancellations, no-shows and disputes, for each user role.",
-              output: "User journeys and a booking or order lifecycle",
+              title: "Customer provides details",
+              body: "Address, time, job description, photos or items.",
+              output: "Request drafted",
             },
             {
-              title: "UI/UX Design and Interactive Prototyping",
-              body: "We design the customer app, provider app and admin panel side by side, so every status change has a matching screen on each side.",
-              output: "Approved designs and clickable prototypes",
+              title: "Platform checks availability and eligibility",
+              body: "Service area, time slots, provider supply and any requirements.",
+              output: "Request is serviceable",
             },
             {
-              title: "Mobile App Architecture and Technology Planning",
-              body: "We choose native or cross-platform development, plan the backend, real-time and location approach, and select payment and messaging providers.",
-              output: "Architecture and technology plan",
+              title: "Pricing is calculated or displayed",
+              body: "Fixed, estimated or quoted pricing according to your model.",
+              output: "Price shown",
             },
             {
-              title: "Frontend and Backend Development",
-              body: "We build the apps, the admin panel and the backend in iterations, with builds you can install and review as features are completed.",
-              output: "Working apps and admin panel",
+              title: "Customer submits the request or booking",
+              body: "Payment method checked or authorized where your model requires.",
+              output: "Status: requested",
             },
             {
-              title: "API and Third-Party Integrations",
-              body: "We connect payment gateways, maps and location services, push notifications, SMS and any existing business systems the platform depends on.",
-              output: "Integrated, end-to-end workflows",
+              title: "Platform identifies eligible providers",
+              body: "Matching rules filter by location, skills, availability and schedule.",
+              output: "Candidate providers",
             },
             {
-              title: "Quality Assurance and Functional Testing",
-              body: "We test complete journeys across all three apps on real devices, including payments in test mode, background location and edge cases such as cancellations.",
-              output: "A tested release candidate",
+              title: "Provider accepts or operations assigns",
+              body: "Offer to one or several providers, or manual assignment by staff.",
+              output: "Status: assigned",
             },
             {
-              title: "Deployment and App Store Submission Support",
-              body: "We deploy the backend and admin panel, prepare store listings and privacy disclosures, and support App Store and Google Play submission and review.",
-              output: "Live platform and submitted apps",
+              title: "Customer receives confirmation and updates",
+              body: "Provider details, arrival time and live status.",
+              output: "Status: en route or scheduled",
             },
             {
-              title: "Post-Launch Maintenance and Improvements",
-              body: "We monitor performance and errors, fix issues, keep up with OS and store changes, and add features based on how customers and providers use the platform.",
-              output: "An ongoing improvement plan",
+              title: "Service is performed or order fulfilled",
+              body: "Provider updates progress and records completion or proof of delivery.",
+              output: "Status: completed",
+            },
+            {
+              title: "Payment is completed or reconciled",
+              body: "Charge captured, adjustments or tips applied, provider earnings recorded.",
+              output: "Status: paid",
+            },
+            {
+              title: "Feedback and support",
+              body: "Ratings, issue reports and refund requests.",
+              output: "Status: closed",
             },
           ],
         },
         {
-          type: "p",
-          text: "Timelines depend on scope, and store approval is decided by Apple and Google, so we plan milestones with you rather than promising fixed dates. Read more in our [app development process guide](/resources/app-development-process).",
+          type: "image",
+          photo: img(
+            "on-demand-booking-status-lifecycle-diagram",
+            "Diagram of on-demand booking states: requested, assigned, en route or scheduled, in progress, completed and paid, with exception paths for no provider found, provider declines and the job is re-offered, customer or provider cancels with a fee or refund under policy, delays notify the customer, disputes go to support review, and failed payments are retried or flagged for operations",
+            1600,
+            900,
+          ),
+          caption:
+            "Booking states and the exception paths every on-demand platform needs to handle.",
+        },
+        {
+          type: "table",
+          caption: "Handling the cases that go wrong",
+          columns: ["Situation", "What the platform should do"],
+          rows: [
+            [
+              "Customer cancels",
+              "Apply your cancellation policy automatically: free before a cutoff, a fee after it where permitted, and release or refund the payment.",
+            ],
+            [
+              "Provider rejects or does not respond",
+              "Re-offer to the next eligible provider after a timeout, and alert operations if no one accepts.",
+            ],
+            [
+              "Delayed fulfillment",
+              "Update the arrival time, notify the customer and give operations a view of jobs at risk.",
+            ],
+            [
+              "Refunds",
+              "Full or partial refunds from the dashboard, with the reason recorded and provider earnings adjusted.",
+            ],
+            [
+              "Failed payment",
+              "Retry or ask for another payment method; do not mark the job paid, and flag it for operations.",
+            ],
+          ],
         },
       ],
     },
     {
-      id: "technology",
-      kicker: "Technology",
-      heading: "Technology Stack for On-Demand Applications",
-      tone: "cream",
+      id: "real-time-dispatch",
+      kicker: "Real time",
+      heading: "Real-Time Features and Intelligent Dispatch",
+      tone: "white",
       aside: img(
         "on-demand-ride-driver-navigation",
         "Driver steering a car with a smartphone navigation app mounted on the dashboard",
@@ -500,80 +488,422 @@ export const onDemandLongform: LongformPage = {
         {
           type: "p",
           lead: true,
-          text: "There is no single correct stack for an on-demand platform. We choose technologies based on your platforms, real-time requirements, integrations and the team that will maintain the product.",
+          text: "Real-time features keep customers, providers and operations looking at the same picture.",
         },
         {
-          type: "table",
-          caption: "Technology options for on-demand applications",
-          columns: ["Layer", "Options we work with", "What drives the choice"],
-          rows: [
-            [
-              `[Native iOS](${DEV}/ios-app-development)`,
-              "Swift, SwiftUI, Core Location",
-              "Best iOS performance and full access to background location and platform features",
-            ],
-            [
-              `[Native Android](${DEV}/android-app-development)`,
-              "Kotlin, Jetpack Compose, Fused Location Provider",
-              "Customers or provider fleets that mainly use Android devices",
-            ],
-            [
-              `[Flutter](${DEV}/flutter-app-development)`,
-              "Dart, one codebase for iOS and Android",
-              "Customer and provider apps on both platforms with a consistent custom design",
-            ],
-            [
-              `[React Native](${DEV}/react-native-app-development)`,
-              "JavaScript or TypeScript, one codebase",
-              "Teams that also use React for the web admin panel",
-            ],
-            [
-              `[Backend](${BACKEND})`,
-              "[Node.js](/technologies/nodejs-development), [Python](/technologies/python-development)",
-              "Dispatch logic, business rules and the APIs every app uses",
-            ],
-            [
-              "Databases",
-              "PostgreSQL with PostGIS, Redis, [Firebase](/technologies/firebase-development) Firestore",
-              "Location queries, fast status updates and real-time sync",
-            ],
-            [
-              `[APIs and real time](${API})`,
-              "REST APIs, WebSockets",
-              "Live tracking and instant status changes across all three apps",
-            ],
-            [
-              "Cloud infrastructure",
-              "[AWS](/technologies/aws-development) or Google Cloud",
-              "Hosting, scaling and existing company accounts",
-            ],
-            [
-              "Maps and location",
-              "Google Maps Platform, Mapbox",
-              "Map display, geocoding, routing and pricing",
-            ],
-            [
-              "Payments",
-              "Stripe Connect, Adyen for Platforms",
-              "Card payments, refunds and payouts to providers",
-            ],
-            [
-              "Notifications and messaging",
-              "Firebase Cloud Messaging, APNs, Twilio",
-              "Push alerts, SMS and masked calling",
-            ],
+          type: "list",
+          columns: 2,
+          items: [
+            {
+              label: "Availability updates.",
+              text: "Providers go online, offline or busy.",
+            },
+            {
+              label: "Location updates.",
+              text: "Provider position while on a job, where relevant.",
+            },
+            {
+              label: "Job assignment.",
+              text: "Offers that appear instantly and expire.",
+            },
+            {
+              label: "Status synchronization.",
+              text: "One booking state across all apps.",
+            },
+            {
+              label: "Live tracking.",
+              text: "Where it helps the customer, such as deliveries and rides.",
+            },
+            {
+              label: "Push notifications and messaging.",
+              text: "Updates and in-app chat without sharing phone numbers.",
+            },
+            {
+              label: "Dispatch management.",
+              text: "A live operations board with manual override.",
+            },
+            {
+              label: "Service area and distance rules.",
+              text: "Zones, radius limits and travel-time rules.",
+            },
+          ],
+        },
+        {
+          type: "cards",
+          columns: 3,
+          items: [
+            {
+              title: "Proximity",
+              body: ["Distance or travel time to the job."],
+            },
+            {
+              title: "Availability",
+              body: ["Online status, current workload and shift."],
+            },
+            {
+              title: "Skills and eligibility",
+              body: ["Qualifications, licenses, vehicle type or equipment."],
+            },
+            {
+              title: "Service category",
+              body: ["Which services each provider offers."],
+            },
+            {
+              title: "Scheduling constraints",
+              body: [
+                "Existing bookings, job duration and travel between jobs.",
+              ],
+            },
+            {
+              title: "Business rules",
+              body: [
+                "Preferred providers, fairness, ratings or priority customers.",
+              ],
+            },
           ],
         },
         {
           type: "p",
-          text: `Need the same app on iOS and Android without two codebases? See our [cross-platform app development services](${DEV}/cross-platform-app-development).`,
+          text: "The closest provider is not always the right one. A nearer technician may lack the right license, a nearer driver may be finishing another trip, and sending every job to the same top-rated provider leaves others idle. Dispatch can be automatic assignment, an offer broadcast to several providers, manual assignment by staff or a mix, and the rules should reflect how your business actually operates. We usually start simple and refine rules with real data.",
         },
       ],
     },
     {
-      id: "why-clickmasters",
-      kicker: "Why ClickMasters",
-      heading: "Why Choose ClickMasters for On-Demand App Development?",
+      id: "payments",
+      kicker: "Payments",
+      heading: "Payment Integration and Marketplace Management",
+      tone: "cream",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "On-demand payments have two halves: collecting money from customers and settling earnings with providers. They happen at different times and need to be reconciled.",
+        },
+        {
+          type: "image",
+          photo: img(
+            "on-demand-payment-and-payout-flow-diagram",
+            "Diagram of on-demand payment flow: the customer pays through a payment provider with authorization at booking and capture on completion, the platform deducts its commission, provider earnings are recorded in a ledger and paid out on a schedule, and refunds, cancellation fees, disputes and reconciliation are managed from the admin dashboard",
+            1600,
+            900,
+          ),
+          caption:
+            "Collecting customer payments and settling provider earnings are separate flows, linked by a ledger.",
+        },
+        {
+          type: "list",
+          columns: 2,
+          items: [
+            {
+              label: "Secure online and card payments.",
+              text: "Through a payment provider's SDK, so card data does not touch your servers.",
+            },
+            {
+              label: "Digital wallets.",
+              text: "Apple Pay and Google Pay where the provider and market support them.",
+            },
+            {
+              label: "Authorization and capture.",
+              text: "Hold the amount at booking and charge on completion; authorizations expire, so long-scheduled bookings may need to authorize closer to the date.",
+            },
+            {
+              label: "Refunds and cancellation charges.",
+              text: "Automated under your policy, where permitted.",
+            },
+            {
+              label: "Platform commissions.",
+              text: "Fixed or percentage fees, configurable by category or provider.",
+            },
+            {
+              label: "Provider payouts.",
+              text: "Scheduled or on-request transfers, with onboarding and identity checks handled by the payment provider.",
+            },
+            {
+              label: "Transaction history and reconciliation.",
+              text: "Matching every booking to its charges, fees, refunds and payouts.",
+            },
+            {
+              label: "Dispute handling.",
+              text: "Evidence such as timestamps and proof of delivery, gathered from the job record.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "Marketplace payment products such as Stripe Connect, PayPal or Adyen for Platforms are integration options, subject to availability in your market, your business's eligibility and each provider's approval and terms. Because the service is delivered in the physical world, these apps generally use a payment provider rather than Apple or Google in-app purchase. We do not guarantee provider approval or regulatory compliance; questions such as money transmission, tax reporting and how providers are classified belong with your payment provider and counsel.",
+        },
+        {
+          type: "cta",
+          text: "Planning a multi-provider platform? Launch your on-demand marketplace with a clear plan for matching and payouts.",
+        },
+      ],
+    },
+    {
+      id: "technology",
+      kicker: "Technology",
+      heading: "Technologies Used for On-Demand App Development",
+      tone: "white",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "Each technology category does a specific job in an on-demand platform. Specific tools are chosen per project.",
+        },
+        {
+          type: "table",
+          caption: "Technology categories for on-demand applications",
+          columns: ["Category", "Options", "Purpose"],
+          rows: [
+            [
+              "iOS",
+              `[Swift and SwiftUI](${DEV}/ios-app-development)`,
+              "Customer and provider apps with background location and notifications",
+            ],
+            [
+              "Android",
+              `[Kotlin](${DEV}/android-app-development)`,
+              "Provider apps on a wide range of devices",
+            ],
+            [
+              "Cross-platform",
+              `[Flutter](${DEV}/flutter-app-development) or [React Native](${DEV}/react-native-app-development)`,
+              "Customer and provider apps from one codebase",
+            ],
+            [
+              "Backend",
+              "[Node.js](/technologies/nodejs-development), [Python](/technologies/python-development) or other suitable frameworks",
+              "Bookings, matching, pricing and payments logic",
+            ],
+            [
+              "APIs",
+              "REST or GraphQL where appropriate",
+              "One contract shared by all three apps",
+            ],
+            [
+              "Databases",
+              "Relational database with geospatial support, in-memory cache",
+              "Bookings, ledgers and location queries",
+            ],
+            [
+              "Cloud infrastructure",
+              "[AWS](/technologies/aws-development) or another cloud provider",
+              "Scaling for peaks and new cities",
+            ],
+            [
+              "Real-time communication",
+              "WebSockets, [Firebase](/technologies/firebase-development) where it fits",
+              "Live status, offers and chat",
+            ],
+            [
+              "Push notifications",
+              "Apple Push Notification service, Firebase Cloud Messaging",
+              "Booking updates and job offers",
+            ],
+            [
+              "Maps and routing",
+              "Google Maps Platform, Mapbox or similar",
+              "Addresses, distances, routes and arrival times",
+            ],
+            [
+              "Payments",
+              "Marketplace payment providers",
+              "Charges, payouts and refunds",
+            ],
+            [
+              "Analytics and monitoring",
+              "Product analytics, crash reporting, logs and alerts",
+              "Operations visibility and fast incident response",
+            ],
+          ],
+        },
+        {
+          type: "list",
+          columns: 2,
+          items: [
+            {
+              label: "Modular backend.",
+              text: "Clear modules for bookings, dispatch, payments and users inside one deployable app to start.",
+            },
+            {
+              label: "Role-based access.",
+              text: "Customer, provider and staff permissions enforced on the server.",
+            },
+            {
+              label: "API-driven communication.",
+              text: "Every app talks to the same documented APIs.",
+            },
+            {
+              label: "Real-time events.",
+              text: "Status changes published once and delivered to everyone who needs them.",
+            },
+            {
+              label: "Scalable data management.",
+              text: "Indexes, caching and archiving planned for growth.",
+            },
+            {
+              label: "Monitoring and recovery.",
+              text: "Alerts, retries and safe recovery when an integration fails.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: `We do not default to microservices. A well-structured modular backend serves most launches; splitting into services makes sense when scale or team size requires it. Our [API development and integration](${API}) work connects maps, payments and other providers.`,
+        },
+      ],
+    },
+    {
+      id: "security-reliability",
+      kicker: "Security",
+      heading: "Security, Privacy and Reliability",
+      tone: "dark",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "On-demand platforms handle addresses, live locations, identity documents and payments. Security and reliability are part of the design, not an add-on.",
+        },
+        {
+          type: "list",
+          columns: 2,
+          items: [
+            {
+              label: "Secure authentication.",
+              text: "Strong sign-in and session management.",
+            },
+            {
+              label: "Role-based permissions.",
+              text: "Enforced on the backend, never only in the app.",
+            },
+            {
+              label: "Secure API communication.",
+              text: "Encryption in transit and at rest.",
+            },
+            {
+              label: "Payment data handling.",
+              text: "Card data handled by the payment provider, not stored by you.",
+            },
+            {
+              label: "Provider verification.",
+              text: "Identity or document checks where your service requires them.",
+            },
+            {
+              label: "Secure document storage.",
+              text: "Restricted access and retention limits for uploaded documents.",
+            },
+            {
+              label: "Location permissions.",
+              text: "Collected only when the service needs it, with clear consent.",
+            },
+            {
+              label: "Data minimization.",
+              text: "Collect and keep only what the service needs.",
+            },
+            {
+              label: "Audit logs.",
+              text: "Who changed bookings, prices, payouts and permissions.",
+            },
+            {
+              label: "Backup, monitoring and incidents.",
+              text: "Backups, alerts and a plan for outages.",
+            },
+            {
+              label: "Security testing.",
+              text: `Application security checks as part of [mobile app testing](${TESTING}).`,
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "Location should match the service: a provider's location is typically needed only while they are on shift or on a job, and a customer's only to set an address or show tracking. Both iOS and Android require clear justification for background location, and Google Play requires a declaration for it.",
+        },
+        {
+          type: "p",
+          text: "Reliability means booking states that cannot contradict each other, payment records that reconcile with every booking and authorization checks on every backend request, so one user can never see or change another's job. Obligations such as PCI DSS scope, privacy laws and local service regulations depend on your business, payment model, data and markets; we build the controls you and your advisers define and do not claim blanket compliance.",
+        },
+      ],
+    },
+    {
+      id: "process",
+      kicker: "Process",
+      heading: "Our On-Demand App Development Process",
+      tone: "cream",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "We plan the product around your actual business model before writing code: who the providers are, how jobs are priced and assigned, and how money moves.",
+        },
+        {
+          type: "steps",
+          items: [
+            {
+              title: "Business Model Discovery and Requirements",
+              body: "Services, markets, pricing, commissions and how you plan to grow.",
+              output: "Business and product brief",
+            },
+            {
+              title: "Customer and Provider Workflow Planning",
+              body: "Map each journey, booking state and exception for every role.",
+              output: "Workflow and state map",
+            },
+            {
+              title: "MVP Feature Prioritization",
+              body: "Decide what the first release needs to validate the model.",
+              output: "MVP scope",
+            },
+            {
+              title: "UX/UI Design and Prototyping",
+              body: "Design the customer app, provider app and dashboard, and test prototypes.",
+              output: "Approved designs",
+            },
+            {
+              title: "Technical Architecture and API Planning",
+              body: "Backend structure, data model, APIs and integrations.",
+              output: "Architecture and API plan",
+            },
+            {
+              title: "Customer and Provider App Development",
+              body: "Build both apps in short iterations with testable builds.",
+              output: "Working app builds",
+            },
+            {
+              title: "Admin Dashboard Development",
+              body: "Operations tools for dispatch, providers, payments and support.",
+              output: "Operations dashboard",
+            },
+            {
+              title: "Payment, Maps and Third-Party Integrations",
+              body: "Connect payment, payout, maps, messaging and notification providers.",
+              output: "Integrated platform",
+            },
+            {
+              title: "Quality Assurance and Security Testing",
+              body: "Test full booking lifecycles, exceptions, payments, location and security.",
+              output: "Tested release candidate",
+            },
+            {
+              title: "Deployment and Launch Preparation",
+              body: "Store submissions, production setup, monitoring and provider onboarding support.",
+              output: "Live platform",
+            },
+            {
+              title: "Maintenance and Continuous Improvement",
+              body: "Monitor, fix, update and refine dispatch and pricing with real data.",
+              output: "Improvement roadmap",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "Timelines depend on scope, so we agree on milestones after discovery. Read more in our [app development process guide](/resources/app-development-process).",
+        },
+      ],
+    },
+    {
+      id: "industries",
+      kicker: "Industries",
+      heading: "On-Demand App Development for Different Industries",
       tone: "white",
       aside: img(
         "on-demand-home-cleaning-service",
@@ -583,152 +913,255 @@ export const onDemandLongform: LongformPage = {
         {
           type: "p",
           lead: true,
-          text: "An on-demand platform succeeds when customers, providers and your operations team can all rely on it. This is how we approach that.",
+          text: "The same on-demand model adapts to many sectors, but workflows, rules and integrations change with each one.",
         },
         {
           type: "list",
+          columns: 1,
           items: [
             {
-              label: "Business-focused application planning.",
-              text: "We start from your operation: how jobs are assigned, priced, completed and paid, before choosing any technology.",
+              label: "Food delivery.",
+              text: "Restaurant order flows, prep times and courier handoff on our [food delivery app development](/industries/food-delivery-app-development) page.",
             },
             {
-              label: "Custom functionality based on operational needs.",
-              text: `Dispatch rules, cancellation policies and payout models are built to match your business, through [custom mobile app development](${DEV}/custom-app-development) rather than a template.`,
+              label: "Logistics and courier services.",
+              text: "Route planning, proof of delivery and fleet operations under [logistics app development](/industries/logistics-app-development).",
             },
             {
-              label: "Customer and service provider experience.",
-              text: "Both apps are designed together, so customers get clear, fast booking and providers get a dependable tool for their working day.",
+              label: "Healthcare appointments and services.",
+              text: "Scheduling and care coordination with healthcare privacy requirements in [healthcare app development](/industries/healthcare-app-development).",
             },
             {
-              label: "Backend and API architecture.",
-              text: "A shared backend keeps every app on the same, current status and is planned for more users, providers and locations.",
+              label: "Home service booking.",
+              text: "Technician skills, job duration, quotes and parts, as described in the app types above.",
             },
             {
-              label: "Integration planning.",
-              text: "Payment gateways, maps, messaging and your existing business software are planned at the start, not added at the end.",
+              label: "Fitness and personal training.",
+              text: "Trainer sessions, classes and memberships in [fitness app development](/industries/fitness-app-development).",
             },
             {
-              label: "Quality assurance.",
-              text: `Complete journeys are tested across customer, provider and admin apps on real devices. See our [mobile app testing services](${TESTING}).`,
+              label: "Vehicle rental and transportation.",
+              text: "Car rental and transfer bookings are covered in [travel app development](/industries/travel-app-development).",
             },
             {
-              label: "Long-term maintenance considerations.",
-              text: "We plan for OS updates, store requirements and new features after launch, and you own the code, accounts and infrastructure.",
+              label: "Real estate services.",
+              text: "Showing requests and property service bookings in [real estate app development](/industries/real-estate-app-development).",
             },
           ],
+        },
+        {
+          type: "p",
+          text: "Browse every sector in [mobile app development for different industries](/industries).",
         },
       ],
     },
     {
-      id: "related-services",
-      kicker: "Related services",
-      heading: "Related Mobile App Development Services",
+      id: "mvp-vs-full-scale",
+      kicker: "MVP",
+      heading: "MVP vs. Full-Scale On-Demand Application",
       tone: "cream",
       blocks: [
         {
           type: "p",
           lead: true,
-          text: `An on-demand platform draws on several of our [mobile app development services](${DEV}). These are the ones most projects rely on.`,
+          text: "Most on-demand businesses benefit from a focused first release that proves customers will book and providers will accept, before investing in automation and scale.",
         },
         {
-          type: "cards",
-          columns: 3,
-          items: [
-            {
-              title: "Platform development",
-              body: [
-                "Provider apps often need deep background location and device access, which can favor native builds. Customer apps may share code across platforms.",
-              ],
-              link: `Explore [iOS](${DEV}/ios-app-development) and [Android app development](${DEV}/android-app-development).`,
-            },
-            {
-              title: "Cross-platform frameworks",
-              body: [
-                "Flutter and React Native let one team ship customer and provider apps on iOS and Android from shared code, when the feature set allows.",
-              ],
-              link: `Explore [Flutter](${DEV}/flutter-app-development) and [React Native app development](${DEV}/react-native-app-development).`,
-            },
-            {
-              title: "UI/UX design",
-              body: [
-                "Three interfaces for three audiences, designed so every booking status reads the same way to customers, providers and admins.",
-              ],
-              link: `Explore [mobile app UI/UX design](${DESIGN}).`,
-            },
-            {
-              title: "Backend development",
-              body: [
-                "Matching, scheduling, pricing and payment logic live on the server, where they can change without an app update.",
-              ],
-              link: `Explore [mobile backend development](${BACKEND}).`,
-            },
-            {
-              title: "API development and integration",
-              body: [
-                "APIs connect the three apps to the backend and the backend to payment, map, messaging and business systems.",
-              ],
-              link: `Explore [API development and integration](${API}).`,
-            },
-            {
-              title: "Testing and QA",
-              body: [
-                "Multi-role journeys, payments and location features need testing across devices and network conditions before launch.",
-              ],
-              link: `Explore [mobile app testing and QA](${TESTING}).`,
-            },
+          type: "table",
+          caption: "A typical MVP and what can follow",
+          columns: ["MVP capabilities", "Later-phase capabilities"],
+          rows: [
+            ["Customer registration", "Advanced dispatch automation"],
+            ["Service discovery", "Multi-city support"],
+            ["Basic booking", "Advanced analytics"],
+            [
+              "Provider onboarding and acceptance",
+              "Loyalty and referral programs",
+            ],
+            ["Booking status updates", "More complex pricing models"],
+            [
+              "Basic payment integration",
+              "Advanced provider performance tools",
+            ],
+            ["Admin management", "Additional payment methods"],
+            [
+              "Basic notifications",
+              "AI-assisted recommendations where justified",
+            ],
           ],
+        },
+        {
+          type: "p",
+          text: "What goes first depends on what customers need, how providers work, what you need to validate and your budget. A business with existing providers may need dispatch tools early; a new marketplace may need provider onboarding most. See [startup MVP development](/solutions/mvp-development) for how we scope a first release, and [AI-powered mobile applications](/solutions/ai-mobile-app-development) for when AI features are worth adding.",
         },
       ],
     },
     {
-      id: "related-solutions",
-      kicker: "Related solutions",
-      heading: "Related Business App Solutions",
+      id: "why-clickmasters",
+      kicker: "Why ClickMasters",
+      heading: "Why Choose ClickMasters for On-Demand App Development?",
       tone: "white",
+      aside: img(
+        "on-demand-grocery-delivery-order",
+        "Paper grocery bags spilling fresh vegetables onto a table, ready for an on-demand grocery delivery",
+      ),
       blocks: [
         {
           type: "p",
           lead: true,
-          text: "On-demand apps often overlap with other business models. These solutions cover the related cases in more detail:",
+          text: "We build on-demand platforms around your operations, so the software supports how your business actually runs.",
+        },
+        {
+          type: "cards",
+          columns: 2,
+          items: [
+            {
+              title: "Custom application planning",
+              body: [
+                "Workflows, states and rules defined before design starts.",
+              ],
+              link: `See [custom mobile app development](${DEV}/custom-app-development).`,
+            },
+            {
+              title: "Customer and provider experiences",
+              body: ["Separate, focused apps for each side of the platform."],
+              link: `See [mobile app UI/UX design](${DESIGN}).`,
+            },
+            {
+              title: "Cross-platform options",
+              body: ["Native or one shared codebase, chosen for your needs."],
+              link: `See [cross-platform app development](${DEV}/cross-platform-app-development).`,
+            },
+            {
+              title: "Marketplace workflow engineering",
+              body: [
+                "Booking states, dispatch, commissions and payouts done right.",
+              ],
+              link: `See [mobile backend development](${BACKEND}).`,
+            },
+            {
+              title: "Quality assurance",
+              body: [
+                "Full lifecycle, exception and payment testing before launch.",
+              ],
+              link: `See [mobile app testing](${TESTING}).`,
+            },
+            {
+              title: "Ongoing maintenance and support",
+              body: ["Monitoring, updates and new features after launch."],
+              link: `See [app maintenance and support](${MAINTENANCE}).`,
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "Every project starts with an NDA, a reply within 24 hours and full ownership of your code and app store accounts. Larger organizations adding on-demand services to existing operations can also see [enterprise app development](/solutions/enterprise-app-development).",
+        },
+      ],
+    },
+    {
+      id: "cost",
+      kicker: "Cost",
+      heading: "On-Demand App Development Cost",
+      tone: "cream",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "There is no fixed price for an on-demand app. A simple booking app for one business with its own staff is a very different project from a multi-vendor, real-time marketplace with automated dispatch and payouts. These factors drive the estimate:",
         },
         {
           type: "list",
           columns: 2,
           items: [
             {
-              label: "Startup MVP.",
-              text: "Launching a new on-demand idea? An [MVP for startups](/solutions/mvp-development) tests demand in one area or category before the full platform is built.",
+              label: "Business model complexity.",
+              text: "Single business or multi-vendor marketplace.",
             },
             {
-              label: "Marketplaces.",
-              text: "When customers browse and choose independent providers or sellers, see [marketplace app development](/solutions/marketplace-app-development).",
+              label: "Number of roles.",
+              text: "Customers, providers, vendors, dispatchers and admins.",
             },
             {
-              label: "Enterprise.",
-              text: "Field service and delivery apps for larger organizations connect with internal systems through [enterprise app development](/solutions/enterprise-app-development).",
+              label: "Customer and provider apps.",
+              text: "Features and depth for each side.",
             },
             {
-              label: "E-commerce.",
-              text: "Product delivery businesses can combine on-demand fulfillment with [e-commerce app development](/industries/ecommerce-app-development).",
+              label: "Admin dashboard.",
+              text: "Operations, finance and support tools.",
             },
             {
-              label: "AI features.",
-              text: "Smarter recommendations, demand forecasting or support automation can be added through [AI-powered mobile apps](/solutions/ai-mobile-app-development).",
+              label: "Booking and scheduling.",
+              text: "Instant, scheduled, recurring or all three.",
             },
             {
-              label: "Internal operations.",
-              text: "Dispatchers and field teams may need their own tools, covered by [custom business app development](/solutions/business-app-development).",
+              label: "Dispatch and matching.",
+              text: "Manual, broadcast or automated rules.",
             },
             {
-              label: "SaaS.",
-              text: "If you plan to license your platform to other service businesses, see [SaaS app development](/solutions/saas-app-development).",
+              label: "Real-time location and tracking.",
+              text: "Background location and live maps.",
+            },
+            {
+              label: "Payments and payouts.",
+              text: "Holds, commissions, refunds and settlements.",
+            },
+            {
+              label: "Third-party APIs.",
+              text: "Maps, messaging, verification and others.",
+            },
+            {
+              label: "Number of platforms.",
+              text: "iOS, Android, web; native or cross-platform.",
+            },
+            {
+              label: "Security and testing.",
+              text: "Lifecycle, payment and security testing.",
+            },
+            {
+              label: "Maintenance and infrastructure.",
+              text: "Hosting, monitoring and ongoing updates.",
             },
           ],
         },
         {
           type: "p",
-          text: "Or browse all our [mobile app development solutions](/solutions) for startups and growing businesses.",
+          text: "Request a project-specific estimate through our [contact page](/contact), or read our [app development cost guide](/cost-pricing) for the general drivers.",
+        },
+      ],
+    },
+    {
+      id: "related-solutions",
+      kicker: "Related pages",
+      heading: "Related Solutions and Services",
+      tone: "white",
+      blocks: [
+        {
+          type: "p",
+          lead: true,
+          text: "Explore all our [custom mobile app development solutions](/solutions), or the pages most related to on-demand platforms:",
+        },
+        {
+          type: "list",
+          columns: 2,
+          items: [
+            {
+              label: "Custom business applications.",
+              text: "Internal tools around your service operations in [custom business applications](/solutions/business-app-development).",
+            },
+            {
+              label: "SaaS platforms.",
+              text: "Selling your on-demand software to many businesses: [SaaS app development](/solutions/saas-app-development).",
+            },
+            {
+              label: "Modernization.",
+              text: "Upgrading an existing on-demand app: see [app modernization solutions](/solutions/app-modernization).",
+            },
+            {
+              label: "Delivery for stores.",
+              text: "Retail delivery flows in our [delivery app](/industry-ecommerce/delivery-app) guide.",
+            },
+          ],
         },
       ],
     },
@@ -737,70 +1170,74 @@ export const onDemandLongform: LongformPage = {
   faqs: [
     {
       q: "What is on-demand app development?",
-      a: "On-demand app development is building mobile platforms that let customers request services or products when they need them and connect those requests to providers who fulfill them. It usually includes a customer app, a provider app, a web admin panel and the backend that connects them.",
+      a: "It is building the customer app, provider app and admin dashboard that let a business take service requests, match them to available providers, track them to completion and handle payments, for instant requests, scheduled bookings or both.",
     },
     {
-      q: "How does an on-demand mobile application work?",
-      a: "A customer submits a request with the service, location and time. The backend matches it to an available provider or offers it to several, the provider accepts and completes the job while updating its status, and the customer pays through the app. The admin panel lets your team monitor and manage every step.",
+      q: "How much does it cost to develop an on-demand app?",
+      a: "It depends on the business model, number of roles, booking and dispatch logic, real-time tracking, payments and payouts, integrations and platforms. We give a project-specific estimate after discovery; our [app development cost guide](/cost-pricing) explains the drivers.",
     },
     {
-      q: "What types of businesses can benefit from on-demand apps?",
-      a: "Any business that fulfills requests for customers at a time and place they choose: food and grocery delivery, home services, transportation, healthcare appointments, beauty and wellness, laundry, logistics and rentals are common examples.",
+      q: "How long does it take to build an on-demand application?",
+      a: "It depends on scope. A focused MVP with basic booking, provider acceptance and payments is much quicker than a multi-vendor marketplace with automated dispatch, so we agree on milestones after discovery rather than quoting a fixed timeline.",
     },
     {
       q: "What features should an on-demand app include?",
-      a: "Core features include registration, discovery, booking or ordering, payments, notifications and history for customers; availability, job management and status updates for providers; and user, booking, payment and dispute management for administrators. The exact set depends on your business model.",
+      a: "Customers need discovery, booking, status updates, payments and support. Providers need availability, job offers, status updates and earnings. Operations need dispatch controls, provider management, refunds and reporting. Start with what your first release must prove.",
     },
     {
-      q: "Do on-demand applications need separate customer and provider apps?",
-      a: "Usually, yes. Customers and providers need different screens, permissions and background behavior, and providers often need location access that customers should not be asked for. The two apps can still share code, a design system and the same backend.",
+      q: "Do on-demand platforms need separate customer and provider apps?",
+      a: "Usually, yes. The two sides have very different tasks and permissions, so separate apps keep each simple. Some smaller platforms use one app with role-based screens; both connect to the same backend.",
     },
     {
-      q: "Can an on-demand app include real-time GPS tracking?",
-      a: "Yes. Provider location can be shared with customers during a job and shown on a map with status updates. Accuracy depends on the device and surroundings, so we tune update frequency against battery use and handle iOS and Android background restrictions.",
+      q: "Can an on-demand application support multiple service providers?",
+      a: "Yes. Multi-provider and multi-vendor platforms add onboarding and verification, listings, availability per provider, commissions and individual payouts, all managed from the admin dashboard.",
     },
     {
-      q: "Can you integrate payment gateways into an on-demand application?",
-      a: "Yes. Services delivered in the physical world typically use a payment gateway such as Stripe rather than app store billing. We can integrate card payments, holds, tips, refunds and, for multi-provider platforms, payouts to providers through services such as Stripe Connect.",
+      q: "How does provider matching and dispatch work?",
+      a: "The platform filters providers by service area, availability, skills and schedule, then applies your business rules. Jobs can be assigned automatically, offered to several providers or assigned manually, and re-offered if a provider declines.",
     },
     {
-      q: "Should I choose native or cross-platform development for an on-demand app?",
-      a: `It depends on your apps' needs. Cross-platform development with Flutter or React Native can serve both platforms from one codebase, which suits many customer apps. Provider apps that rely heavily on background location or device features may benefit from native development. Our [cross-platform app development](${DEV}/cross-platform-app-development) page explains the tradeoffs.`,
+      q: "Can an on-demand app support real-time tracking?",
+      a: "Yes, where it helps the customer, such as deliveries and rides. Provider location is shared while they are on a job, with clear permissions, and the customer sees a live map and arrival estimate.",
     },
     {
-      q: "Can an on-demand application connect with existing business software?",
-      a: `Yes, when those systems offer an API or data export. Common integrations include POS and inventory systems, CRMs, accounting software and calendars. We review the systems during planning and build the connections through our [API development and integration](${API}) work.`,
+      q: "Can you integrate payment gateways and provider payouts?",
+      a: "Yes. We integrate marketplace payment providers for card and wallet payments, holds, refunds, commissions and scheduled provider payouts, subject to each provider's availability, eligibility and approval.",
     },
     {
-      q: "How do you approach security and data protection in on-demand apps?",
-      a: "We use encrypted connections, secure authentication, role-based access so each user sees only what they should, and a payment provider so card details are not stored on your servers. Customer and provider phone numbers can be masked, and location is collected only when it is needed.",
+      q: "Can an on-demand app support instant and scheduled bookings?",
+      a: "Yes. Instant requests need fast matching and live status; scheduled bookings need calendars, slot availability and reminders. A platform can support both with rules for each.",
     },
     {
-      q: "Can an on-demand app be expanded with new features after launch?",
-      a: "Yes. A well-structured backend and modular apps make it practical to add service categories, locations, user roles, subscriptions or new integrations over time, based on how customers and providers use the platform.",
+      q: "Can you build an on-demand marketplace for multiple industries?",
+      a: "Yes. A multi-category platform can serve several service types, each with its own provider requirements, pricing and workflows, on a shared core. See [marketplace app development](/solutions/marketplace-app-development) for the marketplace side.",
     },
     {
-      q: "How do I get started with an on-demand app development project?",
-      a: "Share your idea, the services you plan to offer, your target customers and providers and how you expect the business to operate. We will discuss the requirements with you and suggest a scope and approach. [Contact us](/contact) to start the conversation.",
+      q: "Can an existing on-demand application be upgraded?",
+      a: "Yes. We can add features, rebuild unreliable booking or payment flows, improve dispatch, redesign the apps or move to a new architecture in stages. See [app modernization solutions](/solutions/app-modernization).",
+    },
+    {
+      q: "Do you provide ongoing maintenance and support?",
+      a: `Yes. We provide monitoring, bug fixes, OS and SDK updates, integration changes and new features after launch. See [app maintenance and support](${MAINTENANCE}).`,
     },
   ],
   finalCta: {
-    primaryLabel: "Start Your On-Demand App Project",
-    heading: "Ready to Build Your On-Demand Mobile Application?",
-    body: "Tell us about your idea, how your service operates, who your customers and providers are and what you want the platform to do. We will help you shape the user workflows, the technical approach and a realistic plan for building your on-demand app.",
+    primaryLabel: "Get a Custom Development Quote",
+    heading: "Build Your On-Demand Application",
+    body: "Tell us how your service operates, who your customers and providers are and how you want bookings, dispatch and payments to work. We will help you shape the workflows, the first release and a realistic technical plan, with a project-specific estimate.",
     points: [
       "Share your idea under NDA",
       "Get a reply within 24 hours",
-      "Talk through workflows, features and technology",
+      "Talk through workflows, dispatch and payments",
     ],
-    secondaryLabel: "Explore All Solutions",
-    secondaryHref: "/solutions",
+    secondaryLabel: "Talk to Our App Development Team",
+    secondaryHref: "/contact",
   },
   schema: {
     name: "On-Demand App Development Services",
     serviceType: "On-demand app development",
     description:
-      "Custom on-demand app development: customer and service provider apps, admin panels, booking and scheduling, real-time tracking, payment gateway integration, notifications, and backend and API development for delivery, home services, transportation and other on-demand businesses.",
+      "Custom on-demand app development: customer and provider apps, admin and operations dashboards, instant and scheduled booking, dispatch and provider matching, real-time tracking, marketplace payments and payouts for service booking, delivery, transportation, rental and multi-vendor platforms.",
     image:
       "/assets/solutions/on-demand/on-demand-delivery-courier-scooter.webp",
     parent: { name: "Mobile App Development Solutions", path: "/solutions" },

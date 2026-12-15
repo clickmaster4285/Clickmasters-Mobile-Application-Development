@@ -38,7 +38,7 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Java",
-        href: hub("languages"),
+        href: "/technologies/programming-languages/java",
         blurb:
           "Still common in established Android codebases and JVM backends; we maintain Java code and migrate it to Kotlin incrementally.",
       },
@@ -50,13 +50,13 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "JavaScript",
-        href: hub("languages"),
+        href: "/technologies/programming-languages/javascript",
         blurb:
           "Used across React Native apps, web admin panels and Node.js services, usually through TypeScript.",
       },
       {
         name: "TypeScript",
-        href: hub("languages"),
+        href: "/technologies/programming-languages/typescript",
         blurb:
           "Typed JavaScript we default to for React Native, Next.js dashboards and Node.js APIs, so shared models stay consistent.",
       },
@@ -94,7 +94,7 @@ export const techStack: TechCategory[] = [
       },
       {
         name: ".NET MAUI",
-        href: hub("mobile-frameworks"),
+        href: "/technologies/mobile-frameworks#dotnet-maui",
         blurb:
           "Microsoft's cross-platform C# framework, relevant for organizations with existing .NET and Xamarin code.",
       },
@@ -120,25 +120,25 @@ export const techStack: TechCategory[] = [
     items: [
       {
         name: "React.js",
-        href: hub("frontend"),
+        href: "/technologies/frontend-technologies#react-js",
         blurb:
           "Component-based web interfaces for dashboards and portals; shares patterns with React Native.",
       },
       {
         name: "Next.js",
-        href: hub("frontend"),
+        href: "/technologies/frontend-technologies#next-js",
         blurb:
           "React framework for fast, SEO-friendly websites and server-rendered admin tools.",
       },
       {
         name: "Angular",
-        href: hub("frontend"),
+        href: "/technologies/frontend-technologies#angular",
         blurb:
           "TypeScript framework common in enterprise web apps; we integrate with and extend existing Angular front ends.",
       },
       {
         name: "Vue.js",
-        href: hub("frontend"),
+        href: "/technologies/frontend-technologies#vue-js",
         blurb:
           "Progressive framework for lightweight web interfaces and existing Vue codebases.",
       },
@@ -158,7 +158,7 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Laravel",
-        href: hub("backend"),
+        href: "/technologies/backend-technologies#laravel",
         blurb:
           "PHP framework for APIs and admin panels, often where a business already runs PHP systems.",
       },
@@ -170,7 +170,7 @@ export const techStack: TechCategory[] = [
       },
       {
         name: ".NET",
-        href: hub("backend"),
+        href: "/technologies/backend-technologies#dotnet",
         blurb:
           "C# services and APIs for organizations standardized on Microsoft technology.",
       },
@@ -201,13 +201,13 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Microsoft Azure",
-        href: hub("cloud"),
+        href: "/technologies/cloud-infrastructure#microsoft-azure",
         blurb:
           "Cloud hosting and identity for companies built around Microsoft 365 and Entra ID.",
       },
       {
         name: "Google Cloud",
-        href: hub("cloud"),
+        href: "/technologies/cloud-infrastructure#google-cloud",
         blurb:
           "Cloud Run, Cloud SQL and data services; a natural pair with Firebase.",
       },
@@ -219,13 +219,13 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Docker",
-        href: hub("cloud"),
+        href: "/technologies/cloud-infrastructure#docker",
         blurb:
           "Containers that make backend services run the same way on a laptop and in production.",
       },
       {
         name: "Kubernetes",
-        href: hub("cloud"),
+        href: "/technologies/cloud-infrastructure#kubernetes",
         blurb:
           "Container orchestration for larger service fleets; used when the workload justifies the operations cost.",
       },
@@ -239,19 +239,19 @@ export const techStack: TechCategory[] = [
     items: [
       {
         name: "PostgreSQL",
-        href: hub("databases"),
+        href: "/technologies/databases#postgresql",
         blurb:
           "Our default relational database for transactional data, reporting and strong consistency.",
       },
       {
         name: "MySQL",
-        href: hub("databases"),
+        href: "/technologies/databases#mysql",
         blurb:
           "Widely deployed relational database, common in existing PHP and Laravel systems.",
       },
       {
         name: "MongoDB",
-        href: hub("databases"),
+        href: "/technologies/databases#mongodb",
         blurb:
           "Document database for flexible, nested data such as catalogs and content.",
       },
@@ -263,7 +263,7 @@ export const techStack: TechCategory[] = [
       },
       {
         name: "Redis",
-        href: hub("databases"),
+        href: "/technologies/databases#redis",
         blurb:
           "In-memory store for caching, sessions, rate limits and job queues.",
       },

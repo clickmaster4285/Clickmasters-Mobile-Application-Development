@@ -119,6 +119,30 @@ export function getPageByPath(path: string) {
 const hubPaths = new Set(Object.values(sections).map((s) => s.path));
 
 /**
+ * Static long-form routes that are neither section hubs nor landing pages:
+ * the Programming Languages pillar and its seven language pages, and the
+ * Mobile Frameworks, Frontend Technologies, Backend Technologies, Cloud & Infrastructure and Databases pillars.
+ */
+const PROGRAMMING_LANGUAGES = "/technologies/programming-languages";
+const codeLongformPaths = new Set([
+  "/technologies/mobile-frameworks",
+  "/technologies/frontend-technologies",
+  "/technologies/backend-technologies",
+  "/technologies/cloud-infrastructure",
+  "/technologies/databases",
+  PROGRAMMING_LANGUAGES,
+  ...[
+    "swift",
+    "kotlin",
+    "java",
+    "dart",
+    "javascript",
+    "typescript",
+    "python",
+  ].map((slug) => `${PROGRAMMING_LANGUAGES}/${slug}`),
+]);
+
+/**
  * True when `path` is a live page: a code page, a published landing or
  * resource page, a section hub, or a kept guide. Unpublished hire pages
  * are not live, so links to them are dropped instead of 404ing.
@@ -129,6 +153,7 @@ export function isLivePath(path: string) {
   return (
     byPath.has(path) ||
     hubPaths.has(path) ||
+    codeLongformPaths.has(path) ||
     serviceCategoryPages.some((page) => page.path === path) ||
     Boolean(getGuide(path)) ||
     ["/", "/about", "/contact", "/blog", "/privacy", "/terms"].includes(path)

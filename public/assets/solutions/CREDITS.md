@@ -35,6 +35,8 @@ All photos: Unsplash License (free), cropped to 1376×768 WebP.
 | on-demand-ride-driver-navigation.webp | Paul Hanaoka | https://unsplash.com/photos/D-qq7W751vs |
 | on-demand-grocery-delivery-order.webp | Mockuuups Studio | https://unsplash.com/photos/HeP33WOkVqM |
 | on-demand-platform-workflow-diagram.webp | Custom ClickMasters diagram | — |
+| on-demand-booking-status-lifecycle-diagram.webp | Custom ClickMasters diagram | — |
+| on-demand-payment-and-payout-flow-diagram.webp | Custom ClickMasters diagram | — |
 
 ## marketplace/ (Marketplace App Development page, /solutions/marketplace-app-development)
 

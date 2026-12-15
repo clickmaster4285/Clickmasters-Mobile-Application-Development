@@ -30,12 +30,18 @@ export type Photo = {
 };
 
 export type Card = {
+  /** Optional anchor id, e.g. for menu links to /technologies#languages. */
+  id?: string;
   title: string;
   body: string[];
   bullets?: LabelText[];
   /** Closing line, usually the link to the matching child page. */
   link?: string;
   image?: Photo;
+  /** Card destination: makes the image and title clickable and adds a button. */
+  href?: string;
+  /** Button label when `href` is set. Defaults to "Learn more". */
+  hrefLabel?: string;
 };
 
 /** A service in the services catalog block (Services overview page). */

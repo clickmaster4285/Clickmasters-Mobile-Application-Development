@@ -1,3 +1,9 @@
+import { stripLinks } from "./longform";
+import { realEstateLongform } from "./longform-real-estate-app-development";
+import { foodDeliveryLongform } from "./longform-food-delivery-app-development";
+import { travelLongform } from "./longform-travel-app-development";
+import { socialMediaLongform } from "./longform-social-media-app-development";
+import { fitnessLongform } from "./longform-fitness-app-development";
 import type { LandingPage } from "./types";
 
 export const industriesB: LandingPage[] = [
@@ -7,24 +13,39 @@ export const industriesB: LandingPage[] = [
     slug: "real-estate-app-development",
     navLabel: "Real Estate",
     navBlurb: "Property search, showings, and tenant apps",
-    title: "Real Estate App Development Company | ClickMasters",
+    title: "Real Estate App Development | Custom Property Apps",
     description:
-      "Real estate app development for brokerages, teams, and property managers: IDX and RESO Web API search, showing requests, agent tools, and tenant portals.",
-    h1: "Real estate app development for brokerages and property managers",
+      "Build custom real estate apps for property listings, search, management, rentals, and marketplaces. Explore mobile app development for real estate businesses.",
+    og: {
+      title: "Real Estate App Development Company | ClickMasters",
+      description:
+        "Property search, listing, agent, marketplace, rental and property management apps for US property businesses, with MLS and IDX integration built to your data licenses.",
+      image: {
+        url: "/assets/industries/real-estate/real-estate-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Modern two-story family home",
+      },
+    },
+    h1: "Real Estate App Development Solutions for Modern Property Businesses",
     eyebrow: "Real estate app development",
     primaryKeyword: "real estate app development",
     secondaryKeywords: [
-      "property search app",
-      "IDX mobile app",
-      "RESO Web API integration",
+      "real estate app development company",
+      "real estate app development services",
+      "real estate mobile app development",
+      "custom real estate app development",
+      "property app development",
+      "property listing app development",
+      "real estate marketplace app development",
       "property management app development",
-      "tenant portal app",
-      "real estate agent app",
+      "real estate agent app development",
+      "proptech app development",
     ],
-    serviceType: "Real estate mobile app development",
+    serviceType: "Real estate app development",
     intro: [
-      "Buyers start on a portal, but they decide on a phone in a driveway. A branded app gives your brokerage a direct line to those buyers: saved searches that alert on new listings, a showing request that reaches the right agent, and a record of every home the client has looked at. ClickMasters builds iOS and Android apps for brokerages, teams, and property managers across the US.",
-      "Our real estate app development work starts with the data you are licensed to use and the workflows your agents and tenants actually follow. We wire listings in through your MLS feed, connect leads to your CRM, and build the tenant and owner side of property management with the same care as the consumer search screen.",
+      "Real estate app development helps agencies, brokerages, property managers and PropTech companies give buyers, renters, agents and owners a better digital experience: faster property discovery, organized listings, quicker agent-client communication, simpler viewings and less paperwork in rentals and property management. ClickMasters designs and builds custom real estate apps for iOS, Android and the web.",
+      "We start from the listing data you are licensed to use and the workflows your people actually follow, then build search, agent, rental and management tools around them, with fair housing, privacy and MLS display rules considered from the start.",
     ],
     overview: {
       heading: "What a real estate app has to get right",
@@ -183,35 +204,10 @@ export const industriesB: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can we show MLS listings in our own app?",
-        a: "Usually yes, if your brokerage has an IDX or data license with the MLS that covers mobile apps. Each MLS sets its own rules on display, attribution, and refresh. We review the agreement with you and build to it; your MLS and broker of record confirm the final setup.",
-      },
-      {
-        q: "What is the RESO Web API and do we need it?",
-        a: "It is the standard RESO defined for delivering MLS data over a modern web API, replacing the older RETS format at most MLSs. If your MLS offers it, we use it. If not, we work with RETS or an IDX vendor feed and keep the data layer swappable.",
-      },
-      {
-        q: "How do you handle Fair Housing rules in the app?",
-        a: "We avoid features that let users filter or target by protected characteristics, keep neighborhood copy factual, and add review steps for listing descriptions and campaigns. Legal determinations belong to your broker and counsel; we build the controls they ask for.",
-      },
-      {
-        q: "Can tenants pay rent through the app?",
-        a: "Yes, through a payment provider that handles card and bank data, so sensitive details do not sit on your servers. If you already use property management software with payment support, we connect to it rather than building a second ledger.",
-      },
-      {
-        q: "Should we build one app for buyers and agents, or two?",
-        a: "It depends on how different the jobs are. Many brokerages start with one consumer app and an agent mode behind a role check. If agent tools grow large, a separate app keeps the consumer experience simple. We help you decide during discovery.",
-      },
-      {
-        q: "What does a real estate app cost?",
-        a: "Cost depends on the number of MLS feeds, platforms, integrations, and whether you include property management features. See our cost guide for the main drivers, then talk to us for an estimate based on your scope.",
-      },
-    ],
+    faqs: realEstateLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Plan your real estate app",
-      body: "Tell us which MLSs you work with and what your agents or tenants need. We will map the data, the workflows, and a realistic first release.",
+      heading: "Build a Custom Real Estate App for Your Property Business",
+      body: "Tell us which MLSs and systems you work with and what your agents, owners or tenants need. We will map the data, workflows and a realistic first release.",
     },
     related: [
       "/services/mobile-app-development/ios-app-development",
@@ -233,24 +229,40 @@ export const industriesB: LandingPage[] = [
     slug: "food-delivery-app-development",
     navLabel: "Food Delivery",
     navBlurb: "Ordering, courier, and restaurant apps with POS sync",
-    title: "Food Delivery App Development Company | ClickMasters",
+    title: "Food Delivery App Development | Custom Restaurant Apps",
     description:
-      "Food delivery app development for restaurants and delivery startups: customer ordering, courier and restaurant apps, POS integration, and dispatch logic.",
-    h1: "Food delivery app development for restaurants and delivery brands",
+      "Build custom food delivery apps for restaurants, startups, and food marketplaces. Explore online ordering, restaurant management, and delivery app solutions.",
+    og: {
+      title: "Food Delivery App Development Company | ClickMasters",
+      description:
+        "Customer ordering, restaurant, driver and admin apps for restaurants, chains, cloud kitchens and food marketplaces, with POS, payment and delivery integrations.",
+      image: {
+        url: "/assets/industries/food-delivery/food-delivery-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Chefs plating a dish in a restaurant kitchen",
+      },
+    },
+    h1: "Food Delivery App Development Solutions for Restaurants and Food Businesses",
     eyebrow: "Food delivery app development",
     primaryKeyword: "food delivery app development",
     secondaryKeywords: [
-      "restaurant ordering app",
-      "courier app development",
-      "restaurant app with POS integration",
-      "Toast and Square integration",
+      "food delivery app development company",
+      "food delivery app development services",
+      "custom food delivery app development",
+      "food ordering app development",
+      "restaurant app development",
+      "online food ordering app development",
+      "multi-restaurant delivery app development",
+      "cloud kitchen app development",
+      "food delivery marketplace development",
+      "food delivery driver app development",
       "delivery dispatch software",
-      "white-label food delivery app",
     ],
-    serviceType: "Food delivery mobile app development",
+    serviceType: "Food delivery app development",
     intro: [
-      "Third-party marketplaces bring orders, but they also keep the customer relationship and a share of every ticket. A direct ordering app lets restaurant groups and delivery brands own the menu, the loyalty program, and the data. ClickMasters handles food delivery app development for US restaurants, multi-location groups, and startups building their own delivery service.",
-      "A food delivery product is really three apps and a backend: the customer app that takes the order, the restaurant side that accepts and prepares it, and the courier app that moves it. We build all of them, or the pieces you are missing, and connect them to the point-of-sale system your kitchen already runs on.",
+      "Food delivery app development gives restaurants, chains, cloud kitchens and delivery startups their own ordering and delivery platform: menus customers can customize, secure checkout, orders that reach the kitchen correctly, driver dispatch and live status from the pass to the door. ClickMasters designs and builds custom food ordering and delivery apps for iOS, Android and the web.",
+      "Most food delivery products are several apps on one backend: the customer app, the restaurant dashboard, the driver app and an admin console. We build all of them or the pieces you are missing, and connect them to the POS, payment and delivery providers you already use.",
     ],
     overview: {
       heading: "Where food delivery apps succeed or fail",
@@ -414,35 +426,13 @@ export const industriesB: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can the app send orders straight to our POS?",
-        a: "With most major POS systems, yes, through their partner or developer APIs. Access rules differ: some require partner approval, some limit which features third parties can use. We check what your POS supports before committing to a design.",
-      },
-      {
-        q: "Do we need our own drivers?",
-        a: "No. Many restaurants use third-party delivery networks that accept orders through an API and send a driver, while the customer stays in your app. Others run their own fleet. We can support either, or both with rules for which handles each order.",
-      },
-      {
-        q: "How do you handle payment security?",
-        a: "We use payment providers that tokenize card data, so card numbers never touch your servers. That greatly reduces your PCI DSS scope, though you still have responsibilities your payment provider and QSA can explain.",
-      },
-      {
-        q: "How is this different from an on-demand services app?",
-        a: "Food delivery adds menu complexity, kitchen timing, and POS integration on top of the dispatch model shared by on-demand apps. If you are building a broader services marketplace, see our on-demand app development page.",
-      },
-      {
-        q: "Can we launch with pickup only and add delivery later?",
-        a: "Yes, and it is often the smarter start. Pickup proves the menu sync, payments, and kitchen flow with less operational risk. Delivery, courier tools, and zones come in the next release.",
-      },
-      {
-        q: "How long does a food delivery app take to build?",
-        a: "A pickup-first app for one brand is a much smaller project than a three-sided delivery platform. Integration approvals often drive the timeline. See our cost guide for scope drivers, then we can estimate your specific build.",
-      },
-    ],
+    faqs: foodDeliveryLongform.faqs.map((f) => ({
+      q: f.q,
+      a: stripLinks(f.a),
+    })),
     cta: {
-      heading: "Talk through your delivery app",
-      body: "Share your POS, your locations, and how you deliver today. We will outline the apps, integrations, and first release that fit your operation.",
+      heading: "Build a Custom Food Delivery App for Your Restaurant Business",
+      body: "Share your POS, your locations and how you deliver today. We will outline the apps, integrations and first release that fit your operation.",
     },
     related: [
       "/solutions/on-demand-app-development",
@@ -464,24 +454,39 @@ export const industriesB: LandingPage[] = [
     slug: "travel-app-development",
     navLabel: "Travel & Hospitality",
     navBlurb: "Booking, itineraries, and guest experience apps",
-    title: "Travel App Development Company | ClickMasters",
+    title: "Travel App Development Company | Custom Travel Apps",
     description:
-      "Travel app development for agencies, tour operators, and hotels: flight and hotel booking APIs, offline itineraries, maps, loyalty, and guest apps.",
-    h1: "Travel app development for booking, trips, and hospitality",
+      "Build scalable travel apps with booking, trip planning, hotel and flight integrations, and intelligent travel experiences. Explore our development solutions.",
+    og: {
+      title: "Travel App Development Company | ClickMasters",
+      description:
+        "Flight, hotel and tour booking apps, OTA platforms, itinerary and hotel guest apps with GDS, NDC and supplier API integrations, built around your travel business.",
+      image: {
+        url: "/assets/industries/travel/travel-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Traveler with a suitcase at an airport gate",
+      },
+    },
+    h1: "Travel App Development Solutions for Modern Travel Businesses",
     eyebrow: "Travel app development",
     primaryKeyword: "travel app development",
     secondaryKeywords: [
+      "travel app development company",
+      "travel application development",
+      "custom travel app development",
       "travel booking app development",
-      "GDS API integration",
-      "hotel app development",
-      "itinerary app",
-      "tour operator app",
-      "hospitality mobile app",
+      "travel software development",
+      "travel agency app development",
+      "hotel booking app development",
+      "flight booking app development",
+      "tourism app development",
+      "travel portal development",
     ],
-    serviceType: "Travel and hospitality mobile app development",
+    serviceType: "Travel app development",
     intro: [
-      "Travelers use their phones at the worst possible moments: on airport Wi-Fi, in a taxi with roaming off, at a front desk with a line behind them. A travel app has to hold up in those moments. ClickMasters builds mobile apps for US travel agencies, tour operators, hotel groups, and travel startups that need booking, trip management, and on-the-ground support in one product.",
-      "Our travel app development work covers the supply side, where inventory and prices come from, and the trip side, where the traveler needs confirmations, directions, and help when plans change. We connect to the booking APIs you have access to and design the app to keep working when the network does not.",
+      "Travel app development gives travel agencies, tour operators, OTAs, hotel groups and travel startups custom apps for flight, hotel and tour booking, trip planning and itinerary management, built on reliable integrations with the suppliers where travel inventory lives. ClickMasters designs and builds scalable travel apps for iOS, Android and the web, for new products and established businesses alike.",
+      "We plan around the realities of travel: prices and availability that change between search and payment, supplier agreements and certification, travelers without signal abroad, and bookings that need changes, cancellations and refunds handled correctly.",
     ],
     overview: {
       heading: "What makes travel apps different",
@@ -640,34 +645,9 @@ export const industriesB: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can you connect our app to a GDS like Amadeus or Sabre?",
-        a: "Yes, if you have or obtain access. GDS providers require a commercial agreement and often a certification process before production use. We build against their test environments and support you through certification. Aggregator APIs can be a faster path for smaller businesses.",
-      },
-      {
-        q: "Which is better for flights, a GDS or an aggregator API?",
-        a: "It depends on volume, ticketing setup, and which airlines you need. A GDS gives broad content but more contract overhead; aggregators trade some control for simpler onboarding. We lay out the tradeoffs for your case; the commercial choice is yours.",
-      },
-      {
-        q: "Will the app work offline?",
-        a: "Trip details, documents, and selected map regions can be stored on the device and open without a connection. Searching and booking still need a network, so we design those flows to fail gracefully and retry safely.",
-      },
-      {
-        q: "Can hotel guests use their phone as a room key?",
-        a: "Only if your lock system supports it. Several lock vendors provide mobile key SDKs. We integrate with the vendor your properties use; we do not replace the lock system itself.",
-      },
-      {
-        q: "Do we need seller-of-travel registration?",
-        a: "Some states require it for businesses that sell travel to their residents. That is a question for your counsel. We build the disclosures and records they ask for into the booking flow.",
-      },
-      {
-        q: "What drives the cost of a travel app?",
-        a: "The number of suppliers, the depth of the booking flow, offline needs, and hotel system integrations matter most. Our cost guide covers the general drivers, and we can estimate once we know your suppliers.",
-      },
-    ],
+    faqs: travelLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Plan your travel app",
+      heading: "Ready to Build Your Custom Travel App?",
       body: "Tell us where your inventory comes from and what travelers need on the road. We will outline the integrations and the first release.",
     },
     related: [
@@ -692,22 +672,36 @@ export const industriesB: LandingPage[] = [
     navBlurb: "Feeds, messaging, media, and moderation at scale",
     title: "Social Media App Development Company | ClickMasters",
     description:
-      "Social media app development for communities and creator platforms: feeds, messaging, media upload, moderation and reporting tools, and realtime scaling.",
-    h1: "Social media app development built for trust and scale",
-    eyebrow: "Social media app development",
+      "Build custom social media and networking apps with engaging features, secure architecture and scalable technology. Explore social app development services.",
+    og: {
+      title: "Social Media App Development | Custom Social Networking Apps",
+      description:
+        "Community, creator, messaging, professional networking and live streaming apps with feeds, real-time chat, media processing and moderation built in from day one.",
+      image: {
+        url: "/assets/industries/social-media/social-media-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Friends looking at a smartphone together",
+      },
+    },
+    h1: "Social Media App Development",
+    eyebrow: "Social media and networking apps",
     primaryKeyword: "social media app development",
     secondaryKeywords: [
       "social networking app development",
+      "social media app developers",
+      "custom social media app development",
+      "social media application development",
       "community app development",
-      "content moderation tools",
-      "in-app messaging",
-      "video upload and transcoding",
-      "creator platform app",
+      "social networking platform development",
+      "social app development company",
+      "user-generated content app development",
+      "social community platform development",
     ],
-    serviceType: "Social media and community app development",
+    serviceType: "Social media app development",
     intro: [
-      "A social app is judged by two things: whether people find something worth coming back for, and whether they feel safe while they are there. ClickMasters builds community, creator, and niche social apps for US companies, with the feed, media, and messaging people expect and the moderation tools the app stores require.",
-      "We approach social media app development as a product and an operations problem at the same time. The app needs a fast feed and smooth uploads, and your team needs a way to review reports, remove abuse, and respond to legal requests from the first day the app is public.",
+      "Social media app development turns an idea for a community, creator platform or networking product into an app people want to return to and feel safe using. ClickMasters designs and builds custom social networking apps for iOS, Android and the web, for startups, brands, creators and organizations across the US.",
+      "We plan the feed, messaging, media and moderation together, so the product loop that brings people back and the trust and safety tools that protect them ship in the same first release.",
     ],
     overview: {
       heading: "What a social app has to handle",
@@ -875,35 +869,10 @@ export const industriesB: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "What do Apple and Google require for apps with user content?",
-        a: "Both expect a way to report objectionable content, block abusive users, filter content, and act on reports, along with published contact information. Both also require in-app account deletion for apps with account creation. Exact wording changes, so we check current guidelines before each submission.",
-      },
-      {
-        q: "Who is responsible for content users post?",
-        a: "In the US, Section 230 generally limits platform liability for user content, but it has exceptions, and federal law requires providers to report child sexual abuse material they become aware of. This is not legal advice; your counsel should define your obligations and policies. We build the tools to carry them out.",
-      },
-      {
-        q: "Can the app support video like the big platforms?",
-        a: "Yes, with resumable uploads, transcoding to adaptive streaming formats, and CDN delivery. Video is the largest infrastructure cost in most social apps, so we size encoding settings and storage policies to your budget.",
-      },
-      {
-        q: "Can we use automated moderation?",
-        a: "Yes, as a first pass. Image and text classifiers can flag or hold content for review, and hash-matching services catch known illegal material. Automated tools make mistakes, so we pair them with human review queues and appeals.",
-      },
-      {
-        q: "How do we scale if the app takes off?",
-        a: "We design the feed and messaging architecture for growth from the start: caching, queues, and fan-out strategies that handle accounts with very large followings. Then we load test before launch so you know where the limits are.",
-      },
-      {
-        q: "What does a social media app cost to build?",
-        a: "Media handling, realtime features, and moderation tooling are the biggest drivers. A focused community MVP is far smaller than a video-first platform. Our cost guide explains the drivers; we can estimate your scope after a short discovery.",
-      },
-    ],
+    faqs: socialMediaLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Build a community people trust",
-      body: "Tell us who your app is for and what they will share. We will outline the feed, media, and safety features for a launch that passes review.",
+      heading: "Build Your Social Networking Platform",
+      body: "Tell us who your app is for and what they will share. We will outline the feed, media and safety features for a launch that passes review.",
     },
     related: [
       "/solutions/mvp-development",
@@ -927,22 +896,36 @@ export const industriesB: LandingPage[] = [
     navBlurb: "Workout, coaching, and wearable-connected apps",
     title: "Fitness App Development Company | ClickMasters",
     description:
-      "Fitness app development for gyms, coaches, and studios: workout and coaching apps, HealthKit and Health Connect, wearables, video, and subscriptions.",
-    h1: "Fitness app development for coaches, gyms, and studios",
-    eyebrow: "Fitness app development",
+      "Build custom fitness applications for workouts, gym management, personal training and fitness tracking. Explore scalable fitness app development solutions.",
+    og: {
+      title: "Fitness App Development | Custom Workout, Gym and Coaching Apps",
+      description:
+        "Workout, gym, personal training, tracking, nutrition and subscription apps with HealthKit, Health Connect and wearable integrations, built for your members.",
+      image: {
+        url: "/assets/industries/fitness/fitness-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Personal trainer reviewing a workout plan with a client in a gym",
+      },
+    },
+    h1: "Fitness App Development",
+    eyebrow: "Fitness and wellness apps",
     primaryKeyword: "fitness app development",
     secondaryKeywords: [
+      "fitness app development company",
+      "custom fitness app development",
+      "fitness mobile app development",
       "workout app development",
-      "personal training app",
-      "HealthKit integration",
-      "Health Connect integration",
-      "wearable app development",
-      "fitness subscription app",
+      "gym app development",
+      "personal trainer app development",
+      "fitness tracking app development",
+      "nutrition app development",
+      "wearable fitness app integration",
     ],
-    serviceType: "Fitness and wellness mobile app development",
+    serviceType: "Fitness app development",
     intro: [
-      "Most people who download a workout app stop using it within a few weeks. The apps that keep members are the ones that fit into a routine: the right session ready when they open it, progress they can see, and a coach or community that notices when they skip. ClickMasters builds fitness apps for US gyms, studios, personal trainers, and fitness brands.",
-      "Our fitness app development covers the full stack behind that experience: workout programming, video delivery, wearable and health data, subscriptions through Apple and Google billing, and the coach tools that make personal programs possible without spreadsheets.",
+      "Fitness app development turns workouts, coaching and memberships into an app members open every week. ClickMasters designs and builds custom fitness apps for gyms, studios, personal trainers, fitness startups and wellness brands across the US, on iOS, Android and cross-platform.",
+      "We cover the full stack behind that experience: workout programs and video, tracking and wearable data, class booking and coach tools, and subscriptions that follow Apple and Google billing rules.",
     ],
     overview: {
       heading: "What goes into a fitness app",
@@ -1107,39 +1090,10 @@ export const industriesB: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can our app read data from Apple Health and Android devices?",
-        a: "Yes. On iOS we use HealthKit; on Android we use Health Connect. Users grant access per data type, and both platforms restrict how the data may be used, including no advertising use. We request only what your features need.",
-      },
-      {
-        q: "Do we have to use Apple and Google in-app purchases?",
-        a: "For digital content and subscriptions consumed in the app, generally yes. In-person training, physical goods, and some person-to-person services follow different rules, and US rules on linking to outside payment have changed. We check current guidelines for your model before building.",
-      },
-      {
-        q: "Can you build an Apple Watch or Wear OS app?",
-        a: "Yes. Watch apps work well for workout tracking, timers, and heart rate during sessions. We usually build them as companions to the phone app and sync data through the health platforms and your backend.",
-      },
-      {
-        q: "Is health data from a fitness app covered by HIPAA?",
-        a: "Often not, if the app is a consumer product not working for a healthcare provider or health plan. It can be if you work with covered entities. Other rules, such as the FTC Health Breach Notification Rule and state privacy laws, may still apply. Your counsel should decide; we build to their requirements.",
-      },
-      {
-        q: "How do you keep members engaged?",
-        a: "We build the mechanics: personalized programs, reminders tied to the member's schedule, streaks, challenges, and coach check-ins. Then we measure completion and retention after launch and adjust with your team.",
-      },
-      {
-        q: "What does a fitness app cost?",
-        a: "Video libraries, wearable companions, live classes, and coach tools each add scope. A focused coaching app is smaller than a full content platform. See our cost guide for the main drivers, then contact us for an estimate.",
-      },
-      {
-        q: "Which mobile app development companies specialize in wearable device integration?",
-        a: "Look for developers who connect apps with smartwatches, fitness trackers, and other devices through Bluetooth, data synchronization, and wearable APIs. Experience with Apple Watch, Wear OS, and device compatibility is valuable.",
-      },
-    ],
+    faqs: fitnessLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Plan your fitness app",
-      body: "Tell us about your members, coaches, and content. We will outline the features, integrations, and subscription model for your first release.",
+      heading: "Build Your Custom Fitness App",
+      body: "Tell us about your members, coaches and content. We will outline the features, integrations and subscription model for your first release.",
     },
     related: [
       "/industries/healthcare-app-development",
