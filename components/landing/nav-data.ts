@@ -12,6 +12,7 @@ import {
 } from "@/content/pages";
 import { serviceCategories } from "@/content/pages/services-overview";
 import { techStack } from "@/content/pages/tech-stack";
+import { techCategoryHref } from "@/content/pages/technologies-overview";
 
 export type NavLink = {
   href: string;
@@ -34,7 +35,7 @@ export type NavGroup = {
   hub?: { href: string; label: string };
   links: NavLink[];
   /** Grouped columns (Technologies mega menu). */
-  columns?: { heading: string; links: NavLink[] }[];
+  columns?: { heading: string; href?: string; links: NavLink[] }[];
   wide?: boolean;
   /** "industries" = image cards; "columns" = categorized columns. */
   variant?: "list" | "industries" | "columns" | "solutions";
@@ -241,6 +242,7 @@ export function buildNav(): NavGroup[] {
     {
       id: "industries",
       label: "Industries",
+      labelHref: "/industries",
       hub: { href: "/industries", label: "All industries" },
       links: links(
         [
@@ -255,10 +257,12 @@ export function buildNav(): NavGroup[] {
     {
       id: "technologies",
       label: "Technologies",
+      labelHref: "/technologies",
       hub: { href: "/technologies", label: "Our technology stack" },
       links: [],
       columns: techStack.map((category) => ({
         heading: category.label,
+        href: techCategoryHref(category.id),
         links: category.items.map((item) => ({
           href: item.href,
           label: item.name,

@@ -18,6 +18,58 @@ export async function GET() {
       lastmod: LANDING_PAGES_DATE,
     })),
     { path: "/technologies", lastmod: LANDING_PAGES_DATE },
+    {
+      path: "/technologies/programming-languages",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/mobile-frameworks",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/frontend-technologies",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/backend-technologies",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/cloud-infrastructure",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/databases",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/swift",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/kotlin",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/java",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/dart",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/javascript",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/typescript",
+      lastmod: LANDING_PAGES_DATE,
+    },
+    {
+      path: "/technologies/programming-languages/python",
+      lastmod: LANDING_PAGES_DATE,
+    },
     ...pagesIn("technologies").map((page) => ({
       path: pagePath(page),
       lastmod: LANDING_PAGES_DATE,

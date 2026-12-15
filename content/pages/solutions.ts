@@ -658,13 +658,14 @@ export const solutionPages: LandingPage[] = [
     slug: "on-demand-app-development",
     navLabel: "On-Demand App Development",
     navBlurb: "Customer, provider and admin apps for services",
-    title: "On-Demand App Development Services | ClickMasters",
+    title: "On-Demand App Development Company | ClickMasters",
     description:
-      "Build custom on-demand mobile apps for delivery, bookings, home services, transportation, and more. Explore scalable app solutions with ClickMasters.",
+      "Build custom on-demand apps for service booking, delivery, marketplaces and real-time provider management. Explore scalable on-demand app development.",
     og: {
-      title: "On-Demand App Development Services | ClickMasters",
+      title:
+        "On-Demand App Development | Custom Service and Delivery Platforms",
       description:
-        "Customer apps, provider apps and admin panels with booking, real-time tracking, payments and notifications for on-demand service businesses.",
+        "Customer apps, provider apps and operations dashboards with booking, dispatch, real-time tracking, payments and payouts for on-demand businesses.",
       image: {
         url: "/assets/solutions/on-demand/on-demand-app-development-og.jpg",
         width: 1200,
@@ -672,22 +673,24 @@ export const solutionPages: LandingPage[] = [
         alt: "Delivery courier riding a red scooter with an insulated delivery box through a city at night",
       },
     },
-    h1: "On-Demand App Development Solutions for Modern Service Businesses",
-    eyebrow: "On-demand app development",
+    h1: "On-Demand App Development",
+    eyebrow: "On-demand app solutions",
     primaryKeyword: "on-demand app development",
     secondaryKeywords: [
+      "on-demand app development company",
       "on-demand mobile app development",
-      "custom on-demand applications",
-      "on-demand app development services",
+      "custom on-demand app development",
       "on-demand service app development",
       "on-demand delivery app development",
-      "dispatch app development",
-      "home services app development",
+      "on-demand marketplace app development",
+      "service booking app development",
+      "on-demand platform development",
+      "multi-vendor app development",
     ],
     serviceType: "On-demand app development",
     intro: [
-      "Customers expect to book a cleaner, order dinner or request a ride in a few taps, and see exactly when it will arrive. ClickMasters builds custom on-demand apps that make that possible: platforms that connect your customers with your service providers and give your team the tools to run the operation behind every request.",
-      "Our on-demand app development covers real-time service discovery, booking and order placement, service provider management, scheduling and availability, secure payment integration, booking and order tracking, and communication between customers and providers. The result is fewer phone calls and manual handoffs, and a clear, current status for everyone involved.",
+      "On-demand app development connects customers with the people who serve them: drivers, couriers, technicians, cleaners, coaches and other providers. ClickMasters builds custom on-demand platforms for US startups and businesses, with a customer app, a provider app and an operations dashboard on one shared backend.",
+      "We design for how your service actually runs, whether that is instant requests, scheduled bookings or both, with booking, dispatch, real-time status, payments and provider payouts built to work together.",
     ],
     overview: {
       heading: "The moving parts of an on-demand service app",
@@ -857,8 +860,8 @@ export const solutionPages: LandingPage[] = [
     },
     faqs: onDemandLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Plan your on-demand service app",
-      body: "Tell us the service, how jobs are assigned today and how providers are paid. We will outline the three apps and a phased launch plan.",
+      heading: "Build Your On-Demand Application",
+      body: "Tell us how your service operates and who your customers and providers are. We will outline the workflows, first release and technical plan.",
     },
     related: [
       "/solutions/marketplace-app-development",

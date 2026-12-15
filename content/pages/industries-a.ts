@@ -1,5 +1,10 @@
 import { stripLinks } from "./longform";
 import { ecommerceLongform } from "./longform-ecommerce-app-development";
+import { fintechLongform } from "./longform-fintech-app-development";
+import { bankingLongform } from "./longform-banking-app-development";
+import { healthcareLongform } from "./longform-healthcare-app-development";
+import { educationLongform } from "./longform-education-app-development";
+import { logisticsLongform } from "./longform-logistics-app-development";
 import type { LandingPage } from "./types";
 
 export const industriesA: LandingPage[] = [
@@ -11,23 +16,38 @@ export const industriesA: LandingPage[] = [
     slug: "healthcare-app-development",
     navLabel: "Healthcare App Development",
     navBlurb: "Patient, clinician, and care-team mobile apps",
-    title: "Healthcare App Development Company | ClickMasters",
+    title: "Healthcare App Development Company | Custom Medical Apps",
     description:
-      "Healthcare app development for patient portals, clinician tools, and virtual care: FHIR integration, secure offline data, and builds that support HIPAA.",
-    h1: "Healthcare app development for patients, clinicians, and care teams",
-    eyebrow: "Healthcare & medical app development",
+      "Custom healthcare app development for hospitals, clinics and digital health: telemedicine, patient portals, EHR integration and secure, accessible apps.",
+    og: {
+      title: "Healthcare App Development Company | ClickMasters",
+      description:
+        "Telemedicine, patient portal, booking, remote monitoring and staff apps for healthcare organizations, built around EHR integration, privacy and security.",
+      image: {
+        url: "/assets/industries/healthcare/healthcare-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Doctor holding a video consultation with a patient on a laptop",
+      },
+    },
+    h1: "Custom Healthcare App Development for Modern Healthcare Providers",
+    eyebrow: "Healthcare app development",
     primaryKeyword: "healthcare app development",
     secondaryKeywords: [
+      "healthcare app development company",
+      "healthcare mobile app development",
       "medical app development",
-      "HIPAA app development",
-      "telehealth app development",
-      "patient app development",
-      "FHIR app integration",
+      "custom healthcare app development",
+      "healthcare application development",
+      "healthcare software development",
+      "healthcare app development services",
+      "medical mobile app development",
+      "healthcare application development company",
     ],
-    serviceType: "Healthcare mobile app development",
+    serviceType: "Healthcare app development",
     intro: [
-      "ClickMasters provides healthcare app development for providers, digital health companies, and care organizations that need a mobile client people can trust: a patient checking an appointment, a nurse capturing a note at the bedside, a caregiver logging a symptom to show a clinician. We build iOS, Android, Flutter, and React Native apps and the integration layer that connects them to the systems you already run.",
-      "A medical app is not an electronic health record with a smaller screen. Record systems, billing engines, and hospital infrastructure are separate projects. Our job is the phone and tablet client, the workflows that genuinely belong on a mobile device, and the APIs behind them, built so your compliance, clinical, and security owners can approve what ships.",
+      "Healthcare app development gives patients an easier way to reach care and gives clinicians and staff tools that fit how they work. ClickMasters designs and builds custom healthcare apps for hospitals, clinics, medical practices and digital health companies: telemedicine, patient portals, appointment booking, remote monitoring and staff applications.",
+      "In healthcare, an app is only useful if people trust it. That means interfaces patients can use when they are unwell, integrations that keep the app consistent with your EHR, and privacy and security safeguards your compliance team can review. We plan those first, then build.",
     ],
     overview: {
       heading: "What medical app development has to settle before code",
@@ -192,46 +212,15 @@ export const industriesA: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Do you build HIPAA-compliant apps?",
-        a: "We build apps designed to support HIPAA compliance: encryption, access controls, audit logging, minimum-necessary data handling, and vendors your team can put under appropriate agreements. HIPAA compliance is a property of your whole organization and its processes, not a feature of an app, so your compliance and legal team makes the determination.",
-      },
-      {
-        q: "Will our app be regulated by the FDA?",
-        a: "It depends on what the software does. Apps that diagnose, treat, or drive clinical decisions may be device software functions; many administrative and general wellness apps are not, or fall under FDA enforcement discretion. Your regulatory counsel should decide early, because the answer affects documentation, testing, and how changes are released.",
-      },
-      {
-        q: "Can you integrate with our EHR?",
-        a: "Yes, through the interfaces your EHR supports, typically FHIR R4 APIs, SMART on FHIR app launch, or HL7 v2 through an integration engine. The deciding factors are sandbox access, test data, and the vendor's app registration process, so we start integration work early.",
-      },
-      {
-        q: "Can patient data be stored on the phone?",
-        a: "Only what the workflow requires, encrypted, with an expiry and a remote-wipe or sign-out path. We document what lives on the device so your security team can approve it, and we design for the phone being lost or shared.",
-      },
-      {
-        q: "Should a healthcare app be native or cross-platform?",
-        a: "Flutter or React Native suits most patient-facing apps. Native Swift or Kotlin is worth it when the app leans on HealthKit, background Bluetooth device connections, or platform accessibility features that need fine control. We make the call per project after looking at the device and integration requirements.",
-      },
-      {
-        q: "How much does medical app development cost?",
-        a: "Cost depends mostly on integrations, the number of user roles, and the regulatory documentation required. See our cost and pricing guide for the factors, then we can scope your specific build.",
-      },
-      {
-        q: "Which mobile app development companies specialize in healthcare apps?",
-        a: "Healthcare app development companies build telemedicine applications, patient portals, appointment scheduling platforms, EHR and EMR integrations, and remote patient monitoring solutions. Look for healthcare technology experience and strong knowledge of HIPAA-related security and data privacy requirements.",
-      },
-      {
-        q: "How can I find the best app development contractors for healthcare platforms?",
-        a: "Evaluate contractors' expertise in telemedicine, patient management systems, EHR integrations, appointment scheduling, and healthcare workflow automation. Prioritize secure development practices, healthcare industry experience, and knowledge of HIPAA-related requirements.",
-      },
-    ],
+    faqs: healthcareLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Plan your healthcare app with the right owners in the room",
-      body: "Bring your data owner, clinical owner, and integration details. We will map the workflows, the PHI boundaries, and a realistic first release.",
+      heading:
+        "Build a Healthcare Application Around Your Organization's Needs",
+      body: "Bring your workflows, systems and privacy requirements. We will map the data boundaries and integrations and plan a realistic first release.",
     },
     related: [
       "/industries/fitness-app-development",
+      "/solutions/enterprise-app-development",
       "/services/app-design-engineering/backend-development",
       "/services/app-design-engineering/api-development",
       "/services/quality-testing/mobile-app-testing",
@@ -253,23 +242,36 @@ export const industriesA: LandingPage[] = [
     slug: "fintech-app-development",
     navLabel: "Fintech App Development",
     navBlurb: "Payments, lending, investing, and money apps",
-    title: "Fintech App Development Company | ClickMasters",
+    title: "Fintech App Development Company | Custom Financial Apps",
     description:
-      "Fintech app development for payments, lending, investing, and personal finance apps, with KYC, account linking, and PCI-aware payment flows built in.",
-    h1: "Fintech app development for payments, lending, and personal finance",
+      "Custom fintech app development for payments, digital wallets, lending, investing and personal finance apps, with secure authentication and API integration.",
+    og: {
+      title: "Fintech App Development Company | ClickMasters",
+      description:
+        "Secure, scalable fintech apps for payments, wallets, lending, investing and business finance, built around your money flows, partners and compliance needs.",
+      image: {
+        url: "/assets/industries/fintech/fintech-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Person holding a payment card and a smartphone showing a payment screen beside a laptop",
+      },
+    },
+    h1: "Fintech App Development for Modern Financial Businesses",
     eyebrow: "Fintech app development",
     primaryKeyword: "fintech app development",
     secondaryKeywords: [
+      "fintech app development company",
+      "fintech mobile app development",
       "financial app development",
-      "payment app development",
-      "lending app development",
-      "investment app development",
-      "personal finance app development",
+      "custom fintech app development",
+      "fintech software development",
+      "financial technology app development",
+      "fintech application development services",
     ],
-    serviceType: "Fintech mobile app development",
+    serviceType: "Fintech app development",
     intro: [
-      "ClickMasters delivers fintech app development for startups and established financial companies building payment, lending, investing, and personal finance products. We design and build the iOS and Android apps, the backend services, and the integrations with the processors, data aggregators, and identity vendors that make a financial product work.",
-      "Fintech moves fast, but money products cannot be careless. Most of what makes a fintech app succeed is invisible on a screenshot: an onboarding flow that passes identity checks without losing honest applicants, ledger entries that reconcile, and payment states customers can explain to support. That is where we put our attention.",
+      "Fintech app development turns a financial product into software people trust with their money: onboarding that verifies identity, payments that settle exactly once, balances that match the ledger and records your partners can audit. ClickMasters designs and builds custom fintech apps for iOS and Android, with the backend and integrations behind them.",
+      "We work with fintech startups, payment and wallet businesses, lenders, investment firms, banks and companies running their own financial operations. Every build starts from your money flows, partners and compliance requirements, because in finance, security, usability and reliable integrations decide whether customers stay.",
     ],
     overview: {
       heading: "Fintech is built on partners, licenses, and ledgers",
@@ -427,48 +429,17 @@ export const industriesA: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Do we need a license to launch a fintech app?",
-        a: "It depends on what the product does and who holds the funds. Many fintechs operate through a sponsor bank or licensed partner; others need state money transmitter or lending licenses. That is a question for your legal counsel, and the answer shapes the architecture, so settle it before build.",
-      },
-      {
-        q: "How do you handle PCI DSS?",
-        a: "We keep raw card data out of your app and servers wherever possible by using processor tokenization, hosted fields, and native wallet flows. That reduces the scope of your PCI DSS assessment. Your team and your processor determine your compliance level and validation requirements.",
-      },
-      {
-        q: "Which bank-linking provider should we use?",
-        a: "Plaid, MX, and Finicity differ in institution coverage, pricing, and data types. We help you compare them against the banks your customers actually use, and we build so the provider can be swapped behind your own API if needed.",
-      },
-      {
-        q: "Can you build a crypto app?",
-        a: "We build crypto-adjacent features, such as portfolio views or buy and sell flows, on top of licensed custodians and exchanges that hold the assets and the licenses. We do not build unlicensed custody or trading venues, and your counsel should review state and federal requirements first.",
-      },
-      {
-        q: "How is fintech different from banking app development?",
-        a: "Banking apps are built for chartered banks and credit unions and center on their core system. Fintech apps typically sit on partner infrastructure and move faster on product. Our banking page covers core integration and digital banking specifically.",
-      },
-      {
-        q: "What will a fintech app cost?",
-        a: "The biggest cost drivers are the number of partner integrations, onboarding complexity, and security requirements. Our cost and pricing guide explains the factors; we will scope your build after discovery.",
-      },
-      {
-        q: "Which companies specialize in fintech mobile app development solutions?",
-        a: "Fintech app development companies build digital banking applications, mobile wallets, payment platforms, investment apps, financial management tools, and lending applications. Evaluate expertise in financial integrations, secure authentication, data encryption, fraud prevention, and applicable financial regulations.",
-      },
-      {
-        q: "Which software vendors build high-frequency trading mobile applications?",
-        a: "Financial technology vendors can build trading interfaces with real-time market data, portfolio monitoring, secure authentication, and financial API integrations. For high-frequency execution, assess backend infrastructure, latency, data processing, and exchange connectivity; a mobile interface alone cannot guarantee high-frequency trading performance.",
-      },
-    ],
+    faqs: fintechLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Build a fintech app your partners and customers can trust",
-      body: "Share your product concept, partner stack, and compliance requirements. We will map the money flows and propose a first release.",
+      heading:
+        "Build a Fintech Application Around Your Financial Business Needs",
+      body: "Tell us about your product, partners and compliance requirements. We will map the money flows and plan a first release you can build on.",
     },
     related: [
       "/industries/banking-app-development",
       "/industries/ecommerce-app-development",
       "/solutions/mvp-development",
+      "/solutions/enterprise-app-development",
       "/services/app-design-engineering/backend-development",
       "/services/app-design-engineering/api-development",
     ],
@@ -487,22 +458,38 @@ export const industriesA: LandingPage[] = [
     slug: "banking-app-development",
     navLabel: "Banking App Development",
     navBlurb: "Digital banking apps for banks and credit unions",
-    title: "Banking App Development Company | ClickMasters",
+    title: "Banking App Development Company | Custom Mobile Banking Apps",
     description:
-      "Banking app development for banks and credit unions: core integration, secure authentication, transfers, mobile deposit, and card controls members use.",
-    h1: "Banking app development for banks and credit unions",
-    eyebrow: "Mobile banking app development",
+      "Custom banking app development for banks and credit unions: secure mobile banking features, core banking integration and tested iOS and Android apps.",
+    og: {
+      title: "Banking App Development Company | ClickMasters",
+      description:
+        "Mobile banking apps for banks, credit unions and digital banks, built around your core banking system, authentication policy and security requirements.",
+      image: {
+        url: "/assets/industries/banking/banking-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Neoclassical bank building with stone columns and an American flag",
+      },
+    },
+    h1: "Custom Banking App Development for Modern Financial Institutions",
+    eyebrow: "Banking app development",
     primaryKeyword: "banking app development",
     secondaryKeywords: [
+      "banking app development company",
       "mobile banking app development",
-      "credit union app development",
-      "digital banking app",
-      "core banking integration",
+      "banking application development",
+      "custom banking app development",
+      "digital banking app development",
+      "mobile banking application development",
+      "banking software development",
+      "banking mobile app development services",
+      "custom mobile banking solutions",
     ],
-    serviceType: "Mobile banking app development",
+    serviceType: "Banking app development",
     intro: [
-      "ClickMasters offers banking app development for community banks, regional banks, and credit unions that want a mobile experience their account holders will rely on daily. We build the mobile client and the integration layer that connects it to your core, card processor, and digital banking vendors.",
-      "The app is not the bank. The core ledger, the card processor, and the identity provider are the systems the app must call, and a balance screen that does not reconcile to the core is a defect no matter how good it looks. We start every engagement from the core and vendor contracts you have, not from screenshots of another institution's app.",
+      "Banking app development gives your account holders a secure, dependable way to bank from their phones, and gives your institution an app it controls. ClickMasters designs and builds custom mobile banking apps for banks, credit unions and digital banks, connected to the core banking system, card processor and vendors you already run.",
+      "A banking app is only as trustworthy as what sits behind it: authentication that follows your risk policy, data protection in every layer, and integrations that keep every balance and transfer in step with the core. We start there, then design an experience your customers or members find easy to use.",
     ],
     overview: {
       heading: "Mobile banking app development starts at the core",
@@ -669,39 +656,11 @@ export const industriesA: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can you integrate with our core banking system?",
-        a: "Yes, through whatever interfaces your core and its vendor support: modern APIs, the vendor's integration products, or middleware. We start by reviewing those interfaces because they determine which features can be real-time.",
-      },
-      {
-        q: "Do we have to replace our digital banking vendor?",
-        a: "No. Many institutions keep their digital banking platform for back-office functions and online banking while owning a custom mobile app that calls the same services. We put a thin integration layer between the app and the vendor so a future switch does not mean a full rebuild.",
-      },
-      {
-        q: "How do you handle security and compliance?",
-        a: "We implement the authentication, encryption, logging, and disclosure requirements your risk and compliance teams define, and we support penetration testing and vendor due diligence. Your institution owns the compliance determination with its examiners.",
-      },
-      {
-        q: "Will the app work for credit unions?",
-        a: "Yes. Credit unions have their own terminology and products, such as share accounts and member numbers, and often specific core providers. We build with that vocabulary so members are not reading bank language.",
-      },
-      {
-        q: "How do you prevent duplicate transfers?",
-        a: "Every money-moving request carries an idempotency key, the app reads the core's status before allowing a retry, and the UI shows the true state instead of guessing. We design the retry behavior with your core team, not in the button handler alone.",
-      },
-      {
-        q: "Which mobile development companies have experience with fintech apps?",
-        a: "Fintech-experienced developers build digital banking apps, mobile wallets, payment platforms, investment applications, and financial management solutions. Assess experience with payment integrations, secure authentication, encryption, transaction processing, and relevant financial regulations.",
-      },
-      {
-        q: "How can I find agencies building privacy-focused mobile applications with encrypted storage?",
-        a: "Look for agencies experienced in encryption, secure authentication, encrypted local storage, API security, and privacy-focused architecture. Ask about key management, data handling, security testing, and relevant privacy obligations.",
-      },
-    ],
+    faqs: bankingLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Talk with us about your banking app",
-      body: "Bring your core, vendor contracts, and authentication policy. We will tell you what is realistic in the first release and what depends on your vendors.",
+      heading:
+        "Build a Modern Banking Application Around Your Institution's Needs",
+      body: "Bring your core, vendor contracts and authentication policy. We will tell you what is realistic in the first release and what depends on your vendors.",
     },
     related: [
       "/industries/fintech-app-development",
@@ -709,6 +668,7 @@ export const industriesA: LandingPage[] = [
       "/services/app-design-engineering/api-development",
       "/services/quality-testing/mobile-app-testing",
       "/solutions/enterprise-app-development",
+      "/solutions/business-app-development",
     ],
     guides: [
       "/cost-pricing",
@@ -945,23 +905,39 @@ export const industriesA: LandingPage[] = [
     slug: "education-app-development",
     navLabel: "Education App Development",
     navBlurb: "Learning apps for schools, universities, and teams",
-    title: "Education App Development Company | ClickMasters",
+    title: "Education App Development | Custom EdTech Solutions",
     description:
-      "Education app development for K-12, higher ed, and corporate learning: LMS integration with LTI, offline lessons, and privacy built for FERPA and COPPA.",
-    h1: "Education app development for schools, universities, and training teams",
-    eyebrow: "Edtech app development",
+      "Explore custom education app development for schools, universities, and EdTech businesses. Build engaging learning platforms and educational mobile apps.",
+    og: {
+      title: "Education App Development Company | ClickMasters",
+      description:
+        "eLearning, LMS, school, university, tutoring and corporate training apps built around your learners, LMS and SIS integrations, student privacy and accessibility.",
+      image: {
+        url: "/assets/industries/education/education-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Student studying a lesson on a tablet",
+      },
+    },
+    h1: "Education App Development Solutions for Modern Learning",
+    eyebrow: "Education app development",
     primaryKeyword: "education app development",
     secondaryKeywords: [
+      "education app development company",
+      "educational app development services",
+      "education mobile app development",
+      "custom education app development",
+      "elearning app development",
+      "lms app development",
+      "online learning app development",
+      "school management app development",
       "edtech app development",
-      "e-learning app development",
-      "LMS mobile app",
-      "learning app development",
-      "corporate training app",
+      "virtual classroom app development",
     ],
-    serviceType: "Education mobile app development",
+    serviceType: "Education app development",
     intro: [
-      "ClickMasters delivers education app development for edtech companies, school districts, universities, and corporate learning teams. We build learning apps for iOS and Android that connect to your LMS and student information systems, work when the connection does not, and handle student data the way schools and parents expect.",
-      "Education apps serve several audiences at once: learners, instructors, administrators, and often parents. Each has different permissions and different patience for a confusing screen. We design around those roles and around the systems your institution already uses, so the app adds to the learning experience instead of creating another login to manage.",
+      "Education app development helps schools, universities, EdTech companies and training teams make learning easier to reach, keep learners engaged between classes, give educators better tools and run courses and operations with less friction. ClickMasters designs and builds custom education apps for iOS, Android and the web: eLearning and LMS apps, school and campus apps, virtual classrooms, tutoring platforms and corporate training.",
+      "Every education app serves several people at once: learners, teachers, administrators and often parents. We design around those roles and around the LMS, student information and sign-in systems you already use, with student privacy and accessibility planned from the start.",
     ],
     overview: {
       heading: "Student privacy and interoperability shape every edtech build",
@@ -1124,38 +1100,15 @@ export const industriesA: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Will our app be FERPA and COPPA compliant?",
-        a: "We build to support FERPA and COPPA obligations through minimal data collection, parental consent flows where needed, role-based access, and no advertising trackers in student apps. Compliance depends on your policies, contracts, and operations as well, so your legal team makes the final determination.",
-      },
-      {
-        q: "Can the app integrate with our LMS?",
-        a: "Yes. We use LTI 1.3 and LTI Advantage for launch, rostering, and grade passback with Canvas, Blackboard, Moodle, D2L Brightspace, and Schoology, and we work with vendor APIs where LTI does not cover a need.",
-      },
-      {
-        q: "Can students use the app offline?",
-        a: "Yes, when the content allows it. We design downloads, local progress tracking, and sync rules so students can learn without a connection and their work is not lost when they reconnect.",
-      },
-      {
-        q: "Can we deliver existing SCORM courses on mobile?",
-        a: "Often, though SCORM packages were built for web browsers and can behave poorly on phones. We assess your library, then recommend playing packages in a managed web view, converting key courses to native lessons, or tracking with xAPI.",
-      },
-      {
-        q: "How do you approach accessibility?",
-        a: "We design and test against WCAG 2.1 AA, using VoiceOver and TalkBack, dynamic text sizes, captions, and color contrast checks. This matters both for learners and for public institutions with legal accessibility obligations.",
-      },
-      {
-        q: "How can I find a mobile app development company with experience in education technology?",
-        a: "Look for companies that have built eLearning platforms, virtual classrooms, student management systems, learning management systems, and online examination apps. Assess experience with video streaming, interactive learning tools, student dashboards, and secure data management.",
-      },
-    ],
+    faqs: educationLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Build a learning app schools and teams can adopt",
-      body: "Tell us who your learners are and which systems they already use. We will plan integrations, privacy, and a first release around them.",
+      heading:
+        "Build an Education App That Supports Better Learning Experiences",
+      body: "Tell us who your learners are and which systems they already use. We will plan integrations, privacy and a first release around them.",
     },
     related: [
       "/solutions/saas-app-development",
+      "/solutions/enterprise-app-development",
       "/solutions/mvp-development",
       "/services/app-design-engineering/mobile-app-design",
       "/services/mobile-app-development/flutter-app-development",
@@ -1176,23 +1129,40 @@ export const industriesA: LandingPage[] = [
     slug: "logistics-app-development",
     navLabel: "Logistics App Development",
     navBlurb: "Driver, dispatch, and warehouse apps",
-    title: "Logistics App Development Company | ClickMasters",
+    title: "Logistics App Development | Custom Transportation Solutions",
     description:
-      "Logistics app development for carriers, 3PLs, and shippers: driver apps, proof of delivery, dispatch, telematics, and warehouse scanning that run offline.",
-    h1: "Logistics app development for drivers, dispatchers, and warehouses",
-    eyebrow: "Logistics & transportation app development",
+      "Build custom logistics applications for fleet management, shipment tracking, dispatch and transportation workflows. Explore logistics app development solutions.",
+    og: {
+      title: "Logistics App Development Company | ClickMasters",
+      description:
+        "Driver, dispatch, fleet, shipment tracking, warehouse and customer portal apps for carriers, 3PLs and supply chain teams, integrated with your TMS, WMS and telematics.",
+      image: {
+        url: "/assets/industries/logistics/logistics-app-development-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Freight trucks driving on a highway",
+      },
+    },
+    h1: "Logistics App Development Solutions for Smarter Transportation and Supply Chains",
+    eyebrow: "Logistics app development",
     primaryKeyword: "logistics app development",
     secondaryKeywords: [
+      "logistics app development company",
+      "logistics app development services",
+      "logistics mobile app development",
+      "custom logistics app development",
       "transportation app development",
-      "driver app development",
-      "proof of delivery app",
-      "fleet management app",
-      "warehouse scanning app",
+      "fleet management app development",
+      "shipment tracking app development",
+      "dispatch management app development",
+      "warehouse management app development",
+      "trucking app development",
+      "logistics software development",
     ],
-    serviceType: "Logistics mobile app development",
+    serviceType: "Logistics app development",
     intro: [
-      "ClickMasters provides logistics app development for carriers, third-party logistics providers, distributors, and shippers. We build driver apps, dispatch tools, proof-of-delivery workflows, and warehouse scanning apps that connect to your TMS, WMS, ERP, and telematics platform.",
-      "Logistics apps are used in cabs, docks, and aisles, often with gloves on and one hand free. They have to be fast, readable in sunlight, and reliable when the signal drops. We design for the people doing the work and the systems that need their data, not for a conference-room demo.",
+      "Logistics app development gives carriers, fleets, 3PLs, warehouses and supply chain teams software built around how freight actually moves. ClickMasters designs and builds custom logistics apps for iOS, Android and the web: driver and trucking apps, dispatch boards, fleet management, shipment tracking, route planning, warehouse scanning and customer portals.",
+      "Our focus is coordination: assigning work, capturing every stop, scan and signature in the field, even without signal, and passing those events to your TMS, WMS, ERP and telematics systems so dispatchers, managers and customers see the same status.",
     ],
     overview: {
       heading: "Logistics apps live between the field and your systems",
@@ -1358,39 +1328,11 @@ export const industriesA: LandingPage[] = [
         },
       ],
     },
-    faqs: [
-      {
-        q: "Can the driver app work without cell service?",
-        a: "Yes. We build offline-first: the stop list, scans, photos, and signatures are stored on the device and synced when coverage returns, with a visible indicator so drivers know what is pending.",
-      },
-      {
-        q: "Will the app integrate with our TMS or WMS?",
-        a: "Yes, through the APIs, EDI transactions, or file exchanges your systems support. We map each event to its destination early so integration drives the design rather than surprising the schedule.",
-      },
-      {
-        q: "Can you build an ELD app?",
-        a: "ELDs must meet FMCSA technical specifications and be registered, so most companies integrate with an existing registered ELD or telematics provider. We connect your apps to that provider's data rather than rebuilding ELD functions.",
-      },
-      {
-        q: "Should we use rugged devices or consumer phones?",
-        a: "Rugged Android devices suit warehouse scanning and heavy daily use; consumer phones often work for drivers who mainly capture photos and signatures. We help you weigh scanning volume, durability, and device management before you buy hardware.",
-      },
-      {
-        q: "How do you handle driver location tracking?",
-        a: "We collect location only during work periods the policy defines, explain it clearly in the permission request, and meet App Store and Google Play rules for background location. Your legal team should review driver notice requirements under applicable state law.",
-      },
-      {
-        q: "Which mobile app development firms specialize in logistics and delivery platforms?",
-        a: "Look for firms that build logistics apps with GPS tracking, route optimization, driver management, delivery scheduling, order tracking, and notifications. Experience in fleet systems, logistics APIs, and scalable backend architecture is important.",
-      },
-      {
-        q: "Where can I hire mobile engineering contractors with expertise in map and geolocation services?",
-        a: "Look for contractors experienced in GPS, Google Maps Platform, Apple MapKit, geofencing, route optimization, and real-time location tracking. Ask about location permissions, battery efficiency, privacy, and mapping API costs.",
-      },
-    ],
+    faqs: logisticsLongform.faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })),
     cta: {
-      heading: "Put better tools in your drivers' and warehouse teams' hands",
-      body: "Tell us how freight moves through your operation today. We will map the events, systems, and devices, and propose a first release you can pilot.",
+      heading:
+        "Build a Custom Logistics App for Connected Transportation Operations",
+      body: "Tell us how freight moves through your operation today. We will map the events, systems and devices, and propose a first release you can pilot.",
     },
     related: [
       "/solutions/on-demand-app-development",

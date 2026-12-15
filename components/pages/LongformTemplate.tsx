@@ -194,35 +194,77 @@ function CardGrid({ items, columns = 2 }: { items: Card[]; columns?: 2 | 3 }) {
     <div
       className={`mt-10 grid gap-6 md:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
     >
-      {items.map((card) => (
-        <article
-          key={card.title}
-          className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white text-ink"
-        >
-          {card.image ? <Img photo={card.image} /> : null}
-          <div className="flex flex-1 flex-col p-7">
-            <h3 className="font-display text-2xl font-bold">{card.title}</h3>
-            {card.body.map((p) => (
-              <p
-                key={p.slice(0, 40)}
-                className="mt-3 leading-relaxed text-ink/75"
-              >
-                <Rich text={p} />
-              </p>
-            ))}
-            {card.bullets ? (
-              <div className="text-sm">
-                <LabelList items={card.bullets} tone="white" />
-              </div>
+      {items.map((card) => {
+        const href =
+          card.href && isLivePath(card.href.split("#")[0]) ? card.href : null;
+        return (
+          <article
+            key={card.title}
+            id={card.id}
+            className={`group flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white text-ink ${href ? "transition hover:-translate-y-1 hover:border-pink-strong/40 hover:shadow-xl" : ""}`}
+          >
+            {card.image ? (
+              href ? (
+                <Link
+                  href={href}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="block overflow-hidden"
+                >
+                  <Img photo={card.image} />
+                </Link>
+              ) : (
+                <Img photo={card.image} />
+              )
             ) : null}
-            {card.link ? (
-              <p className="mt-auto pt-5 text-sm text-ink/75">
-                <Rich text={card.link} />
-              </p>
-            ) : null}
-          </div>
-        </article>
-      ))}
+            <div className="flex flex-1 flex-col p-7">
+              <h3 className="font-display text-2xl font-bold">
+                {href ? (
+                  <Link
+                    href={href}
+                    className="transition-colors hover:text-pink-strong"
+                  >
+                    {card.title}
+                  </Link>
+                ) : (
+                  card.title
+                )}
+              </h3>
+              {card.body.map((p) => (
+                <p
+                  key={p.slice(0, 40)}
+                  className="mt-3 leading-relaxed text-ink/75"
+                >
+                  <Rich text={p} />
+                </p>
+              ))}
+              {card.bullets ? (
+                <div className="text-sm">
+                  <LabelList items={card.bullets} tone="white" />
+                </div>
+              ) : null}
+              {card.link ? (
+                <p
+                  className={`${href ? "" : "mt-auto "}pt-5 text-sm text-ink/75`}
+                >
+                  <Rich text={card.link} />
+                </p>
+              ) : null}
+              {href ? (
+                <div className="mt-auto pt-6">
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-pink-strong"
+                  >
+                    {card.hrefLabel ?? "Learn more"}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              ) : null}
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }

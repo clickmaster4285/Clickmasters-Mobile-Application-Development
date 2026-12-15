@@ -32,7 +32,7 @@ export const plannedPages: PlannedPage[] = [
   },
   {
     path: "/industries",
-    primaryKeyword: "industry mobile app development",
+    primaryKeyword: "mobile app development by industry",
     intent: "commercial",
   },
   {
@@ -249,8 +249,73 @@ export const plannedPages: PlannedPage[] = [
   // service, guide and solution pages instead of duplicating them)
   {
     path: "/technologies",
-    primaryKeyword: "mobile app development technologies",
+    primaryKeyword: "technology stack for mobile app development",
     intent: "commercial",
+  },
+  {
+    path: "/technologies/programming-languages",
+    primaryKeyword: "programming languages for mobile app development",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/mobile-frameworks",
+    primaryKeyword: "mobile app development frameworks",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/frontend-technologies",
+    primaryKeyword: "frontend technologies",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/backend-technologies",
+    primaryKeyword: "backend development technologies",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/cloud-infrastructure",
+    primaryKeyword: "cloud infrastructure services",
+    intent: "commercial",
+  },
+  {
+    path: "/technologies/databases",
+    primaryKeyword: "database technologies for mobile app development",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/swift",
+    primaryKeyword: "swift programming language for ios",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/kotlin",
+    primaryKeyword: "kotlin programming language for android",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/java",
+    primaryKeyword: "java for android app development",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/dart",
+    primaryKeyword: "dart programming language for flutter",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/javascript",
+    primaryKeyword: "javascript for mobile app development",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/typescript",
+    primaryKeyword: "typescript for app development",
+    intent: "informational",
+  },
+  {
+    path: "/technologies/programming-languages/python",
+    primaryKeyword: "python for mobile app backends",
+    intent: "informational",
   },
   {
     path: "/technologies/kotlin-development",

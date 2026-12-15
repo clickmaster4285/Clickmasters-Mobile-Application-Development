@@ -464,9 +464,20 @@ export function NavbarClient({ groups }: { groups: NavGroup[] }) {
                     ) : null}
                     {group.columns.map((column) => (
                       <div key={column.heading}>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/45">
-                          {column.heading}
-                        </p>
+                        {column.href ? (
+                          <Link
+                            href={column.href}
+                            prefetch={false}
+                            onClick={() => setMobileOpen(false)}
+                            className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/45 hover:text-hot-pink"
+                          >
+                            {column.heading} →
+                          </Link>
+                        ) : (
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/45">
+                            {column.heading}
+                          </p>
+                        )}
                         <ul className="mt-2 flex flex-wrap gap-1.5">
                           {column.links.map((link) => (
                             <li key={link.label}>
@@ -661,9 +672,23 @@ function MenuPanel({ group, pathname }: { group: NavGroup; pathname: string }) {
             <div className="grid grid-cols-4 gap-x-6 gap-y-6 p-2">
               {group.columns.map((column) => (
                 <div key={column.heading}>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-hot-pink">
-                    {column.heading}
-                  </p>
+                  {column.href ? (
+                    <Link
+                      href={column.href}
+                      prefetch={false}
+                      className="group/head inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-hot-pink hover:text-cream"
+                    >
+                      {column.heading}
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-3 transition-transform group-hover/head:translate-x-0.5"
+                      />
+                    </Link>
+                  ) : (
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-hot-pink">
+                      {column.heading}
+                    </p>
+                  )}
                   <ul className="mt-3 space-y-1">
                     {column.links.map((link) => (
                       <li key={link.label}>
